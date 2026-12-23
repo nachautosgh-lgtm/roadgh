@@ -942,7 +942,9 @@
     <span id="toastText"></span>
   </div>
 
-  <!-- External config placeholder hook (ignored cleanly when running standalone in Canvas) -->
+  <!-- Load public Supabase config from config.js on GitHub/Vercel -->
+  <script src="./config.js"></script>
+  <!-- External config placeholder hook (fallback only when config.js is absent) -->
   <script>
     // Default config fallback — overwritten by config.js when deployed on Vercel
     window.ROADGH_CONFIG = window.ROADGH_CONFIG || {
@@ -976,16 +978,23 @@
 
       // ---------- Supabase Initialization ----------
       const cfg = window.ROADGH_CONFIG || {};
+      const sbUrl = String(cfg.SUPABASE_URL || '').trim();
+      const sbKey = String(cfg.SUPABASE_ANON_KEY || '').trim();
+      const isPlaceholder = v => !v || /YOUR_|REPLACE_ME|PASTE_/i.test(v);
       const hasLiveKeys = Boolean(
-        cfg.SUPABASE_URL && cfg.SUPABASE_URL.startsWith('https://') &&
-        cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_ANON_KEY.length > 20
+        sbUrl.startsWith('https://') && !isPlaceholder(sbUrl) && !isPlaceholder(sbKey)
       );
       let sbClient = null;
-      if (hasLiveKeys && window.supabase && typeof window.supabase.createClient === 'function') {
-        try {
-          sbClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-        } catch (e) {
-          sbClient = null;
+      if (hasLiveKeys) {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+          try {
+            sbClient = window.supabase.createClient(sbUrl, sbKey);
+          } catch (e) {
+            console.warn('[RoadGH] Failed to initialize Supabase client:', e);
+            sbClient = null;
+          }
+        } else {
+          console.warn('[RoadGH] Supabase SDK not loaded from CDN; falling back to Demo Mode.');
         }
       }
       const isLiveMode = Boolean(sbClient);
