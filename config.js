@@ -9,8 +9,8 @@
  * Leave these blank to run RoadGH seamlessly in Demo Mode with sample Ghana cars.
  */
 window.ROADGH_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "",https://epcdihnliowfombvimns.supabase.co/rest/v1
+  SUPABASE_ANON_KEY: "",sb_publishable_Llk_nwoiHiilMnn4w540Zw_9zRW-JdG
   STORAGE_CAR_PHOTOS_BUCKET: "car-photos",
   STORAGE_VERIFICATION_DOCS_BUCKET: "verification-docs",
   APP_NAME: "RoadGH",
