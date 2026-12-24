@@ -905,10 +905,34 @@
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1" for="signinPassword">Password *</label>
             <input id="signinPassword" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+            <div class="mt-1.5 text-right">
+              <button id="forgotPasswordLink" type="button" class="text-xs font-semibold text-brand-800 hover:text-brand-950 hover:underline">
+                Forgot password?
+              </button>
+            </div>
           </div>
           <button id="signinSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
             Sign In
           </button>
+        </form>
+
+        <!-- Reset Password Request Form -->
+        <form id="forgotForm" class="hidden space-y-3">
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Enter the email address for your RoadGH account and we'll send you a secure link to choose a new password.
+          </p>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1" for="forgotEmail">Email Address *</label>
+            <input id="forgotEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          </div>
+          <button id="forgotSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
+            Send Reset Link
+          </button>
+          <div class="text-center pt-1">
+            <button id="backToSigninBtn" type="button" class="text-xs font-semibold text-stone-600 hover:text-brand-950 hover:underline">
+              Back to Sign In
+            </button>
+          </div>
         </form>
       </div>
     </div>
@@ -949,6 +973,35 @@
         <button id="cancelKeepBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-semibold text-sm hover:bg-stone-200">Keep Booking</button>
         <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Yes, Cancel</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== SET NEW PASSWORD MODAL ==================== -->
+  <div id="resetPasswordModal" class="fixed inset-0 z-[56] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Set New Password</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Choose a new password for your RoadGH account</p>
+        </div>
+        <button id="closeResetPasswordModal" type="button" class="p-1.5 rounded-xl hover:bg-stone-100 text-stone-500" aria-label="Close password reset modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="newPasswordForm" class="p-6 space-y-3.5">
+        <div id="resetPasswordFeedback" class="hidden rounded-xl text-xs px-3.5 py-2.5 border"></div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1" for="newPasswordInput">New Password *</label>
+          <input id="newPasswordInput" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1" for="confirmPasswordInput">Confirm Password *</label>
+          <input id="confirmPasswordInput" type="password" required minlength="6" placeholder="Re-enter your new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+        </div>
+        <button id="saveNewPasswordBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
+          Save New Password
+        </button>
+      </form>
     </div>
   </div>
 
@@ -2251,12 +2304,15 @@
 
       function switchAuthTab(mode) {
         const isSignup = mode === 'signup';
+        const isSignin = mode === 'signin';
+        const isForgot = mode === 'forgot';
         document.getElementById('signupForm').classList.toggle('hidden', !isSignup);
-        document.getElementById('signinForm').classList.toggle('hidden', isSignup);
+        document.getElementById('signinForm').classList.toggle('hidden', !isSignin);
+        document.getElementById('forgotForm').classList.toggle('hidden', !isForgot);
         document.getElementById('authTabSignup').className = 'py-2 rounded-lg text-xs font-bold transition-all ' +
           (isSignup ? 'bg-brand-900 text-white' : 'text-stone-700 hover:bg-white');
         document.getElementById('authTabSignin').className = 'py-2 rounded-lg text-xs font-bold transition-all ' +
-          (!isSignup ? 'bg-brand-900 text-white' : 'text-stone-700 hover:bg-white');
+          ((isSignin || isForgot) ? 'bg-brand-900 text-white' : 'text-stone-700 hover:bg-white');
         hideAuthFeedback();
       }
 
@@ -2592,19 +2648,128 @@
         }
       });
 
+      // ---------- Forgot Password / Set New Password ----------
+      function openResetPasswordModal() {
+        closeAuthModal();
+        const fb = document.getElementById('resetPasswordFeedback');
+        fb.classList.add('hidden');
+        const m = document.getElementById('resetPasswordModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeResetPasswordModal() {
+        const m = document.getElementById('resetPasswordModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.getElementById('resetPasswordFeedback').classList.add('hidden');
+      }
+
+      function showResetFeedback(msg, kind) {
+        const box = document.getElementById('resetPasswordFeedback');
+        box.textContent = msg;
+        box.className = kind === 'error'
+          ? 'rounded-xl text-xs px-3.5 py-2.5 border bg-red-50 border-red-200 text-red-800'
+          : 'rounded-xl text-xs px-3.5 py-2.5 border bg-emerald-50 border-emerald-200 text-emerald-900';
+        box.classList.remove('hidden');
+      }
+
+      document.getElementById('forgotPasswordLink').addEventListener('click', () => {
+        const prefill = document.getElementById('signinEmail').value.trim();
+        if (prefill) document.getElementById('forgotEmail').value = prefill;
+        switchAuthTab('forgot');
+      });
+      document.getElementById('backToSigninBtn').addEventListener('click', () => switchAuthTab('signin'));
+      document.getElementById('closeResetPasswordModal').addEventListener('click', closeResetPasswordModal);
+      document.getElementById('resetPasswordModal').addEventListener('click', e => {
+        if (e.target.id === 'resetPasswordModal') closeResetPasswordModal();
+      });
+
+      document.getElementById('forgotForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        hideAuthFeedback();
+        const email = document.getElementById('forgotEmail').value.trim();
+        const btn = document.getElementById('forgotSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sending link...';
+        try {
+          if (isLiveMode) {
+            const { error } = await sbClient.auth.resetPasswordForEmail(email, {
+              redirectTo: window.location.origin
+            });
+            if (error) throw error;
+            showAuthFeedback('Reset link sent! Please check your email inbox and spam folder to choose a new password.', 'success');
+          } else {
+            showAuthFeedback('Preview mode: if connected, a password reset link would be sent to ' + email + '.', 'success');
+          }
+          e.target.reset();
+        } catch (err) {
+          showAuthFeedback(friendlyErrorMessage(err), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Reset Link';
+        }
+      });
+
+      document.getElementById('newPasswordForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const pw1 = document.getElementById('newPasswordInput').value;
+        const pw2 = document.getElementById('confirmPasswordInput').value;
+        if (pw1.length < 6) {
+          showResetFeedback('Please choose a password with at least 6 characters.', 'error');
+          return;
+        }
+        if (pw1 !== pw2) {
+          showResetFeedback('Those passwords do not match. Please re-enter them.', 'error');
+          return;
+        }
+        const btn = document.getElementById('saveNewPasswordBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        try {
+          if (isLiveMode) {
+            const { error } = await sbClient.auth.updateUser({ password: pw1 });
+            if (error) throw error;
+          }
+          e.target.reset();
+          if (window.location.hash.includes('type=recovery') || window.location.search.includes('type=recovery')) {
+            try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+          }
+          closeResetPasswordModal();
+          showToast('Your new password has been saved!');
+        } catch (err) {
+          showResetFeedback(friendlyErrorMessage(err), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save New Password';
+        }
+      });
+
+      function urlHasRecoveryFlag() {
+        const h = String(window.location.hash || '').toLowerCase();
+        const q = String(window.location.search || '').toLowerCase();
+        return h.includes('type=recovery') || q.includes('type=recovery');
+      }
+
       // Restore Live Session & Listen for Auth Changes
       async function initAuthSession() {
         if (!isLiveMode) {
           updateAuthUI();
+          if (urlHasRecoveryFlag()) openResetPasswordModal();
           return;
         }
         try {
+          if (urlHasRecoveryFlag()) openResetPasswordModal();
           const { data } = await sbClient.auth.getSession();
           state.currentUser = (data && data.session) ? data.session.user : null;
           updateAuthUI();
-          sbClient.auth.onAuthStateChange((_event, session) => {
+          sbClient.auth.onAuthStateChange((event, session) => {
             state.currentUser = session ? session.user : null;
             updateAuthUI();
+            if (event === 'PASSWORD_RECOVERY') {
+              openResetPasswordModal();
+            }
           });
         } catch (e) {
           updateAuthUI();
