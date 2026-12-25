@@ -833,17 +833,17 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-stone-200 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-brand-950">RoadGH</span>
-        <span>•</span>
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-bold text-brand-950">© 2026 RoadGH</span>
+        <span>·</span>
         <span>roadgh.com</span>
-        <span>•</span>
-        <span>Accra &amp; Kumasi, Ghana</span>
+        <span>·</span>
+        <a href="mailto:nachautosgh@gmail.com" class="hover:text-brand-900 hover:underline">nachautosgh@gmail.com</a>
       </div>
-      <div class="flex items-center gap-4">
-        <span>2015+ &amp; Working AC Standard</span>
-        <span>•</span>
-        <span>GH₵ 0 Launch Promo</span>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button id="openTermsBtn" type="button" class="font-semibold text-stone-600 hover:text-brand-900 hover:underline">Terms &amp; Conditions</button>
+        <span class="text-stone-300">|</span>
+        <button id="openPrivacyBtn" type="button" class="font-semibold text-stone-600 hover:text-brand-900 hover:underline">Privacy Policy</button>
       </div>
     </div>
   </footer>
@@ -1298,6 +1298,75 @@
         </div>
         <button id="savePricesBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm">Save Updated Prices</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL MODAL (TERMS & PRIVACY) ==================== -->
+  <div id="legalModal" class="fixed inset-0 z-[59] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-hidden shadow-2xl border border-stone-200 flex flex-col">
+      <div class="bg-brand-900 text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="legalModalTitle" class="font-extrabold text-lg leading-tight">Terms &amp; Conditions</h3>
+          <p class="text-xs text-brand-100/80 mt-0.5">RoadGH · roadgh.com · Effective 2026</p>
+        </div>
+        <button id="closeLegalModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-white/10 text-white" aria-label="Close legal modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-6 pt-4 pb-2 border-b border-stone-100 shrink-0">
+        <div class="inline-grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-xl w-full sm:w-auto">
+          <button id="legalTabTerms" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-brand-900 text-white">Terms &amp; Conditions</button>
+          <button id="legalTabPrivacy" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-stone-700 hover:bg-white">Privacy Policy</button>
+        </div>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-stone-700 leading-relaxed">
+        <!-- Terms & Conditions Content -->
+        <div id="legalContentTerms" class="space-y-4">
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">1. Platform Role</h4>
+            <p>RoadGH connects independent car owners and renters in Ghana. Rental agreements, security deposits, handover inspections, fuel, and payments (Cash or MTN MoMo) are arranged directly between owners and renters.</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">2. Vehicle &amp; Owner Standards</h4>
+            <p>Owners confirm that every listed vehicle is model year <strong>2015 or newer</strong>, has cold working air conditioning, holds valid DVLA roadworthiness and motor insurance, and displays accurate owner-set daily pricing (with a 6-month free launch promo for early listings).</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">3. Safety &amp; Verification</h4>
+            <p>Ghana Card front photos, live selfies holding the Ghana Card, and DVLA/insurance documents are stored privately strictly for trust and verification review — never sold or shown publicly. Users should meet at safe public hubs, inspect vehicles thoroughly before handover, and keep written/photo records of the trip.</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use &amp; Fuel Sharing</h4>
+            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited. The Phase 2 Fuel Sharing waitlist is solely for future non-commercial cost-sharing updates between verified commuters.</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">5. Liability &amp; Updates</h4>
+            <p>RoadGH is not liable for accidents, theft, traffic fines, mechanical issues, or disputes between users; owners and renters should rely on valid motor insurance and their direct agreement. <em>These starter terms are provided for launch and should be reviewed by a licensed lawyer in Ghana as the business scales.</em></p>
+          </section>
+        </div>
+
+        <!-- Privacy Policy Content -->
+        <div id="legalContentPrivacy" class="hidden space-y-4">
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">1. What We Collect</h4>
+            <p>When you use RoadGH, we may collect your account name, email, and phone/WhatsApp number, vehicle listing details and photos, booking dates and pickup hub or map pin/GhanaPost GPS coordinates, and optional verification documents (Ghana Card front, live selfie holding Ghana Card, and DVLA/insurance files).</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">2. Why We Use It</h4>
+            <p>Your information is used strictly to operate bookings, connect owners and renters, run trust and verification reviews, and send requested Phase 2 Fuel Sharing updates. We do not sell your personal information.</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">3. Private Storage &amp; Access</h4>
+            <p>Verification documents are kept in private encrypted storage accessible only to the account owner who uploaded them and RoadGH's review administrator. Public car photos are visible on the marketplace once a listing is approved.</p>
+          </section>
+          <section>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Account &amp; Data Deletion</h4>
+            <p>To request updates or permanent deletion of your account, listings, or verification documents, email <a href="mailto:nachautosgh@gmail.com" class="font-semibold text-brand-900 underline">nachautosgh@gmail.com</a> (temporary contact until <code>support@roadgh.com</code> is live).</p>
+          </section>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-stone-100 bg-stone-50 flex justify-end shrink-0">
+        <button id="legalDoneBtn" type="button" class="px-5 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold">Close</button>
+      </div>
     </div>
   </div>
 
@@ -2102,13 +2171,30 @@
         state.isLoadingCars = true;
         renderCars();
         try {
-          const { data, error } = await sbClient
+          let rows = null;
+          const joinRes = await sbClient
             .from('cars')
             .select('*, profiles(full_name, phone, avatar_initials, ghana_card_verified)')
             .eq('is_verified', true)
             .order('created_at', { ascending: false });
-          if (error) throw error;
-          state.cars = (Array.isArray(data) ? data : []).map(row => ({
+
+          if (!joinRes.error) {
+            rows = joinRes.data;
+          } else {
+            console.warn('[RoadGH] cars+profiles join failed for visitor, retrying cars only:', joinRes.error);
+            const carsOnlyRes = await sbClient
+              .from('cars')
+              .select('*')
+              .eq('is_verified', true)
+              .order('created_at', { ascending: false });
+            if (carsOnlyRes.error) {
+              console.warn('[RoadGH] cars-only query failed:', carsOnlyRes.error);
+              throw carsOnlyRes.error;
+            }
+            rows = carsOnlyRes.data;
+          }
+
+          state.cars = (Array.isArray(rows) ? rows : []).map(row => ({
             id: row.id,
             category: row.category,
             year: row.year,
@@ -2128,7 +2214,7 @@
             rate_outside_self_drive: row.rate_outside_self_drive,
             rate_outside_with_driver: row.rate_outside_with_driver,
             photo_url: row.photo_url,
-            photo_urls: Array.isArray(row.photo_urls) ? row.photo_urls : [],
+            photo_urls: Array.isArray(row.photo_urls) ? row.photo_urls : (typeof row.photo_urls === 'string' && row.photo_urls.trim().startsWith('[') ? (() => { try { return JSON.parse(row.photo_urls); } catch (_) { return []; } })() : []),
             is_available: row.is_available !== false,
             owner_name: row.profiles?.full_name || 'Verified Owner',
             owner_phone: row.profiles?.phone || '',
@@ -3898,6 +3984,39 @@
           btn.disabled = false;
           btn.textContent = 'Save Updated Prices';
         }
+      });
+
+      // ---------- Legal Modal (Terms & Privacy) ----------
+      function openLegalModal(tab) {
+        switchLegalTab(tab || 'terms');
+        const m = document.getElementById('legalModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      }
+      function closeLegalModal() {
+        const m = document.getElementById('legalModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+      function switchLegalTab(tab) {
+        const isTerms = tab === 'terms';
+        document.getElementById('legalModalTitle').textContent = isTerms ? 'Terms & Conditions' : 'Privacy Policy';
+        document.getElementById('legalContentTerms').classList.toggle('hidden', !isTerms);
+        document.getElementById('legalContentPrivacy').classList.toggle('hidden', isTerms);
+        document.getElementById('legalTabTerms').className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all ' +
+          (isTerms ? 'bg-brand-900 text-white' : 'text-stone-700 hover:bg-white');
+        document.getElementById('legalTabPrivacy').className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all ' +
+          (!isTerms ? 'bg-brand-900 text-white' : 'text-stone-700 hover:bg-white');
+      }
+      document.getElementById('openTermsBtn').addEventListener('click', () => openLegalModal('terms'));
+      document.getElementById('openPrivacyBtn').addEventListener('click', () => openLegalModal('privacy'));
+      document.getElementById('legalTabTerms').addEventListener('click', () => switchLegalTab('terms'));
+      document.getElementById('legalTabPrivacy').addEventListener('click', () => switchLegalTab('privacy'));
+      document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
+      document.getElementById('legalDoneBtn').addEventListener('click', closeLegalModal);
+      document.getElementById('legalModal').addEventListener('click', e => {
+        if (e.target.id === 'legalModal') closeLegalModal();
       });
 
       // ---------- Init ----------
