@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RoadGH — Car Rentals Marketplace in Ghana (roadgh.com)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0F4C3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RoadGH" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1206,7 +1212,7 @@
   </div>
 
   <!-- Load public Supabase config from config.js on GitHub/Vercel -->
-  <script src="./config.js"></script>
+  <script src="/config.js?v=5"></script>
   <!-- External config placeholder hook (fallback only when config.js is absent) -->
   <script>
     // Default config fallback — overwritten by config.js when deployed on Vercel
@@ -1423,9 +1429,10 @@
         city: 'All',
         driverFilter: 'All',
         search: '',
-        cars: safeGet('roadgh_demo_cars', DEMO_CARS.slice()),
-        bookings: safeGet('roadgh_demo_bookings', []),
-        waitlist: safeGet('roadgh_demo_waitlist', []),
+        cars: isLiveMode ? [] : safeGet('roadgh_demo_cars', DEMO_CARS.slice()),
+        isLoadingCars: isLiveMode,
+        bookings: isLiveMode ? [] : safeGet('roadgh_demo_bookings', []),
+        waitlist: isLiveMode ? [] : safeGet('roadgh_demo_waitlist', []),
         currentUser: safeGet('roadgh_demo_user', null),
         capturedSelfieFile: null,
         pendingListSubmit: false,
@@ -1618,9 +1625,30 @@
 
       function renderCars() {
         updateCategoryCounts();
-        const filtered = getFilteredCars();
         const grid = document.getElementById('carsGrid');
         const empty = document.getElementById('carsEmpty');
+
+        if (state.isLoadingCars) {
+          empty.classList.add('hidden');
+          document.getElementById('resultsSummary').textContent = 'Loading verified cars...';
+          grid.innerHTML = [0, 1, 2].map(() => `
+            <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm animate-pulse">
+              <div class="h-44 bg-stone-200/80"></div>
+              <div class="p-5 space-y-3">
+                <div class="h-4 bg-stone-200 rounded w-3/4"></div>
+                <div class="h-3 bg-stone-100 rounded w-1/2"></div>
+                <div class="h-10 bg-stone-100 rounded-xl mt-3"></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-14 bg-stone-100 rounded-xl"></div>
+                  <div class="h-14 bg-stone-100 rounded-xl"></div>
+                </div>
+                <div class="h-10 bg-stone-200 rounded-xl mt-2"></div>
+              </div>
+            </div>`).join('');
+          return;
+        }
+
+        const filtered = getFilteredCars();
         document.getElementById('resultsSummary').textContent =
           `Showing ${filtered.length} of ${state.cars.length} verified 2015+ cars`;
 
@@ -1941,43 +1969,51 @@
 
       // ---------- Live Supabase Load ----------
       async function loadLiveCars() {
-        if (!isLiveMode) return;
+        if (!isLiveMode) {
+          state.isLoadingCars = false;
+          renderCars();
+          return;
+        }
+        state.isLoadingCars = true;
+        renderCars();
         try {
           const { data, error } = await sbClient
             .from('cars')
             .select('*, profiles(full_name, phone, avatar_initials, ghana_card_verified)')
             .eq('is_verified', true)
             .order('created_at', { ascending: false });
-          if (!error && Array.isArray(data) && data.length) {
-            state.cars = data.map(row => ({
-              id: row.id,
-              category: row.category,
-              year: row.year,
-              make: row.make,
-              model: row.model,
-              color: row.color,
-              colorHex: '#E5E7EB',
-              plate_number: row.plate_number,
-              city: row.city,
-              neighborhood: row.neighborhood,
-              transmission: row.transmission,
-              seats: row.seats,
-              has_working_ac: row.has_working_ac,
-              self_drive_allowed: row.self_drive_allowed,
-              rate_local_self_drive: row.rate_local_self_drive,
-              rate_local_with_driver: row.rate_local_with_driver,
-              rate_outside_self_drive: row.rate_outside_self_drive,
-              rate_outside_with_driver: row.rate_outside_with_driver,
-              photo_url: row.photo_url,
-              owner_name: row.profiles?.full_name || 'Verified Owner',
-              owner_phone: row.profiles?.phone || '',
-              owner_initials: row.profiles?.avatar_initials || 'VO',
-              ghana_card_verified: Boolean(row.profiles?.ghana_card_verified)
-            }));
-            renderCars();
-          }
+          if (error) throw error;
+          state.cars = (Array.isArray(data) ? data : []).map(row => ({
+            id: row.id,
+            category: row.category,
+            year: row.year,
+            make: row.make,
+            model: row.model,
+            color: row.color,
+            colorHex: '#E5E7EB',
+            plate_number: row.plate_number,
+            city: row.city,
+            neighborhood: row.neighborhood,
+            transmission: row.transmission,
+            seats: row.seats,
+            has_working_ac: row.has_working_ac,
+            self_drive_allowed: row.self_drive_allowed,
+            rate_local_self_drive: row.rate_local_self_drive,
+            rate_local_with_driver: row.rate_local_with_driver,
+            rate_outside_self_drive: row.rate_outside_self_drive,
+            rate_outside_with_driver: row.rate_outside_with_driver,
+            photo_url: row.photo_url,
+            owner_name: row.profiles?.full_name || 'Verified Owner',
+            owner_phone: row.profiles?.phone || '',
+            owner_initials: row.profiles?.avatar_initials || 'VO',
+            ghana_card_verified: Boolean(row.profiles?.ghana_card_verified)
+          }));
         } catch (err) {
+          state.cars = [];
           showToast('Could not refresh live listings right now. Please try again.');
+        } finally {
+          state.isLoadingCars = false;
+          renderCars();
         }
       }
 
@@ -3327,6 +3363,13 @@
       if (isLiveMode) loadLiveCars();
       if (window.lucide) window.lucide.createIcons();
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
