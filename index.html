@@ -15,6 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
   <script>
     tailwind.config = {
@@ -114,6 +116,9 @@
             My Bookings
             <span id="bookingsBadgeDesktop" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
+          <button type="button" data-tab="mylistings" id="myListingsNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">
+            My Listings
+          </button>
           <button type="button" data-tab="admin" id="adminNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap items-center gap-1.5">
             Admin
             <span id="adminPendingBadgeDesktop" class="text-[11px] font-bold bg-amber-500 text-brand-950 px-1.5 py-0.5 rounded-full hidden">0</span>
@@ -153,6 +158,9 @@
           <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
             <span>My Bookings</span>
             <span id="bookingsBadgeMobile" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
+          </button>
+          <button type="button" data-tab="mylistings" id="myListingsNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-left bg-brand-50 border border-brand-100 text-brand-950">
+            My Listings (Owner Panel)
           </button>
           <button type="button" data-tab="admin" id="adminNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-left items-center justify-between bg-amber-50 border border-amber-200/80 text-brand-950">
             <span>Admin Approvals</span>
@@ -431,9 +439,13 @@
                   <option value="8">8 Seats</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-stone-700 mb-1" for="carPhotoFile">Car Photo</label>
-                <input id="carPhotoFile" type="file" accept="image/*" class="w-full text-xs text-stone-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
+              <div class="sm:col-span-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="block text-xs font-semibold text-stone-700" for="carPhotoFile">Car Photos (up to 4: exterior, interior, AC/dashboard, trunk)</label>
+                  <span id="carPhotoCountLabel" class="text-[11px] font-semibold text-brand-800">0 / 4 selected</span>
+                </div>
+                <input id="carPhotoFile" type="file" accept="image/*" multiple class="w-full text-xs text-stone-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
+                <div id="carPhotoPreviews" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3"></div>
               </div>
             </div>
 
@@ -675,6 +687,60 @@
         </div>
       </div>
     </section>
+    <!-- ==================== TAB: OWNER MY LISTINGS ==================== -->
+    <section id="tab-mylistings" class="tab-panel hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950">My Listings</h2>
+            <p class="text-sm text-stone-500">Manage your cars, update your 4 daily rates anytime, pause availability, and view incoming booking requests.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="myListingsRefreshBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
+            </button>
+            <button id="myListingsAddCarBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Car
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">My Cars</p>
+            <p id="ownerStatTotal" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Live &amp; Verified</p>
+            <p id="ownerStatLive" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Pending / Paused</p>
+            <p id="ownerStatPaused" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-brand-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-brand-800 uppercase tracking-wider">Incoming Requests</p>
+            <p id="ownerStatIncoming" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+        </div>
+
+        <div id="ownerCarsList" class="space-y-4"></div>
+        <div id="ownerCarsEmpty" class="hidden text-center py-14 bg-white border border-dashed border-stone-300 rounded-2xl">
+          <h3 class="text-base font-bold text-stone-800">You haven't listed a car yet</h3>
+          <p class="text-sm text-stone-500 mt-1">List your 2015+ vehicle for GH₵ 0 and set your own daily prices.</p>
+          <button id="ownerEmptyListBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800">List Your Car (GH₵ 0)</button>
+        </div>
+
+        <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-brand-950 text-base">Incoming Booking Requests</h3>
+            <span id="ownerIncomingCount" class="text-xs font-semibold text-stone-500">0 requests</span>
+          </div>
+          <div id="ownerIncomingList" class="divide-y divide-stone-100"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: PRIVATE ADMIN APPROVALS ==================== -->
     <section id="tab-admin" class="tab-panel hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
@@ -797,6 +863,18 @@
       </div>
 
       <form id="bookingForm" class="p-5 sm:p-6 space-y-5">
+        <!-- Modal Photo Gallery -->
+        <div id="bmGalleryWrap" class="hidden relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
+          <img id="bmGalleryImg" src="" alt="Car photo" class="w-full h-48 sm:h-56 object-cover" />
+          <button id="bmPrevPhoto" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Previous photo">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="bmNextPhoto" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Next photo">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <div id="bmGalleryDots" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-full"></div>
+        </div>
+
         <!-- Trip Scope & Driver Option -->
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
@@ -870,39 +948,16 @@
               <input id="bmGpsInput" type="text" placeholder="e.g. GA-184-3219" class="w-full px-3.5 py-2 text-sm uppercase rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div class="rounded-2xl overflow-hidden border border-stone-200">
-              <div class="bg-stone-100 px-3 py-1.5 flex items-center justify-between text-[11px] text-stone-600 font-medium">
-                <span>Tap anywhere to drop pickup pin (Interactive Fallback Map)</span>
-                <span id="pinCoordsText" class="font-mono text-brand-900 font-semibold">5.6037°N, 0.1870°W</span>
+              <div class="bg-stone-100 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-700 font-medium">
+                <span>Drag pin, tap map, or tap a Safe Hub marker</span>
+                <div class="flex items-center gap-2">
+                  <button id="useMyGpsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-brand-900 hover:bg-brand-800 text-white font-semibold flex items-center gap-1">
+                    <i data-lucide="crosshair" class="w-3 h-3"></i> Use My GPS Location
+                  </button>
+                  <span id="pinCoordsText" class="font-mono text-brand-900 font-semibold">5.6037, -0.1870</span>
+                </div>
               </div>
-              <div class="relative map-grid-bg h-44 cursor-crosshair select-none" id="interactiveMapArea">
-                <svg id="ghanaMapSvg" viewBox="0 0 600 220" class="w-full h-full">
-                  <!-- Stylized Accra / Corridor Roads -->
-                  <path d="M 0 185 Q 160 155 310 165 T 600 130" stroke="#9FC2D3" stroke-width="18" fill="none" opacity="0.55"/>
-                  <path d="M 60 20 L 210 110 L 390 120 L 540 50" stroke="#FFFFFF" stroke-width="10" fill="none"/>
-                  <path d="M 140 200 L 250 110 L 300 20" stroke="#FFFFFF" stroke-width="8" fill="none"/>
-                  <path d="M 60 20 L 210 110 L 390 120 L 540 50" stroke="#CBD5D0" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
-                  <!-- Landmark Zone Chips -->
-                  <g font-size="10" font-family="Inter, sans-serif" font-weight="600" fill="#2D4A3E">
-                    <circle cx="100" cy="145" r="4" fill="#0B3D2E"/>
-                    <text x="108" y="148">West Hills</text>
-                    <circle cx="250" cy="110" r="4" fill="#0B3D2E"/>
-                    <text x="258" y="106">Airport / Mall</text>
-                    <circle cx="345" cy="88" r="4" fill="#0B3D2E"/>
-                    <text x="353" y="91">East Legon</text>
-                    <circle cx="485" cy="72" r="4" fill="#0B3D2E"/>
-                    <text x="493" y="75">Tema</text>
-                    <circle cx="170" cy="52" r="4" fill="#0B3D2E"/>
-                    <text x="178" y="55">Achimota</text>
-                    <text x="380" y="182" fill="#4A7A8C" font-size="9">Gulf of Guinea Coast</text>
-                  </g>
-                  <!-- Active Pin Marker -->
-                  <g id="activeMapPin" transform="translate(250, 110)">
-                    <circle cx="0" cy="0" r="14" fill="#D99B26" opacity="0.28"/>
-                    <path d="M0 -22 C-7 -22 -12 -17 -12 -10 C-12 -2 0 6 0 6 C0 6 12 -2 12 -10 C12 -17 7 -22 0 -22 Z" fill="#0B3D2E" stroke="#FFFFFF" stroke-width="2"/>
-                    <circle cx="0" cy="-11" r="4" fill="#F5C451"/>
-                  </g>
-                </svg>
-              </div>
+              <div id="leafletPickupMap" class="w-full h-56 bg-stone-200" style="z-index: 1;"></div>
             </div>
           </div>
         </div>
@@ -1205,6 +1260,44 @@
     </div>
   </div>
 
+  <!-- ==================== EDIT PRICES MODAL (OWNER) ==================== -->
+  <div id="editPricesModal" class="fixed inset-0 z-[58] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Edit Daily Prices</h3>
+          <p id="editPricesSubtitle" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button id="closeEditPricesModal" type="button" class="p-1.5 rounded-xl hover:bg-stone-100 text-stone-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="editPricesForm" class="p-6 space-y-3.5">
+        <label class="flex items-center gap-2 p-3 rounded-xl bg-gold-50 border border-gold-400/50 cursor-pointer">
+          <input id="epDriverOnly" type="checkbox" class="rounded border-gold-500 text-brand-900" />
+          <span class="text-xs font-bold text-brand-950">With Driver Only (no self-drive)</span>
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epLocalSelf">Local Self-Drive (GH₵)</label>
+            <input id="epLocalSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epLocalDriver">Local w/ Driver (GH₵) *</label>
+            <input id="epLocalDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epOutsideSelf">Outside Self-Drive (GH₵)</label>
+            <input id="epOutsideSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epOutsideDriver">Outside w/ Driver (GH₵) *</label>
+            <input id="epOutsideDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          </div>
+        </div>
+        <button id="savePricesBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm">Save Updated Prices</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-brand-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 text-sm font-medium">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
@@ -1212,7 +1305,7 @@
   </div>
 
   <!-- Load public Supabase config from config.js on GitHub/Vercel -->
-  <script src="/config.js?v=5"></script>
+  <script src="/config.js?v=6"></script>
   <!-- External config placeholder hook (fallback only when config.js is absent) -->
   <script>
     // Default config fallback — overwritten by config.js when deployed on Vercel
@@ -1447,7 +1540,13 @@
         adminCars: [],
         adminBookings: [],
         adminWaitlist: [],
-        adminDeleteTargetId: null
+        adminDeleteTargetId: null,
+        selectedCarPhotos: [],
+        cardPhotoIdx: {},
+        bmPhotoIdx: 0,
+        ownerCars: [],
+        ownerIncoming: [],
+        editPriceCarId: null
       };
 
       // ---------- SVG Vehicle Studio Illustration Generator ----------
@@ -1585,6 +1684,13 @@
         document.getElementById('mobileMenu').classList.add('hidden');
         if (tabId === 'bookings') renderBookings();
         if (tabId === 'fuel') renderWaitlistSaved();
+        if (tabId === 'mylistings') {
+          if (!state.currentUser) {
+            openAuthModal('signin');
+            return;
+          }
+          loadOwnerListings();
+        }
         if (tabId === 'admin') {
           if (!isAdminUser()) {
             switchTab('rent');
@@ -1599,6 +1705,7 @@
       function getFilteredCars() {
         const q = state.search.trim().toLowerCase();
         return state.cars.filter(c => {
+          if (c.is_available === false) return false;
           if (state.category !== 'All' && c.category !== state.category) return false;
           if (state.city !== 'All' && c.city !== state.city) return false;
           if (state.driverFilter === 'self' && !c.self_drive_allowed) return false;
@@ -1661,9 +1768,19 @@
 
         grid.innerHTML = filtered.map(car => {
           const initials = car.owner_initials || (car.owner_name || 'RG').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-          const hasPhoto = Boolean(car.photo_url);
-          const mediaHtml = hasPhoto
-            ? `<img src="${escapeHtml(car.photo_url)}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" class="w-full h-44 object-cover" />`
+          const photos = getCarPhotos(car);
+          const activeIdx = Math.min(Math.max(0, state.cardPhotoIdx[car.id] || 0), Math.max(0, photos.length - 1));
+          const mediaHtml = photos.length
+            ? `<div class="relative bg-stone-100">
+                <img src="${escapeHtml(photos[activeIdx])}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" class="w-full h-44 object-cover" />
+                ${photos.length > 1 ? `
+                  <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="-1" class="card-gallery-btn absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Previous photo">‹</button>
+                  <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="1" class="card-gallery-btn absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Next photo">›</button>
+                  <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/40 px-2 py-0.5 rounded-full">
+                    ${photos.map((_, idx) => `<span class="w-1.5 h-1.5 rounded-full ${idx === activeIdx ? 'bg-white' : 'bg-white/45'}"></span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>`
             : `<div class="car-stage px-3 pt-4 pb-2 flex items-center justify-center">${renderCarSvg(car.category, car.colorHex)}</div>`;
 
           const selfDriveRowLocal = car.self_drive_allowed && car.rate_local_self_drive
@@ -1820,6 +1937,9 @@
         document.getElementById('hubPickerWrap').classList.toggle('hidden', state.bmHandover !== 'public_hub');
         document.getElementById('mapPinWrap').classList.toggle('hidden', state.bmHandover !== 'map_pin');
         document.getElementById('bmGpsInput').required = state.bmHandover === 'map_pin';
+        if (state.bmHandover === 'map_pin') {
+          setTimeout(() => initOrFocusLeafletMap(car.city), 120);
+        }
 
         // Payment buttons
         document.querySelectorAll('.pay-btn').forEach(btn => {
@@ -1853,6 +1973,8 @@
         document.getElementById('bmStartDate').value = formatISO(tomorrow);
         document.getElementById('bmEndDate').value = formatISO(returnDay);
 
+        state.bmPhotoIdx = 0;
+        renderBookingModalGallery();
         document.getElementById('bmTitle').textContent = `${car.year} ${car.make} ${car.model}`;
         document.getElementById('bmSubtitle').textContent = `${car.plate_number} • ${car.color} • Owner: ${car.owner_name || 'Verified Owner'}`;
         updateBookingModalUI();
@@ -2003,6 +2125,8 @@
             rate_outside_self_drive: row.rate_outside_self_drive,
             rate_outside_with_driver: row.rate_outside_with_driver,
             photo_url: row.photo_url,
+            photo_urls: Array.isArray(row.photo_urls) ? row.photo_urls : [],
+            is_available: row.is_available !== false,
             owner_name: row.profiles?.full_name || 'Verified Owner',
             owner_phone: row.profiles?.phone || '',
             owner_initials: row.profiles?.avatar_initials || 'VO',
@@ -2124,19 +2248,41 @@
         updateBookingModalUI();
       });
 
-      // Interactive SVG Pickup Pin Map
-      document.getElementById('interactiveMapArea').addEventListener('click', e => {
-        const svg = document.getElementById('ghanaMapSvg');
-        const rect = svg.getBoundingClientRect();
-        const x = Math.max(20, Math.min(580, ((e.clientX - rect.left) / rect.width) * 600));
-        const y = Math.max(28, Math.min(200, ((e.clientY - rect.top) / rect.height) * 220));
-        document.getElementById('activeMapPin').setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-        // Map roughly to Greater Accra bounds for clear user feedback
-        const lat = (5.72 - (y / 220) * 0.22).toFixed(4);
-        const lng = (-0.34 + (x / 600) * 0.36).toFixed(4);
-        state.bmPinLat = Number(lat);
-        state.bmPinLng = Number(lng);
-        document.getElementById('pinCoordsText').textContent = `${lat}°N, ${Math.abs(lng).toFixed(4)}°${lng >= 0 ? 'E' : 'W'}`;
+      // Card Gallery Prev/Next arrow delegation
+      document.getElementById('carsGrid').addEventListener('click', e => {
+        const gBtn = e.target.closest('.card-gallery-btn');
+        if (!gBtn) return;
+        e.stopPropagation();
+        const carId = gBtn.dataset.galleryCar;
+        const dir = Number(gBtn.dataset.galleryDir || 1);
+        const car = state.cars.find(c => c.id === carId);
+        if (!car) return;
+        const photos = getCarPhotos(car);
+        if (photos.length <= 1) return;
+        const cur = state.cardPhotoIdx[carId] || 0;
+        state.cardPhotoIdx[carId] = (cur + dir + photos.length) % photos.length;
+        renderCars();
+      });
+
+      // Use My GPS Location button
+      document.getElementById('useMyGpsBtn').addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showToast('GPS location is not available in this browser.');
+          return;
+        }
+        showToast('Finding your current location...');
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const lat = Number(pos.coords.latitude.toFixed(5));
+            const lng = Number(pos.coords.longitude.toFixed(5));
+            setPickupPin(lat, lng, true);
+            showToast('Pickup pin moved to your GPS location!');
+          },
+          () => {
+            showToast('Could not access GPS. You can drag the pin or tap the map instead.');
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
       });
 
       // Submit Booking
@@ -2317,17 +2463,18 @@
             const docsBucket = cfg.STORAGE_VERIFICATION_DOCS_BUCKET || 'verification-docs';
             const cleanFileName = name => String(name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_');
 
-            // Upload public car photo under ${user.id}/
-            let uploadedPhotoUrl = null;
-            const carPhotoInput = document.getElementById('carPhotoFile');
-            if (carPhotoInput && carPhotoInput.files && carPhotoInput.files[0]) {
-              const f = carPhotoInput.files[0];
-              const path = `${user.id}/cars/${Date.now()}-${cleanFileName(f.name)}`;
+            // Upload up to 4 public car photos under ${user.id}/
+            const uploadedPhotoUrls = [];
+            const photoFiles = state.selectedCarPhotos.slice(0, 4);
+            for (let i = 0; i < photoFiles.length; i++) {
+              const f = photoFiles[i];
+              const path = `${user.id}/cars/${Date.now()}-${i}-${cleanFileName(f.name)}`;
               const { error: upErr } = await sbClient.storage.from(carPhotosBucket).upload(path, f, { upsert: true });
               if (upErr) throw upErr;
               const { data: pubData } = sbClient.storage.from(carPhotosBucket).getPublicUrl(path);
-              uploadedPhotoUrl = pubData ? pubData.publicUrl : null;
+              if (pubData && pubData.publicUrl) uploadedPhotoUrls.push(pubData.publicUrl);
             }
+            const uploadedPhotoUrl = uploadedPhotoUrls[0] || null;
 
             // Upload private verification docs under ${user.id}/
             let ghanaCardPath = null;
@@ -2385,6 +2532,8 @@
               rate_outside_self_drive: newCar.rate_outside_self_drive,
               rate_outside_with_driver: newCar.rate_outside_with_driver,
               photo_url: uploadedPhotoUrl,
+              photo_urls: uploadedPhotoUrls,
+              is_available: true,
               is_verified: false
             }]);
             if (error) throw error;
@@ -2403,6 +2552,8 @@
         }
 
         e.target.reset();
+        state.selectedCarPhotos = [];
+        renderSelectedCarPhotos();
         state.capturedSelfieFile = null;
         const selfiePrevWrap = document.getElementById('selfiePreviewWrap');
         if (selfiePrevWrap) selfiePrevWrap.classList.add('hidden');
@@ -2583,6 +2734,15 @@
           mOut.classList.remove('hidden');
           mIn.classList.add('hidden');
           mIn.classList.remove('flex');
+        }
+
+        // My Listings nav visibility (any signed-in user)
+        const mlD = document.getElementById('myListingsNavBtnDesktop');
+        const mlM = document.getElementById('myListingsNavBtnMobile');
+        if (mlD) mlD.classList.toggle('hidden', !signedIn);
+        if (mlM) mlM.classList.toggle('hidden', !signedIn);
+        if (!signedIn && state.activeTab === 'mylistings') {
+          switchTab('rent');
         }
 
         // Strict Admin Nav visibility (nachautosgh@gmail.com only)
@@ -3024,9 +3184,12 @@
       function buildWhatsAppBookingUrl(b) {
         const phone = formatGhanaWhatsAppPhone(b.owner_phone || '');
         const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`;
+        const mapsLink = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
+          ? ` https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
+          : '';
         const handoverText = b.handover_type === 'public_hub'
           ? `Safe Public Hub: ${b.hub_name}`
-          : `GhanaPost GPS Pin: ${b.ghanapost_gps || 'Pin dropped'}${b.map_lat ? ` (${Number(b.map_lat).toFixed(4)}, ${Number(b.map_lng).toFixed(4)})` : ''}`;
+          : `GhanaPost GPS Pin: ${b.ghanapost_gps || 'Pin dropped'}${mapsLink}`;
         const msg = [
           `Hello ${b.owner_name || 'Owner'}, I just submitted a booking request on RoadGH (roadgh.com):`,
           ``,
@@ -3350,6 +3513,377 @@
           showToast('Listing deleted (preview).');
           loadAdminData();
           renderCars();
+        }
+      });
+
+      // ---------- Multi-Photo Gallery Helpers ----------
+      function getCarPhotos(car) {
+        if (!car) return [];
+        if (Array.isArray(car.photo_urls) && car.photo_urls.length) {
+          return car.photo_urls.filter(Boolean);
+        }
+        return car.photo_url ? [car.photo_url] : [];
+      }
+
+      function renderBookingModalGallery() {
+        const wrap = document.getElementById('bmGalleryWrap');
+        const img = document.getElementById('bmGalleryImg');
+        const prev = document.getElementById('bmPrevPhoto');
+        const next = document.getElementById('bmNextPhoto');
+        const dots = document.getElementById('bmGalleryDots');
+        const photos = getCarPhotos(state.bookingModalCar);
+        if (!photos.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        state.bmPhotoIdx = ((state.bmPhotoIdx % photos.length) + photos.length) % photos.length;
+        img.src = photos[state.bmPhotoIdx];
+        wrap.classList.remove('hidden');
+        const multi = photos.length > 1;
+        prev.classList.toggle('hidden', !multi);
+        next.classList.toggle('hidden', !multi);
+        dots.classList.toggle('hidden', !multi);
+        if (multi) {
+          dots.innerHTML = photos.map((_, i) =>
+            `<span class="w-1.5 h-1.5 rounded-full ${i === state.bmPhotoIdx ? 'bg-white' : 'bg-white/45'}"></span>`
+          ).join('');
+        }
+      }
+
+      document.getElementById('bmPrevPhoto').addEventListener('click', () => {
+        state.bmPhotoIdx--;
+        renderBookingModalGallery();
+      });
+      document.getElementById('bmNextPhoto').addEventListener('click', () => {
+        state.bmPhotoIdx++;
+        renderBookingModalGallery();
+      });
+
+      function renderSelectedCarPhotos() {
+        const wrap = document.getElementById('carPhotoPreviews');
+        const lbl = document.getElementById('carPhotoCountLabel');
+        lbl.textContent = `${state.selectedCarPhotos.length} / 4 selected`;
+        if (!state.selectedCarPhotos.length) {
+          wrap.classList.add('hidden');
+          wrap.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = state.selectedCarPhotos.map((file, idx) => {
+          const url = URL.createObjectURL(file);
+          const labels = ['Exterior', 'Interior', 'AC / Dash', 'Rear / Trunk'];
+          return `<div class="relative rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+            <img src="${url}" alt="Selected car photo ${idx + 1}" class="w-full h-24 object-cover" />
+            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-semibold">${labels[idx] || 'Photo ' + (idx + 1)}</span>
+            <button type="button" data-remove-photo="${idx}" class="remove-car-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
+          </div>`;
+        }).join('');
+      }
+
+      document.getElementById('carPhotoFile').addEventListener('change', e => {
+        const incoming = Array.from(e.target.files || []);
+        if (!incoming.length) return;
+        const room = Math.max(0, 4 - state.selectedCarPhotos.length);
+        if (incoming.length > room) {
+          showToast('Maximum 4 photos per listing — extra photos were skipped.');
+        }
+        state.selectedCarPhotos = state.selectedCarPhotos.concat(incoming.slice(0, room));
+        e.target.value = '';
+        renderSelectedCarPhotos();
+      });
+
+      document.getElementById('carPhotoPreviews').addEventListener('click', e => {
+        const btn = e.target.closest('.remove-car-photo-btn');
+        if (!btn) return;
+        const idx = Number(btn.dataset.removePhoto);
+        state.selectedCarPhotos.splice(idx, 1);
+        renderSelectedCarPhotos();
+      });
+
+      // ---------- Leaflet + OpenStreetMap Interactive Pickup Map ----------
+      const CITY_CENTERS = {
+        'Accra': [5.6037, -0.1870],
+        'Kumasi': [6.6885, -1.6244],
+        'Tema': [5.6698, -0.0166],
+        'Takoradi': [4.8845, -1.7554],
+        'Cape Coast': [5.1054, -1.2466],
+        'Tamale': [9.4034, -0.8424]
+      };
+      const SAFE_HUB_PINS = [
+        { name: 'Accra Mall', coords: [5.6221, -0.1731] },
+        { name: 'Kotoka Airport (T3)', coords: [5.6052, -0.1668] },
+        { name: 'West Hills Mall', coords: [5.5582, -0.3547] },
+        { name: 'East Legon Shell', coords: [5.6350, -0.1566] },
+        { name: 'Kumasi City Mall', coords: [6.6708, -1.6085] }
+      ];
+      let leafletMap = null;
+      let pickupMarker = null;
+
+      function setPickupPin(lat, lng, pan) {
+        state.bmPinLat = Number(Number(lat).toFixed(5));
+        state.bmPinLng = Number(Number(lng).toFixed(5));
+        const coordEl = document.getElementById('pinCoordsText');
+        if (coordEl) coordEl.textContent = `${state.bmPinLat.toFixed(4)}, ${state.bmPinLng.toFixed(4)}`;
+        if (pickupMarker) pickupMarker.setLatLng([state.bmPinLat, state.bmPinLng]);
+        if (leafletMap && pan) leafletMap.setView([state.bmPinLat, state.bmPinLng], 14);
+      }
+
+      function initOrFocusLeafletMap(cityName) {
+        const container = document.getElementById('leafletPickupMap');
+        if (!container || typeof window.L === 'undefined') return;
+        const center = CITY_CENTERS[cityName] || CITY_CENTERS['Accra'];
+        if (!leafletMap) {
+          leafletMap = L.map(container).setView(center, 12);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(leafletMap);
+
+          SAFE_HUB_PINS.forEach(hub => {
+            const hubIcon = L.divIcon({
+              className: '',
+              html: '<div style="width:14px;height:14px;border-radius:9999px;background:#0F4C3A;border:2px solid #F59E0B;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>',
+              iconSize: [14, 14],
+              iconAnchor: [7, 7]
+            });
+            L.marker(hub.coords, { icon: hubIcon })
+              .addTo(leafletMap)
+              .bindPopup(`<strong>${hub.name}</strong><br/><span style="font-size:11px;">Safe Public Hub</span>`)
+              .on('click', () => {
+                setPickupPin(hub.coords[0], hub.coords[1], false);
+                showToast(`Pin set to ${hub.name}`);
+              });
+          });
+
+          pickupMarker = L.marker(center, { draggable: true }).addTo(leafletMap);
+          pickupMarker.bindPopup('<strong>Pickup Pin</strong><br/><span style="font-size:11px;">Drag to adjust</span>');
+          pickupMarker.on('dragend', () => {
+            const p = pickupMarker.getLatLng();
+            setPickupPin(p.lat, p.lng, false);
+          });
+          leafletMap.on('click', ev => {
+            setPickupPin(ev.latlng.lat, ev.latlng.lng, false);
+          });
+        } else {
+          leafletMap.setView(center, 12);
+          setPickupPin(center[0], center[1], false);
+        }
+        setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 180);
+      }
+
+      // ---------- Owner "My Listings" Panel ----------
+      async function loadOwnerListings() {
+        if (!state.currentUser) return;
+        if (!isLiveMode) {
+          state.ownerCars = state.cars.filter(c => c.owner_name === getUserDisplayLabel(state.currentUser) || c.is_demo_pending);
+          state.ownerIncoming = state.bookings.slice(0, 10);
+          renderOwnerListings();
+          return;
+        }
+        try {
+          const uid = state.currentUser.id;
+          const [carsRes, incRes] = await Promise.all([
+            sbClient.from('cars').select('*').eq('owner_id', uid).order('created_at', { ascending: false }),
+            sbClient.from('bookings').select('*, cars!inner(id, owner_id, year, make, model, plate_number)').eq('cars.owner_id', uid).order('created_at', { ascending: false })
+          ]);
+          if (carsRes.error) throw carsRes.error;
+          state.ownerCars = carsRes.data || [];
+          state.ownerIncoming = incRes.data || [];
+          renderOwnerListings();
+        } catch (err) {
+          showToast('Could not load your listings: ' + friendlyErrorMessage(err));
+        }
+      }
+
+      function renderOwnerListings() {
+        const cars = state.ownerCars || [];
+        const inc = state.ownerIncoming || [];
+        const liveCount = cars.filter(c => c.is_verified && c.is_available !== false).length;
+        const pausedCount = cars.filter(c => !c.is_verified || c.is_available === false).length;
+
+        document.getElementById('ownerStatTotal').textContent = cars.length;
+        document.getElementById('ownerStatLive').textContent = liveCount;
+        document.getElementById('ownerStatPaused').textContent = pausedCount;
+        document.getElementById('ownerStatIncoming').textContent = inc.length;
+        document.getElementById('ownerIncomingCount').textContent = `${inc.length} request${inc.length === 1 ? '' : 's'}`;
+
+        const list = document.getElementById('ownerCarsList');
+        const empty = document.getElementById('ownerCarsEmpty');
+        if (!cars.length) {
+          list.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          list.innerHTML = cars.map(car => {
+            const photos = getCarPhotos(car);
+            const isVerified = Boolean(car.is_verified);
+            const isAvail = car.is_available !== false;
+            const statusPill = !isVerified
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Pending Review</span>'
+              : (isAvail
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Live &amp; Verified</span>'
+                  : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-700">Paused / Booked</span>');
+            const thumb = photos.length
+              ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(car.make)}" class="w-full sm:w-40 h-28 rounded-xl object-cover border border-stone-200 shrink-0" />`
+              : `<div class="w-full sm:w-40 h-28 rounded-xl car-stage flex items-center justify-center shrink-0 px-2">${renderCarSvg(car.category, car.colorHex)}</div>`;
+
+            return `<div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row gap-4">
+              ${thumb}
+              <div class="flex-1 space-y-2 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-extrabold text-brand-950 text-base">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h4>
+                  <span class="font-mono text-[11px] font-bold bg-stone-100 px-2 py-0.5 rounded">${escapeHtml(car.plate_number)}</span>
+                  ${statusPill}
+                </div>
+                <p class="text-xs text-stone-500">${escapeHtml(car.category)} • ${escapeHtml(car.city)} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
+                </div>
+              </div>
+              <div class="flex lg:flex-col justify-end gap-2 shrink-0 lg:w-44">
+                <button type="button" data-edit-prices-id="${escapeHtml(car.id)}" class="owner-edit-prices-btn py-2 px-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold">Edit Prices</button>
+                <button type="button" data-toggle-avail-id="${escapeHtml(car.id)}" data-current-avail="${isAvail}" class="owner-toggle-avail-btn py-2 px-3 rounded-xl border text-xs font-bold ${isAvail ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}">
+                  ${isAvail ? 'Pause Listing' : 'Mark Available'}
+                </button>
+              </div>
+            </div>`;
+          }).join('');
+        }
+
+        const incList = document.getElementById('ownerIncomingList');
+        if (!inc.length) {
+          incList.innerHTML = '<p class="p-6 text-center text-xs text-stone-400">No incoming booking requests yet.</p>';
+        } else {
+          incList.innerHTML = inc.map(b => {
+            const title = b.cars ? `${b.cars.year || ''} ${b.cars.make || ''} ${b.cars.model || ''}`.trim() : (b.car_title || 'Car');
+            const plate = b.cars ? b.cars.plate_number : (b.plate_number || '');
+            const mapsUrl = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
+              ? `https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
+              : '';
+            return `<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-brand-950 text-sm">${escapeHtml(title)}</span>
+                  <span class="font-mono text-[10px] bg-stone-100 px-1.5 py-0.5 rounded">${escapeHtml(plate)}</span>
+                </div>
+                <p class="text-xs text-stone-600">Renter: <strong>${escapeHtml(b.renter_name)}</strong> (${escapeHtml(b.renter_phone)}) • ${escapeHtml(b.start_date)} to ${escapeHtml(b.end_date)}</p>
+                <p class="text-xs text-stone-500">
+                  ${b.trip_scope === 'local' ? 'Local' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'} •
+                  ${b.handover_type === 'public_hub' ? escapeHtml(b.hub_name || 'Safe Hub') : `GPS: ${escapeHtml(b.ghanapost_gps || 'Pin')}`}
+                  ${mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="ml-1.5 font-semibold text-brand-800 hover:underline">Open Map</a>` : ''}
+                </p>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <p class="text-lg font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
+                <p class="text-[11px] font-semibold text-stone-500">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
+              </div>
+            </div>`;
+          }).join('');
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      document.getElementById('myListingsRefreshBtn').addEventListener('click', loadOwnerListings);
+      document.getElementById('myListingsAddCarBtn').addEventListener('click', () => switchTab('list'));
+      document.getElementById('ownerEmptyListBtn').addEventListener('click', () => switchTab('list'));
+
+      document.getElementById('ownerCarsList').addEventListener('click', async e => {
+        const editBtn = e.target.closest('.owner-edit-prices-btn');
+        if (editBtn) {
+          const car = state.ownerCars.find(c => c.id === editBtn.dataset.editPricesId);
+          if (!car) return;
+          state.editPriceCarId = car.id;
+          document.getElementById('editPricesSubtitle').textContent = `${car.year} ${car.make} ${car.model} (${car.plate_number})`;
+          const driverOnly = !car.self_drive_allowed;
+          document.getElementById('epDriverOnly').checked = driverOnly;
+          document.getElementById('epLocalSelf').value = car.rate_local_self_drive || '';
+          document.getElementById('epLocalSelf').disabled = driverOnly;
+          document.getElementById('epOutsideSelf').value = car.rate_outside_self_drive || '';
+          document.getElementById('epOutsideSelf').disabled = driverOnly;
+          document.getElementById('epLocalDriver').value = car.rate_local_with_driver || '';
+          document.getElementById('epOutsideDriver').value = car.rate_outside_with_driver || '';
+          const m = document.getElementById('editPricesModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          return;
+        }
+        const togBtn = e.target.closest('.owner-toggle-avail-btn');
+        if (togBtn) {
+          const carId = togBtn.dataset.toggleAvailId;
+          const nextAvail = togBtn.dataset.currentAvail !== 'true';
+          if (isLiveMode) {
+            const { error } = await sbClient.from('cars').update({ is_available: nextAvail }).eq('id', carId);
+            if (error) { showToast('Could not update availability: ' + friendlyErrorMessage(error)); return; }
+            showToast(nextAvail ? 'Listing marked Available!' : 'Listing paused.');
+            loadOwnerListings();
+            loadLiveCars();
+          } else {
+            state.cars = state.cars.map(c => c.id === carId ? { ...c, is_available: nextAvail } : c);
+            safeSet('roadgh_demo_cars', state.cars);
+            showToast(nextAvail ? 'Listing marked Available (preview).' : 'Listing paused (preview).');
+            loadOwnerListings();
+            renderCars();
+          }
+        }
+      });
+
+      document.getElementById('epDriverOnly').addEventListener('change', e => {
+        const only = e.target.checked;
+        ['epLocalSelf', 'epOutsideSelf'].forEach(id => {
+          const el = document.getElementById(id);
+          el.disabled = only;
+          if (only) el.value = '';
+        });
+      });
+
+      document.getElementById('closeEditPricesModal').addEventListener('click', () => {
+        document.getElementById('editPricesModal').classList.add('hidden');
+        document.getElementById('editPricesModal').classList.remove('flex');
+      });
+
+      document.getElementById('editPricesForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const carId = state.editPriceCarId;
+        if (!carId) return;
+        const driverOnly = document.getElementById('epDriverOnly').checked;
+        const patch = {
+          self_drive_allowed: !driverOnly,
+          rate_local_self_drive: driverOnly ? null : Number(document.getElementById('epLocalSelf').value || 0),
+          rate_local_with_driver: Number(document.getElementById('epLocalDriver').value || 0),
+          rate_outside_self_drive: driverOnly ? null : Number(document.getElementById('epOutsideSelf').value || 0),
+          rate_outside_with_driver: Number(document.getElementById('epOutsideDriver').value || 0)
+        };
+        if (!driverOnly && (!patch.rate_local_self_drive || !patch.rate_outside_self_drive)) {
+          showToast('Enter both Self-Drive rates or check "With Driver Only".');
+          return;
+        }
+        const btn = document.getElementById('savePricesBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        try {
+          if (isLiveMode) {
+            const { error } = await sbClient.from('cars').update(patch).eq('id', carId);
+            if (error) throw error;
+            showToast('Prices updated live!');
+            loadOwnerListings();
+            loadLiveCars();
+          } else {
+            state.cars = state.cars.map(c => c.id === carId ? { ...c, ...patch } : c);
+            safeSet('roadgh_demo_cars', state.cars);
+            showToast('Prices updated (preview)!');
+            loadOwnerListings();
+            renderCars();
+          }
+          document.getElementById('editPricesModal').classList.add('hidden');
+          document.getElementById('editPricesModal').classList.remove('flex');
+        } catch (err) {
+          showToast('Could not update prices: ' + friendlyErrorMessage(err));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Updated Prices';
         }
       });
 
