@@ -108,6 +108,10 @@
             My Bookings
             <span id="bookingsBadgeDesktop" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
+          <button type="button" data-tab="admin" id="adminNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap items-center gap-1.5">
+            Admin
+            <span id="adminPendingBadgeDesktop" class="text-[11px] font-bold bg-amber-500 text-brand-950 px-1.5 py-0.5 rounded-full hidden">0</span>
+          </button>
         </nav>
 
         <!-- Right Status Pill + Account Controls + Mobile Menu Button -->
@@ -143,6 +147,10 @@
           <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
             <span>My Bookings</span>
             <span id="bookingsBadgeMobile" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
+          </button>
+          <button type="button" data-tab="admin" id="adminNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-left items-center justify-between bg-amber-50 border border-amber-200/80 text-brand-950">
+            <span>Admin Approvals</span>
+            <span id="adminPendingBadgeMobile" class="text-[11px] font-bold bg-amber-500 text-brand-950 px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
         </div>
         <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
@@ -661,6 +669,93 @@
         </div>
       </div>
     </section>
+    <!-- ==================== TAB 5: PRIVATE ADMIN APPROVALS ==================== -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">Admin Only</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1.5">RoadGH Approval Dashboard</h2>
+            <p class="text-sm text-stone-500">Review private Ghana Card / Selfie / DVLA docs and approve listings for publication.</p>
+          </div>
+          <button id="adminRefreshBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            Refresh Data
+          </button>
+        </div>
+
+        <!-- KPI Counts -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Pending Review</p>
+            <p id="adminStatPending" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Live Verified</p>
+            <p id="adminStatVerified" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Total Bookings</p>
+            <p id="adminStatBookings" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Waitlist Signups</p>
+            <p id="adminStatWaitlist" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Cars Review List -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-brand-950">Vehicle Listings (Pending First)</h3>
+          <div id="adminCarsList" class="space-y-4"></div>
+          <div id="adminCarsEmpty" class="hidden text-center py-12 bg-white border border-dashed border-stone-300 rounded-2xl text-sm text-stone-500">
+            No listings found yet.
+          </div>
+        </div>
+
+        <!-- Recent Bookings & Waitlist -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
+              <h3 class="font-extrabold text-brand-950 text-base">Recent Bookings</h3>
+              <span id="adminBookingsLabel" class="text-xs font-semibold text-stone-500">0 total</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px]">
+                  <tr>
+                    <th class="px-4 py-2.5">Car / Plate</th>
+                    <th class="px-4 py-2.5">Renter</th>
+                    <th class="px-4 py-2.5">Dates</th>
+                    <th class="px-4 py-2.5 text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsTable" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
+              <h3 class="font-extrabold text-brand-950 text-base">Fuel Sharing Waitlist</h3>
+              <span id="adminWaitlistLabel" class="text-xs font-semibold text-stone-500">0 signups</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px]">
+                  <tr>
+                    <th class="px-4 py-2.5">Route</th>
+                    <th class="px-4 py-2.5">Role</th>
+                    <th class="px-4 py-2.5">Contact</th>
+                  </tr>
+                </thead>
+                <tbody id="adminWaitlistTable" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -1050,6 +1145,60 @@
     </div>
   </div>
 
+  <!-- ==================== BOOKING CONFIRMATION MODAL (WHATSAPP ALERT) ==================== -->
+  <div id="bookingConfirmModal" class="fixed inset-0 z-[57] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-stone-200 p-6 space-y-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-extrabold text-xl text-brand-950">Booking Request Sent!</h3>
+        <p id="bcSummaryText" class="text-sm text-stone-600 mt-1"></p>
+      </div>
+      <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 text-xs text-stone-600 text-left space-y-1" id="bcDetailsBox"></div>
+      <div class="space-y-2.5">
+        <a id="bcWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Notify Owner on WhatsApp
+        </a>
+        <button id="bcViewBookingsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm transition-colors">
+          View My Bookings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFICATION DOC LIGHTBOX MODAL ==================== -->
+  <div id="docLightboxModal" class="fixed inset-0 z-[58] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl border border-stone-200 flex flex-col">
+      <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-2">
+        <h3 id="docLightboxTitle" class="font-extrabold text-brand-950 text-sm sm:text-base truncate">Verification Document</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="docLightboxOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">Open Full Size</a>
+          <button id="closeDocLightbox" type="button" class="p-1.5 rounded-xl hover:bg-stone-100 text-stone-500" aria-label="Close document preview">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 bg-stone-900 flex-1 overflow-auto flex items-center justify-center min-h-[260px]">
+        <img id="docLightboxImg" src="" alt="Verification document preview" class="max-w-full max-h-[70vh] rounded-lg object-contain" />
+        <p id="docLightboxFallback" class="hidden text-white text-xs text-center px-4">Preview unavailable inline — tap <strong>Open Full Size</strong> above to view the document.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DELETE CONFIRM MODAL ==================== -->
+  <div id="adminDeleteModal" class="fixed inset-0 z-[59] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-stone-200 p-6 space-y-4">
+      <h3 class="font-extrabold text-brand-950">Delete this car listing?</h3>
+      <p id="adminDeleteText" class="text-sm text-stone-600">This permanently removes the car listing from RoadGH.</p>
+      <div class="flex gap-2 justify-end">
+        <button id="adminDeleteCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-semibold text-sm hover:bg-stone-200">Keep Listing</button>
+        <button id="adminDeleteConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-brand-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 text-sm font-medium">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
@@ -1135,6 +1284,7 @@
           rate_outside_self_drive: null,
           rate_outside_with_driver: 1950,
           owner_name: 'Kwame Mensah',
+          owner_phone: '0244123456',
           owner_initials: 'KM',
           ghana_card_verified: true,
           is_verified: true
@@ -1159,6 +1309,7 @@
           rate_outside_self_drive: 1100,
           rate_outside_with_driver: 1380,
           owner_name: 'Abena Osei',
+          owner_phone: '0549876543',
           owner_initials: 'AO',
           ghana_card_verified: true,
           is_verified: true
@@ -1183,6 +1334,7 @@
           rate_outside_self_drive: 720,
           rate_outside_with_driver: 950,
           owner_name: 'Yaw Boateng',
+          owner_phone: '0205551212',
           owner_initials: 'YB',
           ghana_card_verified: true,
           is_verified: true
@@ -1207,6 +1359,7 @@
           rate_outside_self_drive: 820,
           rate_outside_with_driver: 1080,
           owner_name: 'Akosua Frimpong',
+          owner_phone: '0248883322',
           owner_initials: 'AF',
           ghana_card_verified: true,
           is_verified: true
@@ -1231,6 +1384,7 @@
           rate_outside_self_drive: null,
           rate_outside_with_driver: 1550,
           owner_name: 'Kofi Adjei',
+          owner_phone: '0552227788',
           owner_initials: 'KA',
           ghana_card_verified: true,
           is_verified: true
@@ -1255,6 +1409,7 @@
           rate_outside_self_drive: 1320,
           rate_outside_with_driver: 1620,
           owner_name: 'Ama Darko',
+          owner_phone: '0276664411',
           owner_initials: 'AD',
           ghana_card_verified: true,
           is_verified: true
@@ -1281,7 +1436,11 @@
         bmPay: 'mtn_momo',
         bmPinLat: 5.6037,
         bmPinLng: -0.1870,
-        cancelTargetId: null
+        cancelTargetId: null,
+        adminCars: [],
+        adminBookings: [],
+        adminWaitlist: [],
+        adminDeleteTargetId: null
       };
 
       // ---------- SVG Vehicle Studio Illustration Generator ----------
@@ -1419,6 +1578,13 @@
         document.getElementById('mobileMenu').classList.add('hidden');
         if (tabId === 'bookings') renderBookings();
         if (tabId === 'fuel') renderWaitlistSaved();
+        if (tabId === 'admin') {
+          if (!isAdminUser()) {
+            switchTab('rent');
+            return;
+          }
+          loadAdminData();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1743,7 +1909,13 @@
                   <p class="text-[11px] text-stone-500 uppercase font-semibold">Owner Rate Total</p>
                   <p class="text-xl font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
                 </div>
-                ${b.status !== 'cancelled' ? `<button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Cancel</button>` : ''}
+                ${b.status !== 'cancelled' ? `
+                  <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5">
+                    <a href="${escapeHtml(buildWhatsAppBookingUrl(b))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap">
+                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Notify Owner
+                    </a>
+                    <button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Cancel</button>
+                  </div>` : ''}
               </div>
             </div>`;
         }).join('');
@@ -1773,7 +1945,7 @@
         try {
           const { data, error } = await sbClient
             .from('cars')
-            .select('*, profiles(full_name, avatar_initials, ghana_card_verified)')
+            .select('*, profiles(full_name, phone, avatar_initials, ghana_card_verified)')
             .eq('is_verified', true)
             .order('created_at', { ascending: false });
           if (!error && Array.isArray(data) && data.length) {
@@ -1798,6 +1970,7 @@
               rate_outside_with_driver: row.rate_outside_with_driver,
               photo_url: row.photo_url,
               owner_name: row.profiles?.full_name || 'Verified Owner',
+              owner_phone: row.profiles?.phone || '',
               owner_initials: row.profiles?.avatar_initials || 'VO',
               ghana_card_verified: Boolean(row.profiles?.ghana_card_verified)
             }));
@@ -1942,6 +2115,8 @@
           car_id: car.id,
           car_title: `${car.year} ${car.make} ${car.model}`,
           plate_number: car.plate_number,
+          owner_name: car.owner_name || 'Owner',
+          owner_phone: car.owner_phone || '',
           renter_name: document.getElementById('bmRenterName').value.trim(),
           renter_phone: document.getElementById('bmRenterPhone').value.trim(),
           trip_scope: state.bmScope,
@@ -1993,8 +2168,7 @@
         closeBookingModal();
         e.target.reset();
         updateBookingBadges();
-        showToast('Booking request sent! Redirecting to My Bookings.');
-        switchTab('bookings');
+        openBookingConfirmModal(booking);
       });
 
       // Cancel booking modal flow
@@ -2373,6 +2547,22 @@
           mOut.classList.remove('hidden');
           mIn.classList.add('hidden');
           mIn.classList.remove('flex');
+        }
+
+        // Strict Admin Nav visibility (nachautosgh@gmail.com only)
+        const adminCheck = isAdminUser();
+        const admD = document.getElementById('adminNavBtnDesktop');
+        const admM = document.getElementById('adminNavBtnMobile');
+        if (admD) {
+          admD.classList.toggle('hidden', !adminCheck);
+          admD.classList.toggle('flex', adminCheck);
+        }
+        if (admM) {
+          admM.classList.toggle('hidden', !adminCheck);
+          admM.classList.toggle('flex', adminCheck);
+        }
+        if (!adminCheck && state.activeTab === 'admin') {
+          switchTab('rent');
         }
 
         // List Your Car banner (show in Live mode when signed out)
@@ -2775,6 +2965,357 @@
           updateAuthUI();
         }
       }
+
+      // ---------- Admin Check (Strictly nachautosgh@gmail.com) ----------
+      const ADMIN_EMAIL = 'nachautosgh@gmail.com';
+      function isAdminUser() {
+        const email = state.currentUser && state.currentUser.email
+          ? String(state.currentUser.email).trim().toLowerCase()
+          : '';
+        return email === ADMIN_EMAIL;
+      }
+
+      // ---------- WhatsApp Phone Sanitizer & Pre-Filled Booking Alert ----------
+      function formatGhanaWhatsAppPhone(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('233') && digits.length >= 12) return digits;
+        if (digits.startsWith('0') && digits.length === 10) return '233' + digits.slice(1);
+        if (digits.length === 9) return '233' + digits;
+        return digits;
+      }
+
+      function buildWhatsAppBookingUrl(b) {
+        const phone = formatGhanaWhatsAppPhone(b.owner_phone || '');
+        const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`;
+        const handoverText = b.handover_type === 'public_hub'
+          ? `Safe Public Hub: ${b.hub_name}`
+          : `GhanaPost GPS Pin: ${b.ghanapost_gps || 'Pin dropped'}${b.map_lat ? ` (${Number(b.map_lat).toFixed(4)}, ${Number(b.map_lng).toFixed(4)})` : ''}`;
+        const msg = [
+          `Hello ${b.owner_name || 'Owner'}, I just submitted a booking request on RoadGH (roadgh.com):`,
+          ``,
+          `Car: ${b.car_title} (${b.plate_number})`,
+          `Dates: ${b.start_date} to ${b.end_date} (${b.total_days} day${b.total_days > 1 ? 's' : ''})`,
+          `Trip: ${tripText}`,
+          `Handover: ${handoverText}`,
+          `Payment: ${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}`,
+          `Total: ${fmtGHS(b.total_amount_ghs)}`,
+          ``,
+          `Renter: ${b.renter_name} (${b.renter_phone})`
+        ].join('\n');
+        return phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+
+      function openBookingConfirmModal(booking) {
+        document.getElementById('bcSummaryText').textContent =
+          `${booking.car_title} (${booking.plate_number}) • ${fmtGHS(booking.total_amount_ghs)}`;
+        const handoverLine = booking.handover_type === 'public_hub'
+          ? `Hub: ${booking.hub_name}`
+          : `GPS Pin: ${booking.ghanapost_gps || 'Pin dropped'}`;
+        document.getElementById('bcDetailsBox').innerHTML =
+          `<div><strong>Dates:</strong> ${escapeHtml(booking.start_date)} to ${escapeHtml(booking.end_date)} (${booking.total_days} day${booking.total_days > 1 ? 's' : ''})</div>` +
+          `<div><strong>Trip:</strong> ${booking.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${booking.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}</div>` +
+          `<div><strong>Handover:</strong> ${escapeHtml(handoverLine)}</div>` +
+          `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
+        document.getElementById('bcWhatsAppBtn').href = buildWhatsAppBookingUrl(booking);
+        const m = document.getElementById('bookingConfirmModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      document.getElementById('bcViewBookingsBtn').addEventListener('click', () => {
+        const m = document.getElementById('bookingConfirmModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        switchTab('bookings');
+      });
+      document.getElementById('bookingConfirmModal').addEventListener('click', e => {
+        if (e.target.id === 'bookingConfirmModal') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+
+      // ---------- Private Doc Lightbox ----------
+      function openDocLightbox(title, url) {
+        document.getElementById('docLightboxTitle').textContent = title || 'Verification Document';
+        document.getElementById('docLightboxOpenTab').href = url;
+        const img = document.getElementById('docLightboxImg');
+        const fallback = document.getElementById('docLightboxFallback');
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        img.src = url;
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+        const m = document.getElementById('docLightboxModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      document.getElementById('closeDocLightbox').addEventListener('click', () => {
+        const m = document.getElementById('docLightboxModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.getElementById('docLightboxImg').src = '';
+      });
+      document.getElementById('docLightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'docLightboxModal') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+          document.getElementById('docLightboxImg').src = '';
+        }
+      });
+
+      // ---------- Admin Dashboard Data & Actions ----------
+      function updateAdminPendingBadges(count) {
+        ['adminPendingBadgeDesktop', 'adminPendingBadgeMobile'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = count;
+          el.classList.toggle('hidden', !count || !isAdminUser());
+        });
+      }
+
+      async function loadAdminData() {
+        if (!isAdminUser()) return;
+        if (!isLiveMode) {
+          state.adminCars = state.cars.slice();
+          state.adminBookings = state.bookings.slice();
+          state.adminWaitlist = state.waitlist.slice();
+          renderAdminDashboard();
+          return;
+        }
+        try {
+          const [carsRes, bookingsRes, waitlistRes] = await Promise.all([
+            sbClient.from('cars').select('*, profiles(full_name, phone, ghana_card_doc_path, dvla_doc_path, ghana_card_verified)').order('is_verified', { ascending: true }).order('created_at', { ascending: false }),
+            sbClient.from('bookings').select('*, cars(make, model, year, plate_number)').order('created_at', { ascending: false }).limit(50),
+            sbClient.from('fuel_share_waitlist').select('*').order('created_at', { ascending: false }).limit(100)
+          ]);
+          if (carsRes.error) throw carsRes.error;
+          state.adminCars = carsRes.data || [];
+          state.adminBookings = bookingsRes.data || [];
+          state.adminWaitlist = waitlistRes.data || [];
+          renderAdminDashboard();
+        } catch (err) {
+          showToast('Could not load admin data: ' + friendlyErrorMessage(err));
+        }
+      }
+
+      function renderAdminDashboard() {
+        const pending = state.adminCars.filter(c => !c.is_verified).length;
+        const verified = state.adminCars.filter(c => c.is_verified).length;
+        document.getElementById('adminStatPending').textContent = pending;
+        document.getElementById('adminStatVerified').textContent = verified;
+        document.getElementById('adminStatBookings').textContent = state.adminBookings.length;
+        document.getElementById('adminStatWaitlist').textContent = state.adminWaitlist.length;
+        document.getElementById('adminBookingsLabel').textContent = `${state.adminBookings.length} total`;
+        document.getElementById('adminWaitlistLabel').textContent = `${state.adminWaitlist.length} signups`;
+        updateAdminPendingBadges(pending);
+
+        const list = document.getElementById('adminCarsList');
+        const empty = document.getElementById('adminCarsEmpty');
+        if (!state.adminCars.length) {
+          list.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          list.innerHTML = state.adminCars.map(car => {
+            const ownerName = car.profiles?.full_name || car.owner_name || 'Owner';
+            const ownerPhone = car.profiles?.phone || car.owner_phone || '';
+            const ownerId = car.owner_id || '';
+            const isVerified = Boolean(car.is_verified);
+            const media = car.photo_url
+              ? `<img src="${escapeHtml(car.photo_url)}" alt="${escapeHtml(car.make)}" class="w-full sm:w-44 h-32 rounded-xl object-cover border border-stone-200 shrink-0" />`
+              : `<div class="w-full sm:w-44 h-32 rounded-xl car-stage flex items-center justify-center shrink-0 px-2">${renderCarSvg(car.category, car.colorHex)}</div>`;
+
+            return `
+              <div class="bg-white border ${isVerified ? 'border-emerald-200' : 'border-amber-300'} rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row gap-4">
+                ${media}
+                <div class="flex-1 space-y-2.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-extrabold text-brand-950 text-base">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h4>
+                    <span class="font-mono text-[11px] font-bold bg-stone-100 border border-stone-200 px-2 py-0.5 rounded">${escapeHtml(car.plate_number)}</span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isVerified ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
+                      ${isVerified ? 'Live Verified' : 'Pending Review'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-stone-600">
+                    ${escapeHtml(car.category)} • ${escapeHtml(car.color)} • ${escapeHtml(car.city)}${car.neighborhood ? ', ' + escapeHtml(car.neighborhood) : ''} • Owner: <strong>${escapeHtml(ownerName)}</strong>${ownerPhone ? ' (' + escapeHtml(ownerPhone) + ')' : ''}
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-[11px]">
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card Front — ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                      <i data-lucide="id-card" class="w-3.5 h-3.5"></i> Ghana Card Front
+                    </button>
+                    <button type="button" data-doc-type="selfie-ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="" data-label="Selfie Holding Ghana Card — ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i> Selfie Holding Card
+                    </button>
+                    <button type="button" data-doc-type="dvla" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.dvla_doc_path || '')}" data-label="DVLA Roadworthy — ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                      <i data-lucide="file-text" class="w-3.5 h-3.5"></i> DVLA / Insurance
+                    </button>
+                  </div>
+                </div>
+                <div class="flex lg:flex-col justify-end gap-2 shrink-0 lg:w-44">
+                  ${!isVerified
+                    ? `<button type="button" data-approve-id="${escapeHtml(car.id)}" data-owner-id="${escapeHtml(ownerId)}" class="admin-approve-btn flex-1 lg:flex-none py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Approve &amp; Publish</button>`
+                    : `<button type="button" data-unpublish-id="${escapeHtml(car.id)}" class="admin-unpublish-btn flex-1 lg:flex-none py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Unpublish</button>`}
+                  <button type="button" data-delete-id="${escapeHtml(car.id)}" data-delete-title="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model + ' (' + car.plate_number + ')')}" class="admin-delete-btn py-2 px-3 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Reject / Delete</button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        // Recent Bookings Table
+        const bTable = document.getElementById('adminBookingsTable');
+        bTable.innerHTML = state.adminBookings.length
+          ? state.adminBookings.map(b => {
+              const title = b.car_title || (b.cars ? `${b.cars.year || ''} ${b.cars.make || ''} ${b.cars.model || ''}`.trim() : 'Car');
+              const plate = b.plate_number || (b.cars ? b.cars.plate_number : '');
+              return `<tr>
+                <td class="px-4 py-2.5"><div class="font-semibold text-brand-950">${escapeHtml(title)}</div><div class="font-mono text-[10px] text-stone-500">${escapeHtml(plate)}</div></td>
+                <td class="px-4 py-2.5"><div>${escapeHtml(b.renter_name)}</div><div class="text-[10px] text-stone-500">${escapeHtml(b.renter_phone)}</div></td>
+                <td class="px-4 py-2.5 text-stone-600">${escapeHtml(b.start_date)}<br/><span class="text-[10px]">${escapeHtml(b.end_date)}</span></td>
+                <td class="px-4 py-2.5 text-right font-bold text-brand-950">${fmtGHS(b.total_amount_ghs)}</td>
+              </tr>`;
+            }).join('')
+          : '<tr><td colspan="4" class="px-4 py-6 text-center text-stone-400">No bookings yet.</td></tr>';
+
+        // Waitlist Table
+        const wTable = document.getElementById('adminWaitlistTable');
+        wTable.innerHTML = state.adminWaitlist.length
+          ? state.adminWaitlist.map(w => `<tr>
+              <td class="px-4 py-2.5 font-semibold text-brand-950">${escapeHtml(w.route_interest)}</td>
+              <td class="px-4 py-2.5 capitalize text-stone-600">${escapeHtml(w.role_preference)}</td>
+              <td class="px-4 py-2.5 text-stone-600">${escapeHtml(w.email || '')}${w.email && w.phone ? '<br/>' : ''}${escapeHtml(w.phone || '')}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="3" class="px-4 py-6 text-center text-stone-400">No waitlist signups yet.</td></tr>';
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      async function openPrivateDocSignedUrl(ownerId, docPrefix, fallbackPath, title) {
+        if (!isLiveMode) {
+          showToast('Signed private document previews are active once connected to Live mode.');
+          return;
+        }
+        try {
+          const docsBucket = cfg.STORAGE_VERIFICATION_DOCS_BUCKET || 'verification-docs';
+          let targetPath = fallbackPath || '';
+
+          // Look inside ${ownerId}/ folder so selfie-ghana-card-* and latest uploads always resolve
+          if (ownerId) {
+            const { data: files } = await sbClient.storage.from(docsBucket).list(ownerId, {
+              limit: 50,
+              sortBy: { column: 'created_at', order: 'desc' }
+            });
+            if (Array.isArray(files) && files.length) {
+              const match = files.find(f => String(f.name || '').startsWith(docPrefix));
+              if (match) targetPath = `${ownerId}/${match.name}`;
+            }
+          }
+
+          if (!targetPath) {
+            showToast('No file uploaded yet for this document.');
+            return;
+          }
+
+          const { data, error } = await sbClient.storage.from(docsBucket).createSignedUrl(targetPath, 3600);
+          if (error || !data || !data.signedUrl) throw error || new Error('Could not create link.');
+          openDocLightbox(title, data.signedUrl);
+        } catch (err) {
+          showToast('Could not open document: ' + friendlyErrorMessage(err));
+        }
+      }
+
+      document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminData);
+      document.getElementById('adminCarsList').addEventListener('click', async e => {
+        const docBtn = e.target.closest('.admin-doc-btn');
+        if (docBtn) {
+          openPrivateDocSignedUrl(docBtn.dataset.ownerId, docBtn.dataset.docType, docBtn.dataset.fallbackPath, docBtn.dataset.label);
+          return;
+        }
+        const approveBtn = e.target.closest('.admin-approve-btn');
+        if (approveBtn) {
+          const carId = approveBtn.dataset.approveId;
+          const ownerId = approveBtn.dataset.ownerId;
+          if (isLiveMode) {
+            const { error } = await sbClient.from('cars').update({ is_verified: true }).eq('id', carId);
+            if (error) { showToast('Approval failed: ' + friendlyErrorMessage(error)); return; }
+            if (ownerId) await sbClient.from('profiles').update({ ghana_card_verified: true }).eq('id', ownerId);
+            showToast('Listing approved & published!');
+            loadAdminData();
+            loadLiveCars();
+          } else {
+            state.cars = state.cars.map(c => c.id === carId ? { ...c, is_verified: true, is_demo_pending: false } : c);
+            safeSet('roadgh_demo_cars', state.cars);
+            showToast('Listing approved (preview).');
+            loadAdminData();
+            renderCars();
+          }
+          return;
+        }
+        const unpubBtn = e.target.closest('.admin-unpublish-btn');
+        if (unpubBtn) {
+          const carId = unpubBtn.dataset.unpublishId;
+          if (isLiveMode) {
+            const { error } = await sbClient.from('cars').update({ is_verified: false }).eq('id', carId);
+            if (error) { showToast('Update failed: ' + friendlyErrorMessage(error)); return; }
+            showToast('Listing unpublished.');
+            loadAdminData();
+            loadLiveCars();
+          } else {
+            state.cars = state.cars.map(c => c.id === carId ? { ...c, is_verified: false } : c);
+            safeSet('roadgh_demo_cars', state.cars);
+            showToast('Listing unpublished (preview).');
+            loadAdminData();
+            renderCars();
+          }
+          return;
+        }
+        const delBtn = e.target.closest('.admin-delete-btn');
+        if (delBtn) {
+          state.adminDeleteTargetId = delBtn.dataset.deleteId;
+          document.getElementById('adminDeleteText').textContent = `Permanently delete ${delBtn.dataset.deleteTitle}?`;
+          const m = document.getElementById('adminDeleteModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        }
+      });
+
+      document.getElementById('adminDeleteCancelBtn').addEventListener('click', () => {
+        state.adminDeleteTargetId = null;
+        document.getElementById('adminDeleteModal').classList.add('hidden');
+        document.getElementById('adminDeleteModal').classList.remove('flex');
+      });
+      document.getElementById('adminDeleteConfirmBtn').addEventListener('click', async () => {
+        const id = state.adminDeleteTargetId;
+        state.adminDeleteTargetId = null;
+        document.getElementById('adminDeleteModal').classList.add('hidden');
+        document.getElementById('adminDeleteModal').classList.remove('flex');
+        if (!id) return;
+        if (isLiveMode) {
+          const { error } = await sbClient.from('cars').delete().eq('id', id);
+          if (error) { showToast('Delete failed: ' + friendlyErrorMessage(error)); return; }
+          showToast('Listing deleted.');
+          loadAdminData();
+          loadLiveCars();
+        } else {
+          state.cars = state.cars.filter(c => c.id !== id);
+          safeSet('roadgh_demo_cars', state.cars);
+          showToast('Listing deleted (preview).');
+          loadAdminData();
+          renderCars();
+        }
+      });
 
       // ---------- Init ----------
       updateModeUI();
