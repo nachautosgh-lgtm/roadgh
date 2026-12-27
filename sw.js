@@ -1,5 +1,5 @@
-// RoadGH v6 minimal safe service worker
-// Enables Install App prompt while keeping config.js, index.html, Supabase, and map tiles strictly network-first/only.
+// RoadGH v7 minimal safe service worker
+// Enables Install App prompt while keeping config.js, index.html, Supabase, and map tiles strictly network-only.
 self.addEventListener('install', () => {
   self.skipWaiting();
 });

@@ -1,13 +1,13 @@
 {
   "name": "RoadGH \u2014 Car Rentals in Ghana",
   "short_name": "RoadGH",
-  "description": "Turn your car into side income. Rent verified 2015+ cars with working AC across Ghana.",
+  "description": "Rent verified 2015+ cars with working AC or join Ride Share across Accra, Kumasi, Tema, and beyond.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0F4C3A",
-  "theme_color": "#0F4C3A",
+  "background_color": "#0F1E3A",
+  "theme_color": "#0F1E3A",
   "icons": [
     {
       "src": "./icon-192.png",

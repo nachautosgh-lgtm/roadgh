@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RoadGH — Car Rentals Marketplace in Ghana (roadgh.com)</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0F4C3A" />
+  <meta name="theme-color" content="#0F1E3A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E3A'/%3E%3Cpath d='M32 10L50 16L48 36C46 45 40 51 32 56C24 51 18 45 16 36L14 16L32 10Z' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M19 42C26 34 36 28 50 24C40 31 31 38 25 46Z' fill='%23FFFFFF'/%3E%3Cpath d='M28 48C34 40 41 33 48 28C43 35 37 43 33 50Z' fill='%23C68B2C'/%3E%3C/svg%3E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RoadGH" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -22,24 +23,29 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['DM Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
           colors: {
             brand: {
-              950: '#07271D',
-              900: '#0B3D2E',
-              800: '#0F513D',
-              700: '#146B50',
-              100: '#E6F2ED',
-              50: '#F2F8F5'
+              950: '#091326',
+              900: '#0F1E3A',
+              800: '#182C50',
+              700: '#223B68',
+              300: '#94A3B8',
+              200: '#CBD5E1',
+              100: '#E4EAF3',
+              50: '#F1F4F9'
             },
             gold: {
-              600: '#B87E14',
-              500: '#D99B26',
-              400: '#EBB43B',
-              100: '#FCF3DC',
-              50: '#FEF9EC'
+              600: '#B07822',
+              500: '#C68B2C',
+              400: '#D7A048',
+              100: '#F8EEDA',
+              50: '#FCF8F0'
             },
-            surface: '#F7F8F6'
+            surface: '#F7F8FA'
           }
         }
       }
@@ -47,19 +53,22 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-      background-color: #F7F8F6;
-      color: #14201C;
+      font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+      background-color: #F7F8FA;
+      color: #0F1E3A;
+    }
+    h1, h2, h3, h4, .font-display, .nav-tab, button[type="submit"] {
+      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     }
     .gh-accent-bar {
       height: 3px;
-      background: linear-gradient(90deg, #C83E37 0% 33.33%, #EAB308 33.33% 66.66%, #15803D 66.66% 100%);
+      background: linear-gradient(90deg, #0F1E3A 0% 62%, #C68B2C 62% 100%);
     }
     .car-stage {
-      background: radial-gradient(circle at 50% 32%, rgba(255,255,255,0.95) 0%, #EEF1EC 62%, #E2E7DF 100%);
+      background: radial-gradient(circle at 50% 32%, #FFFFFF 0%, #EFF2F6 64%, #E2E8F0 100%);
     }
     .tab-btn-active {
-      background-color: #0B3D2E;
+      background-color: #0F1E3A;
       color: #FFFFFF;
     }
     .modal-backdrop {
@@ -85,22 +94,22 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand Logo -->
+        <!-- Brand Logo (Shield & Road Emblem) -->
         <button id="logoHomeBtn" type="button" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 16L6.5 9.5C7 8.2 8.2 7.5 9.6 7.5H14.4C15.8 7.5 17 8.2 17.5 9.5L20 16" stroke="#F5C451" stroke-width="2" stroke-linecap="round"/>
-              <path d="M3 16H21V18.5C21 19.1 20.6 19.5 20 19.5H19C18.4 19.5 18 19.1 18 18.5V18H6V18.5C6 19.1 5.6 19.5 5 19.5H4C3.4 19.5 3 19.1 3 18.5V16Z" fill="#FFFFFF"/>
-              <circle cx="7.5" cy="14" r="1.2" fill="#F5C451"/>
-              <circle cx="16.5" cy="14" r="1.2" fill="#F5C451"/>
+          <div class="w-10 h-10 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm shrink-0">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6L52 13L50 35C48 45 41 52 32 58C23 52 16 45 14 35L12 13L32 6Z" fill="#091326" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M16 42C24 33 36 26 53 21C42 29 31 37 24 47Z" fill="#FFFFFF"/>
+              <path d="M22 42L27 37M31 34L36 30M40 27L44 25" stroke="#091326" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 50C34 41 42 33 50 28C44 37 37 45 33 53Z" fill="#C68B2C"/>
+              <path d="M15 39C20 35 26 31 33 28" stroke="#C68B2C" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
           <div>
             <div class="flex items-center gap-1.5 leading-none">
-              <span class="font-extrabold text-lg tracking-tight text-brand-950">Road<span class="text-gold-500">GH</span></span>
-              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider text-brand-800 bg-brand-100 px-1.5 py-0.5 rounded">Beta</span>
+              <span class="font-display font-extrabold text-xl tracking-tight text-brand-900">Road<span class="text-gold-500">GH</span></span>
             </div>
-            <p class="text-[11px] text-stone-500 leading-tight mt-0.5 hidden sm:block">roadgh.com</p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 leading-tight mt-0.5 hidden sm:block">Car Rentals · Ghana</p>
           </div>
         </button>
 
@@ -109,7 +118,7 @@
           <button type="button" data-tab="rent" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">Rent a Car</button>
           <button type="button" data-tab="list" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">List Your Car</button>
           <button type="button" data-tab="fuel" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
-            Fuel Sharing
+            Ride Share
             <span class="text-[10px] font-bold bg-gold-100 text-gold-600 px-1.5 py-0.5 rounded-md">Soon</span>
           </button>
           <button type="button" data-tab="bookings" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
@@ -152,7 +161,7 @@
           <button type="button" data-tab="rent" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">Rent a Car</button>
           <button type="button" data-tab="list" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">List Your Car</button>
           <button type="button" data-tab="fuel" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
-            <span>Fuel Sharing</span>
+            <span>Ride Share</span>
             <span class="text-[10px] font-bold bg-gold-100 text-gold-600 px-1.5 py-0.5 rounded">Soon</span>
           </button>
           <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
@@ -182,14 +191,14 @@
     </div>
   </header>
 
-  <!-- Launch Banner -->
-  <div class="bg-brand-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+  <!-- Launch Strip -->
+  <div class="bg-brand-900 text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 font-medium">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-500 text-brand-950 font-bold text-[11px] uppercase tracking-wide">Launch Promo</span>
-        <span>Free for the first 6 months • <strong>GH₵ 0 to register</strong> — Set your own price.</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-500 text-white font-bold text-[10px] uppercase tracking-wide">Launch</span>
+        <span>Free for the first 6 months · <strong>GH₵ 0 to list</strong> — Owners set their own prices.</span>
       </div>
-      <span class="text-brand-100/80 text-xs hidden sm:inline">Zero platform commissions during launch</span>
+      <span class="text-slate-300 hidden sm:inline">Zero platform fees during launch</span>
     </div>
   </div>
 
@@ -197,66 +206,55 @@
   <main class="flex-1">
     <!-- ==================== TAB 1: RENT A CAR ==================== -->
     <section id="tab-rent" class="tab-panel">
-      <!-- Hero -->
-      <div class="relative overflow-hidden bg-brand-900 text-white">
-        <div class="absolute inset-0 opacity-20 pointer-events-none"
-             style="background: radial-gradient(circle at 82% 20%, #D99B26 0%, transparent 45%), radial-gradient(circle at 12% 85%, #1A7F5E 0%, transparent 50%);"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-5">
-              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-gold-400">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                Strict 2015+ Models • Working AC • Ghana Card Verified Owners
-              </div>
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
-                Turn your car into side income. <span class="text-gold-400">Free pricing</span> set by owners.
-              </h1>
-              <p class="text-brand-100/90 text-base sm:text-lg max-w-2xl leading-relaxed">
-                Rent directly from verified car owners across Accra, Kumasi, and Tema. Compare owner-set Local and Outside City rates — Self-Drive or With Driver — with GH₵ 0 platform fees for the first 6 months.
-              </p>
-              <div class="flex flex-wrap gap-3 pt-1">
-                <button id="heroBrowseBtn" type="button" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brand-950 font-bold text-sm transition-colors shadow-sm flex items-center gap-2">
-                  <i data-lucide="car" class="w-4 h-4"></i>
-                  Browse Verified Cars
-                </button>
-                <button id="heroListBtn" type="button" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors flex items-center gap-2">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                  List Your Car (GH₵ 0)
-                </button>
-              </div>
+      <!-- Compact Clean Hero + Two Service Cards -->
+      <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="max-w-3xl space-y-4">
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-brand-900 leading-[1.12]">
+              Rent a car or share a ride across Ghana.
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Verified 2015+ vehicles with working AC and direct owner-set prices across Accra, Kumasi, Tema, and beyond.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="heroBrowseBtn" type="button" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition-colors shadow-sm flex items-center gap-2">
+                <i data-lucide="car" class="w-4 h-4"></i>
+                Browse Rentals
+              </button>
+              <button id="heroListBtn" type="button" class="px-5 py-3 rounded-xl bg-white hover:bg-brand-50 border border-brand-900 text-brand-900 font-bold text-sm transition-colors flex items-center gap-2">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                List Your Car
+              </button>
             </div>
+            <p id="heroStatusNote" class="text-xs text-slate-500 flex items-center gap-1.5 pt-1">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-gold-500 shrink-0"></i>
+              <span>Demo catalog active until you add Supabase keys in <code class="bg-slate-100 px-1.5 py-0.5 rounded text-brand-900">config.js</code>.</span>
+            </p>
+          </div>
 
-            <!-- Hero Highlight Card -->
-            <div class="lg:col-span-5">
-              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold uppercase tracking-wider text-gold-400">RoadGH Launch Standard</span>
-                  <span class="text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full font-semibold">Verified Only</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="bg-brand-950/55 rounded-xl p-3.5 border border-white/10">
-                    <p class="text-2xl font-extrabold text-white">GH₵ 0</p>
-                    <p class="text-xs text-brand-100/80 mt-0.5">To register &amp; list (6 mos)</p>
-                  </div>
-                  <div class="bg-brand-950/55 rounded-xl p-3.5 border border-white/10">
-                    <p class="text-2xl font-extrabold text-gold-400">2015+</p>
-                    <p class="text-xs text-brand-100/80 mt-0.5">Model year + working AC</p>
-                  </div>
-                  <div class="bg-brand-950/55 rounded-xl p-3.5 border border-white/10">
-                    <p class="text-2xl font-extrabold text-white">100%</p>
-                    <p class="text-xs text-brand-100/80 mt-0.5">Owner-set daily rates</p>
-                  </div>
-                  <div class="bg-brand-950/55 rounded-xl p-3.5 border border-white/10">
-                    <p class="text-2xl font-extrabold text-gold-400">5 Hubs</p>
-                    <p class="text-xs text-brand-100/80 mt-0.5">Safe public handovers</p>
-                  </div>
-                </div>
-                <p id="heroStatusNote" class="text-xs text-brand-100/75 flex items-center gap-1.5">
-                  <i data-lucide="info" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
-                  <span>Demo catalog active until you add Supabase keys in <code class="bg-white/10 px-1.5 py-0.5 rounded text-white">config.js</code>.</span>
-                </p>
+          <!-- Two Side-by-Side Service Cards -->
+          <div class="grid sm:grid-cols-2 gap-4 mt-7">
+            <button id="cardCarRentalsBtn" type="button" class="group text-left bg-surface hover:bg-white border border-slate-200 hover:border-brand-900 rounded-2xl p-5 transition-all shadow-sm flex items-start justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">LIVE</span>
+                <h2 class="font-display font-extrabold text-lg text-brand-900">Car Rentals</h2>
+                <p class="text-sm text-slate-600">Verified 2015+ cars with AC &amp; owner-set prices.</p>
               </div>
-            </div>
+              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-900 flex items-center justify-center shrink-0 group-hover:bg-brand-900 group-hover:text-white transition-colors">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+            </button>
+
+            <button id="cardRideShareBtn" type="button" class="group text-left bg-surface hover:bg-white border border-slate-200 hover:border-gold-500 rounded-2xl p-5 transition-all shadow-sm flex items-start justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold text-[10px] uppercase tracking-wider">COMING SOON</span>
+                <h2 class="font-display font-extrabold text-lg text-brand-900">Ride Share</h2>
+                <p class="text-sm text-slate-600">Split fuel &amp; trip costs on Accra, Kumasi &amp; daily routes.</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-gold-50 text-gold-600 border border-gold-400/30 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-white transition-colors">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -305,13 +303,43 @@
         <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
 
         <!-- Empty State -->
-        <div id="carsEmpty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-stone-300 mt-6">
-          <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-500 flex items-center justify-center mx-auto mb-3">
+        <div id="carsEmpty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mt-6">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
             <i data-lucide="search-x" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-base font-bold text-stone-800">No cars match your filters</h3>
-          <p class="text-sm text-stone-500 mt-1">Try switching category to All or clearing your search term.</p>
+          <h3 class="text-base font-bold text-brand-900">No cars match your filters</h3>
+          <p class="text-sm text-slate-500 mt-1">Try switching category to All or clearing your search term.</p>
           <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- About RoadGH Section (Real Promises Only) -->
+      <div id="aboutRoadGH" class="bg-white border-t border-slate-200 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-gold-500">About RoadGH</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1.5">Built for safer travel in Ghana</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+              RoadGH connects travelers, families, and professionals directly with verified local car owners — clean 2015+ vehicles with working AC, clear pricing, and safe public handovers.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="rounded-2xl bg-surface border border-slate-200 p-5 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">1</div>
+              <h3 class="font-display font-bold text-base text-brand-900">Verified owners &amp; vehicles</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Manual Ghana Card, live selfie, and DVLA document checks before cars go live.</p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-slate-200 p-5 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">2</div>
+              <h3 class="font-display font-bold text-base text-brand-900">Direct owner-set prices</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">No hidden middleman markups. GH₵ 0 to list during our 6-month launch.</p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-slate-200 p-5 space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">3</div>
+              <h3 class="font-display font-bold text-base text-brand-900">Safe public pickup hubs</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Meet at recognized hubs like Accra Mall, Airport T3, East Legon, or Kumasi City Mall with WhatsApp confirmation and a live map pin.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -571,20 +599,34 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: FUEL SHARING WAITLIST ==================== -->
+    <!-- ==================== TAB 3: RIDE SHARE WAITLIST ==================== -->
     <section id="tab-fuel" class="tab-panel hidden">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-sm">
-          <div class="bg-brand-950 text-white p-7 sm:p-10 relative overflow-hidden">
-            <div class="absolute right-0 bottom-0 w-64 h-64 rounded-full bg-gold-500/20 blur-3xl pointer-events-none"></div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              Phase 2 • Coming Soon — Join Waitlist
+        <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+          <div class="bg-brand-900 text-white p-7 sm:p-10 relative overflow-hidden">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-gold-500 text-white text-xs font-bold uppercase tracking-wider">
+              COMING SOON · EARLY WAITLIST
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight">Fuel Sharing Across Ghana</h2>
-            <p class="text-brand-100/90 mt-2.5 max-w-2xl text-base leading-relaxed">
-              Heading to Cape Coast, Kumasi, or commuting daily from Kasoa to Accra? Soon you'll be able to share verified rides and split fuel costs fairly with trusted Ghana Card holders.
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight">Share fuel costs on routes across Ghana.</h2>
+            <p class="text-slate-200 mt-2.5 max-w-2xl text-base leading-relaxed">
+              Connect with verified drivers and passengers heading the same way to split fuel and trip costs. Non-commercial cost sharing — not a taxi dispatch service.
             </p>
+          </div>
+
+          <!-- 3 Crisp Route Preview Cards -->
+          <div class="px-6 sm:px-10 pt-6 grid sm:grid-cols-3 gap-3">
+            <button type="button" data-route="Accra → Kumasi" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
+              <p class="font-display font-bold text-sm text-brand-900">Accra → Kumasi</p>
+              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
+            </button>
+            <button type="button" data-route="Accra → Cape Coast" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
+              <p class="font-display font-bold text-sm text-brand-900">Accra → Cape Coast</p>
+              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
+            </button>
+            <button type="button" data-route="Tema → Airport City" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
+              <p class="font-display font-bold text-sm text-brand-900">Tema → Airport City</p>
+              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
+            </button>
           </div>
 
           <div class="p-6 sm:p-10 grid md:grid-cols-12 gap-8">
@@ -621,7 +663,7 @@
                 <div id="wlError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs px-3.5 py-2.5"></div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brand-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
                   <i data-lucide="bell" class="w-4 h-4"></i>
-                  Join Fuel Sharing Waitlist
+                  Join Ride Share Waitlist
                 </button>
               </form>
             </div>
@@ -809,7 +851,7 @@
 
           <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
-              <h3 class="font-extrabold text-brand-950 text-base">Fuel Sharing Waitlist</h3>
+              <h3 class="font-extrabold text-brand-950 text-base">Ride Share Waitlist</h3>
               <span id="adminWaitlistLabel" class="text-xs font-semibold text-stone-500">0 signups</span>
             </div>
             <div class="overflow-x-auto">
@@ -834,7 +876,14 @@
   <footer class="bg-white border-t border-stone-200 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-        <span class="font-bold text-brand-950">© 2026 RoadGH</span>
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-900">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6L52 13L50 35C48 45 41 52 32 58C23 52 16 45 14 35L12 13L32 6Z" fill="#091326" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M16 42C24 33 36 26 53 21C42 29 31 37 24 47Z" fill="#FFFFFF"/>
+            <path d="M28 50C34 41 42 33 50 28C44 37 37 45 33 53Z" fill="#C68B2C"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-brand-900">© 2026 RoadGH</span>
         <span>·</span>
         <span>roadgh.com</span>
         <span>·</span>
@@ -946,7 +995,7 @@
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                 <label class="block text-[11px] font-semibold text-stone-600" for="bmGpsInput">GhanaPost GPS Digital Address <span class="font-normal text-stone-400">(Optional if you picked a spot on the map)</span></label>
-                <span id="mapPinSelectedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Map pin selected</span>
+                <span id="mapPinSelectedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Map pin selected</span>
               </div>
               <input id="bmGpsInput" type="text" placeholder="e.g. GA-184-3219 (optional)" class="w-full px-3.5 py-2 text-sm uppercase rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
@@ -1190,10 +1239,10 @@
               </mask>
             </defs>
             <rect width="400" height="300" fill="rgba(7,39,29,0.45)" mask="url(#selfieCutoutMask)"/>
-            <ellipse cx="155" cy="140" rx="68" ry="86" fill="none" stroke="#F5C451" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <ellipse cx="155" cy="140" rx="68" ry="86" fill="none" stroke="#C68B2C" stroke-width="2.5" stroke-dasharray="6 4"/>
             <rect x="242" y="122" width="118" height="76" rx="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 4"/>
             <text x="155" y="250" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Inter, sans-serif" font-weight="600">Your Face</text>
-            <text x="301" y="218" text-anchor="middle" fill="#F5C451" font-size="11" font-family="Inter, sans-serif" font-weight="600">Ghana Card</text>
+            <text x="301" y="218" text-anchor="middle" fill="#C68B2C" font-size="11" font-family="Inter, sans-serif" font-weight="600">Ghana Card</text>
           </svg>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -1426,8 +1475,8 @@
             <p>Ghana Card front photos, live selfies holding the Ghana Card, and DVLA/insurance documents are stored privately strictly for trust and verification review — never sold or shown publicly. Users should meet at safe public hubs, inspect vehicles thoroughly before handover, and keep written/photo records of the trip.</p>
           </section>
           <section>
-            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use &amp; Fuel Sharing</h4>
-            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited. The Phase 2 Fuel Sharing waitlist is solely for future non-commercial cost-sharing updates between verified commuters.</p>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use &amp; Ride Share</h4>
+            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited. The Phase 2 Ride Share waitlist is solely for future non-commercial cost-sharing updates between verified commuters.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">5. Liability &amp; Updates</h4>
@@ -1443,7 +1492,7 @@
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">2. Why We Use It</h4>
-            <p>Your information is used strictly to operate bookings, connect owners and renters, run trust and verification reviews, and send requested Phase 2 Fuel Sharing updates. We do not sell your personal information.</p>
+            <p>Your information is used strictly to operate bookings, connect owners and renters, run trust and verification reviews, and send requested Phase 2 Ride Share updates. We do not sell your personal information.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">3. Private Storage &amp; Access</h4>
@@ -1468,7 +1517,7 @@
   </div>
 
   <!-- Load public Supabase config from config.js on GitHub/Vercel -->
-  <script src="/config.js?v=6"></script>
+  <script src="/config.js?v=7"></script>
   <!-- External config placeholder hook (fallback only when config.js is absent) -->
   <script>
     // Default config fallback — overwritten by config.js when deployed on Vercel
@@ -2330,6 +2379,12 @@
         document.getElementById('marketplaceSection').scrollIntoView({ behavior: 'smooth' });
       });
       document.getElementById('heroListBtn').addEventListener('click', () => switchTab('list'));
+      const cardRentBtn = document.getElementById('cardCarRentalsBtn');
+      if (cardRentBtn) cardRentBtn.addEventListener('click', () => {
+        document.getElementById('marketplaceSection').scrollIntoView({ behavior: 'smooth' });
+      });
+      const cardRideBtn = document.getElementById('cardRideShareBtn');
+      if (cardRideBtn) cardRideBtn.addEventListener('click', () => switchTab('fuel'));
       document.getElementById('bookingsBrowseBtn').addEventListener('click', () => switchTab('rent'));
       document.getElementById('emptyGoRentBtn').addEventListener('click', () => switchTab('rent'));
 
@@ -2754,14 +2809,14 @@
         if (window.lucide) window.lucide.createIcons();
       });
 
-      // Fuel Sharing route chips
+      // Ride Share route chips
       document.querySelectorAll('.route-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById('wlRoute').value = btn.dataset.route;
         });
       });
 
-      // Fuel Sharing Waitlist submit
+      // Ride Share Waitlist submit
       document.getElementById('waitlistForm').addEventListener('submit', async e => {
         e.preventDefault();
         const errBox = document.getElementById('wlError');
@@ -2804,7 +2859,7 @@
         safeSet('roadgh_demo_waitlist', state.waitlist);
         renderWaitlistSaved();
         e.target.reset();
-        showToast(isLiveMode ? 'Saved to RoadGH Fuel Sharing waitlist!' : 'Saved to Demo Mode waitlist!');
+        showToast(isLiveMode ? 'Saved to RoadGH Ride Share waitlist!' : 'Saved to Demo Mode waitlist!');
       });
 
       // Config modal
@@ -3825,7 +3880,7 @@
         const coordEl = document.getElementById('pinCoordsText');
         if (coordEl) coordEl.textContent = `${state.bmPinLat.toFixed(4)}, ${state.bmPinLng.toFixed(4)}`;
         const pinBadge = document.getElementById('mapPinSelectedBadge');
-        if (pinBadge) pinBadge.textContent = `✓ Map pin selected (${state.bmPinLat.toFixed(4)}, ${state.bmPinLng.toFixed(4)})`;
+        if (pinBadge) pinBadge.textContent = `Map pin selected (${state.bmPinLat.toFixed(4)}, ${state.bmPinLng.toFixed(4)})`;
         if (pickupMarker) pickupMarker.setLatLng([state.bmPinLat, state.bmPinLng]);
         if (leafletMap && pan) leafletMap.setView([state.bmPinLat, state.bmPinLng], 14);
       }
@@ -3844,7 +3899,7 @@
           SAFE_HUB_PINS.forEach(hub => {
             const hubIcon = L.divIcon({
               className: '',
-              html: '<div style="width:14px;height:14px;border-radius:9999px;background:#0F4C3A;border:2px solid #F59E0B;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>',
+              html: '<div style="width:14px;height:14px;border-radius:9999px;background:#0F1E3A;border:2px solid #C68B2C;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>',
               iconSize: [14, 14],
               iconAnchor: [7, 7]
             });
