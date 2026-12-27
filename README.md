@@ -75,3 +75,4 @@ UPDATE public.cars SET is_verified = TRUE WHERE plate_number = 'GR-1234-22';
 
 - **Payments:** Checkout currently records `Direct Cash` or `MTN MoMo` (`payment_status = 'pay_on_handover'`), structured so you can later connect **Paystack** or **Hubtel** escrow webhooks without changing the booking flow.
 - **Fuel Sharing:** Waitlist submissions are already stored privately in `public.fuel_share_waitlist` with no public read access.
+
