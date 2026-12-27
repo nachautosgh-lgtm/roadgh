@@ -6,7 +6,7 @@
   <title>RoadGH — Car Rentals Marketplace in Ghana (roadgh.com)</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0F1E3A" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E3A'/%3E%3Crect x='15' y='12' width='10' height='40' rx='2' fill='%23FFFFFF'/%3E%3Cpath d='M23 12H36C44 12 49 17 49 25C49 32 45 36 38 37.5L23 38V29.5H34.5C37.5 29.5 39.5 27.7 39.5 25C39.5 22.3 37.5 20.5 34.5 20.5H23V12Z' fill='%23FFFFFF'/%3E%3Cpath d='M29 36L38 34L51 52H40L29 36Z' fill='%23C68B2C'/%3E%3Cpath d='M36 40L40.5 47' stroke='%23FFFFFF' stroke-width='2' stroke-dasharray='3 2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F1E3A'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23FFFFFF' stroke-width='9.5'/%3E%3Cpath d='M50 14.2 A35.8 35.8 0 0 1 82.8 43.2' fill='none' stroke='%23C68B2C' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M34 36 H55.5 C64.2 36 69.2 41.2 69.2 48.8 C69.2 54.6 65.8 58.6 60.2 59.8 L69.8 70.5 H57.8 L47.2 58.5 H45.2 L55.2 52.8 C58.6 52.8 60.4 51.0 60.4 48.4 C60.4 45.6 58.6 43.8 55.2 43.8 H41.5 L34 36 Z' fill='%23FFFFFF'/%3E%3Cpath d='M35 45.2 L43.2 53.8 V70.5 H35 V45.2 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RoadGH" />
@@ -93,15 +93,15 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand Logo (Sculpted R Road Monogram) -->
+      <div class="flex items-center justify-between h-16 sm:h-[68px] gap-3">
+        <!-- Brand Logo (2A Clean Ring & Stylized R) -->
         <button id="logoHomeBtn" type="button" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm shrink-0">
-            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="14" y="11" width="10" height="42" rx="2" fill="#FFFFFF"/>
-              <path d="M22 11H36C44.5 11 50 16.5 50 25C50 32.5 45.2 37.2 38 38.4L22 39V30H34.5C38 30 40 28 40 25C40 22 38 20 34.5 20H22V11Z" fill="#FFFFFF"/>
-              <path d="M29 35.5L39 33.5L52 53H40.5L29 35.5Z" fill="#C68B2C"/>
-              <path d="M36.5 39.5L42.5 48.5" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3.2 2.5" stroke-linecap="round"/>
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="37" stroke="#FFFFFF" stroke-width="10"/>
+              <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#C68B2C"/>
+              <path d="M33.2 35.8 H55.8 C64.8 35.8 69.8 41.0 69.8 48.6 C69.8 54.4 66.2 58.6 60.4 59.8 L70.2 70.8 H57.4 L43.4 54.6 H54.4 C58.6 54.6 60.6 52.3 60.6 48.9 C60.6 45.6 58.6 43.5 54.4 43.5 H41.2 L33.2 35.8 Z" fill="#FFFFFF"/>
+              <path d="M34.6 44.8 L42.8 53.6 V70.8 H34.6 V44.8 Z" fill="#FFFFFF"/>
             </svg>
           </div>
           <div>
@@ -205,13 +205,13 @@
   <main class="flex-1">
     <!-- ==================== TAB 1: RENT A CAR ==================== -->
     <section id="tab-rent" class="tab-panel">
-      <!-- Enterprise-Style Full-Width Fleet Photo Banner -->
-      <div class="relative w-full h-[270px] sm:h-[340px] lg:h-[390px] overflow-hidden bg-brand-900">
-        <img src="./hero-cars.jpg" alt="Verified SUVs, pickup trucks, and saloon cars parked in Ghana" class="w-full h-full object-cover object-center" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3A]/92 via-[#0F1E3A]/60 to-[#0F1E3A]/20"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0F1E3A]/75 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-10 sm:pb-14">
-          <div class="max-w-2xl space-y-2.5">
+      <!-- Enterprise-Style Full-Width Split Fleet & Handover Banner -->
+      <div class="relative w-full h-[270px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-brand-900">
+        <img src="./hero-cars.jpg" alt="Parked vehicle fleet and key handover at RoadGH office" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3A]/85 via-[#0F1E3A]/45 via-50% to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0F1E3A]/45 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-10 sm:pb-12">
+          <div class="max-w-lg sm:max-w-xl space-y-2.5">
             <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-sm">
               Rent a car or share a ride across Ghana.
             </h1>
@@ -915,11 +915,12 @@
   <footer class="bg-white border-t border-stone-200 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-900">
-          <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect x="14" y="11" width="10" height="42" rx="2" fill="#FFFFFF"/>
-            <path d="M22 11H36C44.5 11 50 16.5 50 25C50 32.5 45.2 37.2 38 38.4L22 39V30H34.5C38 30 40 28 40 25C40 22 38 20 34.5 20H22V11Z" fill="#FFFFFF"/>
-            <path d="M29 35.5L39 33.5L52 53H40.5L29 35.5Z" fill="#C68B2C"/>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-900 shrink-0">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="37" stroke="#FFFFFF" stroke-width="10"/>
+            <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#C68B2C"/>
+            <path d="M33.2 35.8 H55.8 C64.8 35.8 69.8 41.0 69.8 48.6 C69.8 54.4 66.2 58.6 60.4 59.8 L70.2 70.8 H57.4 L43.4 54.6 H54.4 C58.6 54.6 60.6 52.3 60.6 48.9 C60.6 45.6 58.6 43.5 54.4 43.5 H41.2 L33.2 35.8 Z" fill="#FFFFFF"/>
+            <path d="M34.6 44.8 L42.8 53.6 V70.8 H34.6 V44.8 Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <span class="font-display font-bold text-brand-900">© 2026 RoadGH</span>
