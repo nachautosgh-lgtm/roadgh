@@ -339,7 +339,7 @@
         </div>
 
         <!-- Vehicle Grid -->
-        <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+        <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5"></div>
 
         <!-- Empty State -->
         <div id="carsEmpty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mt-6">
@@ -962,6 +962,27 @@
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
           <div id="bmGalleryDots" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-full"></div>
+        </div>
+
+        <!-- All 4 Owner-Set Daily Rates + Details -->
+        <div id="bmRatesSummary" class="rounded-xl bg-stone-50 border border-stone-200 p-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Owner's Daily Rates</span>
+            <span id="bmQuickMeta" class="text-[11px] font-semibold text-brand-900"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-white border border-stone-200/80 p-2">
+              <p class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 mb-1">Local (City)</p>
+              <div class="flex items-center justify-between"><span class="text-stone-500">Self</span><span id="bmRateLocalSelf" class="font-bold text-brand-950"></span></div>
+              <div class="flex items-center justify-between mt-0.5"><span class="text-stone-500">Driver</span><span id="bmRateLocalDriver" class="font-bold text-brand-950"></span></div>
+            </div>
+            <div class="rounded-lg bg-white border border-stone-200/80 p-2">
+              <p class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 mb-1">Outside City</p>
+              <div class="flex items-center justify-between"><span class="text-stone-500">Self</span><span id="bmRateOutsideSelf" class="font-bold text-brand-950"></span></div>
+              <div class="flex items-center justify-between mt-0.5"><span class="text-stone-500">Driver</span><span id="bmRateOutsideDriver" class="font-bold text-brand-950"></span></div>
+            </div>
+          </div>
+          <p id="bmCarNotes" class="hidden text-xs text-stone-600 mt-2 pt-2 border-t border-stone-200/80 leading-relaxed"></p>
         </div>
 
         <!-- Trip Scope & Driver Option -->
@@ -2022,109 +2043,62 @@
         empty.classList.add('hidden');
 
         grid.innerHTML = filtered.map(car => {
-          const initials = car.owner_initials || (car.owner_name || 'RG').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
           const photos = getCarPhotos(car);
           const activeIdx = Math.min(Math.max(0, state.cardPhotoIdx[car.id] || 0), Math.max(0, photos.length - 1));
           const mediaHtml = photos.length
-            ? `<div class="relative bg-stone-100">
-                <img src="${escapeHtml(photos[activeIdx])}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" class="w-full h-44 object-cover" />
+            ? `<div class="relative bg-stone-100 aspect-[16/10] sm:h-44 sm:aspect-auto overflow-hidden">
+                <img src="${escapeHtml(photos[activeIdx])}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" class="w-full h-full object-cover" loading="lazy" />
                 ${photos.length > 1 ? `
                   <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="-1" class="card-gallery-btn absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Previous photo">‹</button>
                   <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="1" class="card-gallery-btn absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Next photo">›</button>
-                  <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/40 px-2 py-0.5 rounded-full">
+                  <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/45 px-2 py-0.5 rounded-full">
                     ${photos.map((_, idx) => `<span class="w-1.5 h-1.5 rounded-full ${idx === activeIdx ? 'bg-white' : 'bg-white/45'}"></span>`).join('')}
                   </div>
                 ` : ''}
               </div>`
-            : `<div class="car-stage px-3 pt-4 pb-2 flex items-center justify-center">${renderCarSvg(car.category, car.colorHex)}</div>`;
+            : `<div class="car-stage px-3 pt-3 pb-1 flex items-center justify-center aspect-[16/10] sm:h-44 sm:aspect-auto overflow-hidden">${renderCarSvg(car.category, car.colorHex)}</div>`;
 
-          const selfDriveRowLocal = car.self_drive_allowed && car.rate_local_self_drive
-            ? `<span class="font-bold text-brand-950">${fmtGHS(car.rate_local_self_drive)}</span>`
-            : `<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">With Driver Only</span>`;
-
-          const selfDriveRowOutside = car.self_drive_allowed && car.rate_outside_self_drive
-            ? `<span class="font-bold text-brand-950">${fmtGHS(car.rate_outside_self_drive)}</span>`
-            : `<span class="text-[11px] font-semibold text-stone-400">N/A</span>`;
+          const candidateRates = [
+            car.self_drive_allowed ? Number(car.rate_local_self_drive) : 0,
+            Number(car.rate_local_with_driver),
+            car.self_drive_allowed ? Number(car.rate_outside_self_drive) : 0,
+            Number(car.rate_outside_with_driver),
+          ].filter(v => Number.isFinite(v) && v > 0);
+          const minRate = candidateRates.length ? Math.min(...candidateRates) : 0;
+          const transLabel = car.transmission || 'Automatic';
+          const acLabel = car.has_ac === false ? 'No AC' : 'AC';
 
           return `
-            <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-              <!-- Vehicle Stage -->
+            <article data-open-car="${escapeHtml(car.id)}" class="car-card-item cursor-pointer bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-stone-300 transition-all flex flex-col">
+              <!-- Compact Photo Gallery -->
               <div class="relative border-b border-stone-100">
                 ${mediaHtml}
-                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-900 text-white shadow-sm">${escapeHtml(car.year)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 text-stone-800 border border-stone-200 shadow-sm">${escapeHtml(car.category)}</span>
-                </div>
-                <div class="absolute top-3 right-3">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200 shadow-sm">
-                    <i data-lucide="snowflake" class="w-3 h-3"></i> Working AC
+                <div class="absolute top-2.5 left-2.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-sm">
+                    <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5L4.8 9L10 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Verified
                   </span>
                 </div>
-                ${car.is_demo_pending ? `<div class="absolute bottom-2 left-3"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gold-500 text-brand-950">Just Listed (Demo Preview)</span></div>` : ''}
+                ${car.is_demo_pending ? `<div class="absolute bottom-2 left-2.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gold-500 text-white">Pending Review</span></div>` : ''}
               </div>
 
-              <!-- Card Body -->
-              <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-extrabold text-base text-brand-950 leading-snug">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h3>
-                    <p class="text-xs text-stone-500 mt-0.5 flex items-center gap-1.5">
-                      <span class="inline-block w-2.5 h-2.5 rounded-full border border-stone-300" style="background:${escapeHtml(car.colorHex || '#ddd')}"></span>
-                      ${escapeHtml(car.color)} • ${escapeHtml(car.city)}${car.neighborhood ? ', ' + escapeHtml(car.neighborhood) : ''}
-                    </p>
-                  </div>
-                  <span class="font-mono text-[11px] font-bold bg-stone-100 border border-stone-200 text-stone-800 px-2 py-1 rounded-lg shrink-0">
-                    ${escapeHtml(car.plate_number)}
-                  </span>
+              <!-- Compact Card Body -->
+              <div class="p-3.5 sm:p-4 flex flex-col gap-2.5">
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-[15px] sm:text-base text-brand-950 leading-snug truncate">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h3>
+                  <p class="text-xs text-stone-500 mt-0.5 truncate">${escapeHtml(car.city)} · ${escapeHtml(transLabel)} · ${escapeHtml(acLabel)}</p>
                 </div>
 
-                <!-- Owner Verification Strip -->
-                <div class="flex items-center justify-between mt-3.5 py-2.5 border-y border-stone-100">
-                  <div class="flex items-center gap-2.5">
-                    <div class="relative">
-                      <div class="w-8 h-8 rounded-full bg-brand-900 text-gold-400 text-xs font-extrabold flex items-center justify-center">${escapeHtml(initials)}</div>
-                      <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-600 border-2 border-white flex items-center justify-center" title="Ghana Card Verified">
-                        <svg width="7" height="7" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9L10 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      </span>
-                    </div>
-                    <div class="leading-tight">
-                      <p class="text-xs font-bold text-stone-800">${escapeHtml(car.owner_name || 'Verified Owner')}</p>
-                      <p class="text-[10px] font-semibold text-emerald-700">Verified Ghana Card Owner</p>
-                    </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
+                  <div class="leading-tight">
+                    <span class="font-display font-extrabold text-sm sm:text-[15px] text-brand-950">${minRate ? `From ${fmtGHS(minRate)}` : 'Rate on request'}</span>
+                    ${minRate ? `<span class="text-[11px] font-medium text-stone-500"> / day</span>` : ''}
                   </div>
-                  <span class="text-[11px] text-stone-500 font-medium">${escapeHtml(car.seats || 5)} seats • ${escapeHtml(car.transmission || 'Auto')}</span>
+                  <button type="button" data-book-id="${escapeHtml(car.id)}" class="book-car-btn shrink-0 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-display font-bold text-xs transition-colors flex items-center gap-1 shadow-sm">
+                    View / Book
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
                 </div>
-
-                <!-- 4-Tier Owner-Set Rates -->
-                <div class="mt-3.5 grid grid-cols-2 gap-2 text-xs">
-                  <div class="rounded-xl bg-stone-50 border border-stone-100 p-2.5">
-                    <p class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 mb-1.5">Local (In City)</p>
-                    <div class="flex items-center justify-between gap-1 mb-1">
-                      <span class="text-stone-500">Self</span>
-                      ${selfDriveRowLocal}
-                    </div>
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="text-stone-500">Driver</span>
-                      <span class="font-bold text-brand-950">${fmtGHS(car.rate_local_with_driver)}</span>
-                    </div>
-                  </div>
-                  <div class="rounded-xl bg-stone-50 border border-stone-100 p-2.5">
-                    <p class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 mb-1.5">Outside City</p>
-                    <div class="flex items-center justify-between gap-1 mb-1">
-                      <span class="text-stone-500">Self</span>
-                      ${selfDriveRowOutside}
-                    </div>
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="text-stone-500">Driver</span>
-                      <span class="font-bold text-brand-950">${fmtGHS(car.rate_outside_with_driver)}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button type="button" data-book-id="${escapeHtml(car.id)}" class="book-car-btn mt-4 w-full py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
-                  Book This Car
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
               </div>
             </article>`;
         }).join('');
@@ -2232,6 +2206,22 @@
         renderBookingModalGallery();
         document.getElementById('bmTitle').textContent = `${car.year} ${car.make} ${car.model}`;
         document.getElementById('bmSubtitle').textContent = `${car.plate_number} • ${car.color} • Owner: ${car.owner_name || 'Verified Owner'}`;
+        const localSelfEl = document.getElementById('bmRateLocalSelf');
+        const localDriverEl = document.getElementById('bmRateLocalDriver');
+        const outsideSelfEl = document.getElementById('bmRateOutsideSelf');
+        const outsideDriverEl = document.getElementById('bmRateOutsideDriver');
+        const quickMetaEl = document.getElementById('bmQuickMeta');
+        const carNotesEl = document.getElementById('bmCarNotes');
+        if (localSelfEl) localSelfEl.innerHTML = (car.self_drive_allowed && car.rate_local_self_drive) ? escapeHtml(fmtGHS(car.rate_local_self_drive)) : '<span class="text-[10px] font-semibold text-amber-700">Driver Only</span>';
+        if (localDriverEl) localDriverEl.textContent = fmtGHS(car.rate_local_with_driver);
+        if (outsideSelfEl) outsideSelfEl.innerHTML = (car.self_drive_allowed && car.rate_outside_self_drive) ? escapeHtml(fmtGHS(car.rate_outside_self_drive)) : '<span class="text-[10px] font-semibold text-stone-400">N/A</span>';
+        if (outsideDriverEl) outsideDriverEl.textContent = fmtGHS(car.rate_outside_with_driver);
+        if (quickMetaEl) quickMetaEl.textContent = `${car.city}${car.neighborhood ? ', ' + car.neighborhood : ''} • ${car.seats || 5} seats • ${car.transmission || 'Auto'}`;
+        const notesText = (car.description || car.notes || '').trim();
+        if (carNotesEl) {
+          if (notesText) { carNotesEl.textContent = notesText; carNotesEl.classList.remove('hidden'); }
+          else { carNotesEl.textContent = ''; carNotesEl.classList.add('hidden'); }
+        }
         updateBookingModalUI();
 
         const modal = document.getElementById('bookingModal');
@@ -2491,10 +2481,13 @@
         renderCars();
       });
 
-      // Delegated book button click
+      // Delegated book button or card tap
       document.getElementById('carsGrid').addEventListener('click', e => {
+        if (e.target.closest('.card-gallery-btn')) return;
         const btn = e.target.closest('.book-car-btn');
-        if (btn) openBookingModal(btn.dataset.bookId);
+        if (btn) { openBookingModal(btn.dataset.bookId); return; }
+        const card = e.target.closest('.car-card-item');
+        if (card) openBookingModal(card.dataset.openCar);
       });
 
       // Booking modal controls
