@@ -116,10 +116,6 @@
         <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl" aria-label="Primary navigation">
           <button type="button" data-tab="rent" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">Rent a Car</button>
           <button type="button" data-tab="list" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">List Your Car</button>
-          <button type="button" data-tab="fuel" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
-            Ride Share
-            <span class="text-[10px] font-bold bg-gold-100 text-gold-600 px-1.5 py-0.5 rounded-md">Soon</span>
-          </button>
           <button type="button" data-tab="bookings" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
             My Bookings
             <span id="bookingsBadgeDesktop" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
@@ -159,10 +155,6 @@
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" data-tab="rent" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">Rent a Car</button>
           <button type="button" data-tab="list" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">List Your Car</button>
-          <button type="button" data-tab="fuel" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
-            <span>Ride Share</span>
-            <span class="text-[10px] font-bold bg-gold-100 text-gold-600 px-1.5 py-0.5 rounded">Soon</span>
-          </button>
           <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
             <span>My Bookings</span>
             <span id="bookingsBadgeMobile" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
@@ -213,7 +205,7 @@
         <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-10 sm:pb-12">
           <div class="max-w-lg sm:max-w-xl space-y-2.5">
             <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-sm">
-              Rent a car or share a ride across Ghana.
+              Rent verified cars across Ghana.
             </h1>
             <p class="text-slate-100 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
               Verified 2015+ vehicles with working AC and direct owner-set prices across Accra, Kumasi, Tema, and beyond.
@@ -281,14 +273,14 @@
               </div>
             </button>
 
-            <button id="cardRideShareBtn" type="button" class="group text-left bg-surface hover:bg-white border border-slate-200 hover:border-gold-500 rounded-2xl p-5 transition-all shadow-sm flex items-start justify-between gap-4">
+            <button id="cardListYourCarBtn" type="button" class="group text-left bg-surface hover:bg-white border border-slate-200 hover:border-gold-500 rounded-2xl p-5 transition-all shadow-sm flex items-start justify-between gap-4">
               <div class="space-y-1.5">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold text-[10px] uppercase tracking-wider">COMING SOON</span>
-                <h2 class="font-display font-extrabold text-lg text-brand-900">Ride Share</h2>
-                <p class="text-sm text-slate-600">Split fuel &amp; trip costs on Accra, Kumasi &amp; daily routes.</p>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold text-[10px] uppercase tracking-wider">FOR OWNERS</span>
+                <h2 class="font-display font-extrabold text-lg text-brand-900">List Your Car</h2>
+                <p class="text-sm text-slate-600">Set your own daily rates and reach verified renters.</p>
               </div>
               <div class="w-11 h-11 rounded-xl bg-gold-50 text-gold-600 border border-gold-400/30 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-white transition-colors">
-                <i data-lucide="users" class="w-5 h-5"></i>
+                <i data-lucide="car" class="w-5 h-5"></i>
               </div>
             </button>
           </div>
@@ -595,7 +587,7 @@
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">GH₵</span>
                   <input id="rateOutsideSelf" type="number" min="1" placeholder="e.g. 900" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
-                <p class="text-[11px] text-stone-500 mt-1">Inter-city trips (e.g. Cape Coast, Kumasi)</p>
+                <p class="text-[11px] text-stone-500 mt-1">Inter-city trips outside your listed city</p>
               </div>
               <div id="wrapOutsideDriver" class="p-4 rounded-xl border border-brand-200 bg-brand-50/60">
                 <label class="block text-xs font-bold text-brand-950 mb-1" for="rateOutsideDriver">Outside City — With Driver *</label>
@@ -669,110 +661,6 @@
             </button>
           </div>
         </form>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: RIDE SHARE WAITLIST ==================== -->
-    <section id="tab-fuel" class="tab-panel hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
-          <div class="bg-brand-900 text-white p-7 sm:p-10 relative overflow-hidden">
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-gold-500 text-white text-xs font-bold uppercase tracking-wider">
-              COMING SOON · EARLY WAITLIST
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-4 tracking-tight">Share fuel costs on routes across Ghana.</h2>
-            <p class="text-slate-200 mt-2.5 max-w-2xl text-base leading-relaxed">
-              Connect with verified drivers and passengers heading the same way to split fuel and trip costs. Non-commercial cost sharing — not a taxi dispatch service.
-            </p>
-          </div>
-
-          <!-- 3 Crisp Route Preview Cards -->
-          <div class="px-6 sm:px-10 pt-6 grid sm:grid-cols-3 gap-3">
-            <button type="button" data-route="Accra → Kumasi" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
-              <p class="font-display font-bold text-sm text-brand-900">Accra → Kumasi</p>
-              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
-            </button>
-            <button type="button" data-route="Accra → Cape Coast" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
-              <p class="font-display font-bold text-sm text-brand-900">Accra → Cape Coast</p>
-              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
-            </button>
-            <button type="button" data-route="Tema → Airport City" class="route-chip text-left p-4 rounded-2xl bg-surface hover:bg-brand-50 border border-slate-200 hover:border-brand-900 transition-colors">
-              <p class="font-display font-bold text-sm text-brand-900">Tema → Airport City</p>
-              <span class="inline-block mt-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-600">Waitlist Open</span>
-            </button>
-          </div>
-
-          <div class="p-6 sm:p-10 grid md:grid-cols-12 gap-8">
-            <div class="md:col-span-7">
-              <form id="waitlistForm" class="space-y-4">
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1.5" for="wlEmail">Email Address</label>
-                  <input id="wlEmail" type="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1.5" for="wlPhone">Phone / WhatsApp Number</label>
-                  <input id="wlPhone" type="tel" placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
-                  <p class="text-[11px] text-stone-500 mt-1">Provide email, phone, or both.</p>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1.5" for="wlRoute">Route Interest *</label>
-                  <input id="wlRoute" type="text" required placeholder="e.g. Accra ↔ Cape Coast" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
-                  <div class="flex flex-wrap gap-1.5 mt-2">
-                    <button type="button" data-route="Accra ↔ Cape Coast" class="route-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 hover:bg-brand-100 hover:text-brand-900 text-stone-600 transition-colors">Accra ↔ Cape Coast</button>
-                    <button type="button" data-route="Kasoa ↔ Accra" class="route-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 hover:bg-brand-100 hover:text-brand-900 text-stone-600 transition-colors">Kasoa ↔ Accra</button>
-                    <button type="button" data-route="Accra ↔ Kumasi" class="route-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 hover:bg-brand-100 hover:text-brand-900 text-stone-600 transition-colors">Accra ↔ Kumasi</button>
-                    <button type="button" data-route="Tema ↔ Airport" class="route-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 hover:bg-brand-100 hover:text-brand-900 text-stone-600 transition-colors">Tema ↔ Airport</button>
-                    <button type="button" data-route="Adenta ↔ Osu" class="route-chip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 hover:bg-brand-100 hover:text-brand-900 text-stone-600 transition-colors">Adenta ↔ Osu</button>
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1.5" for="wlRole">I'm interested as a...</label>
-                  <select id="wlRole" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
-                    <option value="passenger">Passenger looking to split fuel</option>
-                    <option value="driver">Car owner offering empty seats</option>
-                    <option value="both">Both driver and passenger</option>
-                  </select>
-                </div>
-                <div id="wlError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs px-3.5 py-2.5"></div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brand-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
-                  <i data-lucide="bell" class="w-4 h-4"></i>
-                  Join Ride Share Waitlist
-                </button>
-              </form>
-            </div>
-
-            <div class="md:col-span-5 flex flex-col justify-between gap-5">
-              <div class="space-y-4">
-                <h3 class="font-bold text-brand-950 text-sm uppercase tracking-wider">Why Waitlist Now?</h3>
-                <div class="flex gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-900 flex items-center justify-center shrink-0">
-                    <i data-lucide="fuel" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <p class="text-sm font-bold text-stone-900">Lower Daily Commutes</p>
-                    <p class="text-xs text-stone-500 mt-0.5">Split fuel transparently on Kasoa, Tema, and Spintex corridors.</p>
-                  </div>
-                </div>
-                <div class="flex gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-900 flex items-center justify-center shrink-0">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <p class="text-sm font-bold text-stone-900">Ghana Card Verified Only</p>
-                    <p class="text-xs text-stone-500 mt-0.5">Same safety standard and public hub meetups as RoadGH Rentals.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4">
-                <p class="text-xs font-bold text-brand-900 mb-2">Your Waitlist Entries (<span id="wlCount">0</span>)</p>
-                <div id="wlSavedList" class="text-xs text-stone-600 space-y-1.5">
-                  <p class="italic text-stone-400">No routes saved yet. Submit the form to reserve early access.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -885,10 +773,6 @@
             <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Total Bookings</p>
             <p id="adminStatBookings" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Waitlist Signups</p>
-            <p id="adminStatWaitlist" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
-          </div>
         </div>
 
         <!-- Cars Review List -->
@@ -900,8 +784,8 @@
           </div>
         </div>
 
-        <!-- Recent Bookings & Waitlist -->
-        <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Recent Bookings -->
+        <div class="grid grid-cols-1 gap-6">
           <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
               <h3 class="font-extrabold text-brand-950 text-base">Recent Bookings</h3>
@@ -918,25 +802,6 @@
                   </tr>
                 </thead>
                 <tbody id="adminBookingsTable" class="divide-y divide-stone-100"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
-              <h3 class="font-extrabold text-brand-950 text-base">Ride Share Waitlist</h3>
-              <span id="adminWaitlistLabel" class="text-xs font-semibold text-stone-500">0 signups</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px]">
-                  <tr>
-                    <th class="px-4 py-2.5">Route</th>
-                    <th class="px-4 py-2.5">Role</th>
-                    <th class="px-4 py-2.5">Contact</th>
-                  </tr>
-                </thead>
-                <tbody id="adminWaitlistTable" class="divide-y divide-stone-100"></tbody>
               </table>
             </div>
           </div>
@@ -1253,7 +1118,7 @@
       <div class="p-6 space-y-4 text-sm">
         <div id="configStatusBox" class="rounded-2xl p-4 bg-gold-50 border border-gold-400/50 text-stone-800">
           <p class="font-bold text-gold-600 flex items-center gap-1.5"><i data-lucide="flask-conical" class="w-4 h-4"></i> Running in Demo Mode</p>
-          <p class="text-xs text-stone-600 mt-1">Showing pre-loaded sample Ghana cars and saving test bookings/waitlist entries locally in your browser.</p>
+          <p class="text-xs text-stone-600 mt-1">Showing pre-loaded sample Ghana cars and saving test bookings locally in your browser.</p>
         </div>
         <div class="space-y-2 text-xs text-stone-600">
           <p class="font-bold text-stone-800">How to switch to Live Supabase:</p>
@@ -1606,8 +1471,8 @@
             <p>Ghana Card front photos, live selfies holding the Ghana Card, and DVLA/insurance documents are stored privately strictly for trust and verification review — never sold or shown publicly. Users should meet at safe public hubs, inspect vehicles thoroughly before handover, and keep written/photo records of the trip.</p>
           </section>
           <section>
-            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use &amp; Ride Share</h4>
-            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited. The Phase 2 Ride Share waitlist is solely for future non-commercial cost-sharing updates between verified commuters.</p>
+            <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use</h4>
+            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited on vehicles booked through RoadGH.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">5. Liability &amp; Updates</h4>
@@ -1623,7 +1488,7 @@
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">2. Why We Use It</h4>
-            <p>Your information is used strictly to operate bookings, connect owners and renters, run trust and verification reviews, and send requested Phase 2 Ride Share updates. We do not sell your personal information.</p>
+            <p>Your information is used strictly to operate bookings, connect owners and renters, and run trust and verification reviews. We do not sell your personal information.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">3. Private Storage &amp; Access</h4>
@@ -1868,7 +1733,6 @@
         cars: isLiveMode ? [] : safeGet('roadgh_demo_cars', DEMO_CARS.slice()),
         isLoadingCars: isLiveMode,
         bookings: isLiveMode ? [] : safeGet('roadgh_demo_bookings', []),
-        waitlist: isLiveMode ? [] : safeGet('roadgh_demo_waitlist', []),
         currentUser: safeGet('roadgh_demo_user', null),
         capturedSelfieFile: null,
         pendingListSubmit: false,
@@ -1882,7 +1746,6 @@
         cancelTargetId: null,
         adminCars: [],
         adminBookings: [],
-        adminWaitlist: [],
         adminDeleteTargetId: null,
         selectedCarPhotos: [],
         cardPhotoIdx: {},
@@ -2058,7 +1921,6 @@
 
         document.getElementById('mobileMenu').classList.add('hidden');
         if (tabId === 'bookings') renderBookings();
-        if (tabId === 'fuel') renderWaitlistSaved();
         if (tabId === 'mylistings') {
           if (!state.currentUser) {
             openAuthModal('signin');
@@ -2483,22 +2345,6 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-      // ---------- Waitlist Render ----------
-      function renderWaitlistSaved() {
-        document.getElementById('wlCount').textContent = state.waitlist.length;
-        const wrap = document.getElementById('wlSavedList');
-        if (!state.waitlist.length) {
-          wrap.innerHTML = '<p class="italic text-stone-400">No routes saved yet. Submit the form to reserve early access.</p>';
-          return;
-        }
-        wrap.innerHTML = state.waitlist.map(item =>
-          `<div class="flex items-center justify-between gap-2 bg-white rounded-lg px-2.5 py-1.5 border border-brand-100">
-            <span class="font-semibold text-brand-950 truncate">${escapeHtml(item.route_interest)}</span>
-            <span class="text-[10px] uppercase font-bold text-emerald-700 shrink-0">${escapeHtml(item.role_preference)}</span>
-          </div>`
-        ).join('');
-      }
-
       // ---------- Live Supabase Load ----------
       async function loadLiveCars() {
         if (!isLiveMode) {
@@ -2595,8 +2441,8 @@
       if (cardRentBtn) cardRentBtn.addEventListener('click', () => {
         document.getElementById('marketplaceSection').scrollIntoView({ behavior: 'smooth' });
       });
-      const cardRideBtn = document.getElementById('cardRideShareBtn');
-      if (cardRideBtn) cardRideBtn.addEventListener('click', () => switchTab('fuel'));
+      const cardListBtn = document.getElementById('cardListYourCarBtn');
+      if (cardListBtn) cardListBtn.addEventListener('click', () => switchTab('list'));
       document.getElementById('bookingsBrowseBtn').addEventListener('click', () => switchTab('rent'));
       document.getElementById('emptyGoRentBtn').addEventListener('click', () => switchTab('rent'));
 
@@ -3098,59 +2944,6 @@
         ['wrapLocalSelf', 'wrapOutsideSelf'].forEach(id => document.getElementById(id).classList.remove('opacity-40'));
         ['rateLocalSelf', 'rateOutsideSelf'].forEach(id => { document.getElementById(id).disabled = false; });
         if (window.lucide) window.lucide.createIcons();
-      });
-
-      // Ride Share route chips
-      document.querySelectorAll('.route-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('wlRoute').value = btn.dataset.route;
-        });
-      });
-
-      // Ride Share Waitlist submit
-      document.getElementById('waitlistForm').addEventListener('submit', async e => {
-        e.preventDefault();
-        const errBox = document.getElementById('wlError');
-        errBox.classList.add('hidden');
-        const email = document.getElementById('wlEmail').value.trim();
-        const phone = document.getElementById('wlPhone').value.trim();
-        const route = document.getElementById('wlRoute').value.trim();
-        const role = document.getElementById('wlRole').value;
-
-        if (!email && !phone) {
-          errBox.textContent = 'Please enter at least an email address or phone number.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        if (!route) {
-          errBox.textContent = 'Please enter a route interest (e.g. Accra ↔ Cape Coast).';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const entry = { email: email || null, phone: phone || null, route_interest: route, role_preference: role, created_at: new Date().toISOString() };
-
-        if (isLiveMode) {
-          try {
-            const { error } = await sbClient.from('fuel_share_waitlist').insert([{
-              email: entry.email,
-              phone: entry.phone,
-              route_interest: entry.route_interest,
-              role_preference: entry.role_preference
-            }]);
-            if (error) throw error;
-          } catch (err) {
-            errBox.textContent = 'Could not save your waitlist request right now. Please try again.';
-            errBox.classList.remove('hidden');
-            return;
-          }
-        }
-
-        state.waitlist.unshift(entry);
-        safeSet('roadgh_demo_waitlist', state.waitlist);
-        renderWaitlistSaved();
-        e.target.reset();
-        showToast(isLiveMode ? 'Saved to RoadGH Ride Share waitlist!' : 'Saved to Demo Mode waitlist!');
       });
 
       // Config modal
@@ -3821,20 +3614,17 @@
         if (!isLiveMode) {
           state.adminCars = state.cars.slice();
           state.adminBookings = state.bookings.slice();
-          state.adminWaitlist = state.waitlist.slice();
           renderAdminDashboard();
           return;
         }
         try {
-          const [carsRes, bookingsRes, waitlistRes] = await Promise.all([
+          const [carsRes, bookingsRes] = await Promise.all([
             sbClient.from('cars').select('*, profiles(full_name, phone, ghana_card_doc_path, dvla_doc_path, ghana_card_verified)').order('is_verified', { ascending: true }).order('created_at', { ascending: false }),
-            sbClient.from('bookings').select('*, cars(make, model, year, plate_number)').order('created_at', { ascending: false }).limit(50),
-            sbClient.from('fuel_share_waitlist').select('*').order('created_at', { ascending: false }).limit(100)
+            sbClient.from('bookings').select('*, cars(make, model, year, plate_number)').order('created_at', { ascending: false }).limit(50)
           ]);
           if (carsRes.error) throw carsRes.error;
           state.adminCars = carsRes.data || [];
           state.adminBookings = bookingsRes.data || [];
-          state.adminWaitlist = waitlistRes.data || [];
           renderAdminDashboard();
         } catch (err) {
           showToast('Could not load admin data: ' + friendlyErrorMessage(err));
@@ -3847,9 +3637,7 @@
         document.getElementById('adminStatPending').textContent = pending;
         document.getElementById('adminStatVerified').textContent = verified;
         document.getElementById('adminStatBookings').textContent = state.adminBookings.length;
-        document.getElementById('adminStatWaitlist').textContent = state.adminWaitlist.length;
         document.getElementById('adminBookingsLabel').textContent = `${state.adminBookings.length} total`;
-        document.getElementById('adminWaitlistLabel').textContent = `${state.adminWaitlist.length} signups`;
         updateAdminPendingBadges(pending);
 
         const list = document.getElementById('adminCarsList');
@@ -3927,17 +3715,6 @@
               </tr>`;
             }).join('')
           : '<tr><td colspan="4" class="px-4 py-6 text-center text-stone-400">No bookings yet.</td></tr>';
-
-        // Waitlist Table
-        const wTable = document.getElementById('adminWaitlistTable');
-        wTable.innerHTML = state.adminWaitlist.length
-          ? state.adminWaitlist.map(w => `<tr>
-              <td class="px-4 py-2.5 font-semibold text-brand-950">${escapeHtml(w.route_interest)}</td>
-              <td class="px-4 py-2.5 capitalize text-stone-600">${escapeHtml(w.role_preference)}</td>
-              <td class="px-4 py-2.5 text-stone-600">${escapeHtml(w.email || '')}${w.email && w.phone ? '<br/>' : ''}${escapeHtml(w.phone || '')}</td>
-            </tr>`).join('')
-          : '<tr><td colspan="3" class="px-4 py-6 text-center text-stone-400">No waitlist signups yet.</td></tr>';
-
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -4291,7 +4068,7 @@
                   ${statusPill}
                 </div>
                 <p class="text-xs text-stone-500">${escapeHtml(car.category)} • ${escapeHtml(car.city)}${!allowOutside ? ` • <strong class="text-brand-900">Within ${escapeHtml(car.city)} only</strong>` : ''}${availWin ? ` • Window: ${escapeHtml(availWin)}` : ''} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
-                ${availEnded ? `<p class="text-[11px] font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent (and Ride Share when launched).</p>` : ''}
+                ${availEnded ? `<p class="text-[11px] font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent.</p>` : ''}
                 <div class="flex flex-wrap gap-2 text-[11px]">
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
@@ -4645,7 +4422,6 @@
       switchTab('rent');
       renderCars();
       updateBookingBadges();
-      renderWaitlistSaved();
       if (isLiveMode) loadLiveCars();
       if (window.lucide) window.lucide.createIcons();
     })();
