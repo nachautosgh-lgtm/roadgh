@@ -11,9 +11,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RoadGH" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -24,8 +21,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['DM Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            display: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif']
+            sans: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'Georgia', 'serif'],
+            display: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'Georgia', 'serif']
           },
           colors: {
             brand: {
@@ -52,13 +49,13 @@
     };
   </script>
   <style>
+    html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea,
+    .font-sans, .font-display, .nav-tab, button[type="submit"] {
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+    }
     body {
-      font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
       background-color: #F7F8FA;
       color: #0F1E3A;
-    }
-    h1, h2, h3, h4, .font-display, .nav-tab, button[type="submit"] {
-      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     }
     .gh-accent-bar {
       height: 3px;
@@ -92,7 +89,7 @@
       -webkit-user-drag: none;
     }
     .rg-wm-diagonal {
-      font-family: 'Manrope', sans-serif;
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
       font-weight: 600;
       letter-spacing: 0.22em;
       color: rgba(255, 255, 255, 0.40);
@@ -101,7 +98,7 @@
       white-space: nowrap;
     }
     .rg-wm-pill {
-      font-family: 'Manrope', sans-serif;
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
       font-weight: 600;
       letter-spacing: 0.06em;
       background: rgba(15, 30, 58, 0.62);
@@ -4241,12 +4238,12 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
 
-          // 1) Faint diagonal center watermark ("roadgh.com" in refined Manrope 600)
+          // 1) Faint diagonal center watermark ("roadgh.com" in Times New Roman)
           const diagSize = Math.max(22, Math.round(Math.min(w, h) * 0.082));
           ctx.save();
           ctx.translate(w / 2, h / 2);
           ctx.rotate((-22 * Math.PI) / 180);
-          ctx.font = `600 ${diagSize}px "Manrope", system-ui, -apple-system, sans-serif`;
+          ctx.font = `600 ${diagSize}px "Times New Roman", Times, serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(diagSize * 0.16)}px`;
@@ -4261,7 +4258,7 @@
           // 2) Crisp bottom-right frosted Midnight Navy corner pill
           const pillFontSize = Math.max(13, Math.round(w * 0.019));
           ctx.save();
-          ctx.font = `600 ${pillFontSize}px "Manrope", system-ui, -apple-system, sans-serif`;
+          ctx.font = `600 ${pillFontSize}px "Times New Roman", Times, serif`;
           if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.max(1, Math.round(pillFontSize * 0.06))}px`;
           const label = 'roadgh.com';
           const metrics = ctx.measureText(label);
