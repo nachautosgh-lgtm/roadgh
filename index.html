@@ -36,13 +36,13 @@
               50: '#F1F4F9'
             },
             gold: {
-              600: '#B07822',
-              500: '#C68B2C',
-              400: '#D7A048',
-              100: '#F8EEDA',
-              50: '#FCF8F0'
+              600: '#1B2F56',
+              500: '#0F1E3A',
+              400: '#2A4575',
+              100: '#E8EEF7',
+              50: '#F1F4F9'
             },
-            surface: '#F5F1E8'
+            surface: '#F2F4F8'
           }
         }
       }
@@ -54,12 +54,12 @@
       font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
     }
     body {
-      background-color: #F5F1E8;
+      background-color: #F2F4F8;
       color: #0F1E3A;
     }
     .gh-accent-bar {
       height: 3px;
-      background: linear-gradient(90deg, #0F1E3A 0% 62%, #C68B2C 62% 100%);
+      background: #0F1E3A;
     }
     .car-stage {
       background: radial-gradient(circle at 50% 32%, #FFFFFF 0%, #EFF2F6 64%, #E2E8F0 100%);
@@ -136,7 +136,7 @@
   <div class="gh-accent-bar w-full"></div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white border-b border-[#E4DCCA] shadow-sm">
+  <header class="sticky top-0 z-40 bg-white border-b border-[#DDE3EC]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-[68px] gap-3">
         <!-- Brand Logo (2A Clean Ring & Stylized R) -->
@@ -144,7 +144,7 @@
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-900 flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <circle cx="50" cy="50" r="37" stroke="#FFFFFF" stroke-width="10"/>
-              <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#C68B2C"/>
+              <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#94A3B8"/>
               <path d="M33.2 35.8 H55.8 C64.8 35.8 69.8 41.0 69.8 48.6 C69.8 54.4 66.2 58.6 60.4 59.8 L70.2 70.8 H57.4 L43.4 54.6 H54.4 C58.6 54.6 60.6 52.3 60.6 48.9 C60.6 45.6 58.6 43.5 54.4 43.5 H41.2 L33.2 35.8 Z" fill="#FFFFFF"/>
               <path d="M34.6 44.8 L42.8 53.6 V70.8 H34.6 V44.8 Z" fill="#FFFFFF"/>
             </svg>
@@ -187,7 +187,7 @@
           </div>
           <div id="desktopAuthSignedIn" class="hidden items-center gap-2 bg-brand-50 border border-brand-100 rounded-full pl-2.5 pr-1.5 py-1">
             <span id="desktopUserLabel" class="text-xs font-bold text-brand-950 max-w-[140px] truncate">Account</span>
-            <button id="signOutBtnDesktop" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-stone-100 border border-[#E4DCCA] text-[11px] font-bold text-slate-800 transition-colors">Sign Out</button>
+            <button id="signOutBtnDesktop" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-stone-100 border border-[#DDE3EC] text-[11px] font-bold text-slate-800 transition-colors">Sign Out</button>
           </div>
           <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-800 hover:bg-stone-100" aria-label="Open menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
@@ -220,61 +220,34 @@
           </div>
           <div id="mobileAuthSignedIn" class="hidden w-full items-center justify-between gap-2 bg-brand-50 border border-brand-100 rounded-xl px-3 py-2">
             <span id="mobileUserLabel" class="text-xs font-bold text-brand-950 truncate">Account</span>
-            <button id="signOutBtnMobile" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-[#E4DCCA] text-xs font-bold text-slate-800 shrink-0">Sign Out</button>
+            <button id="signOutBtnMobile" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-[#DDE3EC] text-xs font-bold text-slate-800 shrink-0">Sign Out</button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Top trust bar -->
-  <div class="bg-brand-900 text-white border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 font-bold">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-500 text-white font-bold text-[10px] uppercase tracking-wide">Verified</span>
-        <span>2015+ vehicles with working AC · <strong>Direct owner set prices</strong>.</span>
-      </div>
-      <span class="text-white font-bold hidden sm:inline">No hidden middleman fees</span>
-    </div>
-  </div>
-
   <!-- Main Content -->
   <main class="flex-1">
     <!-- ==================== TAB 1: RENT A CAR ==================== -->
     <section id="tab-rent" class="tab-panel">
-      <!-- Enterprise-Style Full-Width Split Fleet & Handover Banner -->
-      <div class="relative w-full h-[270px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-brand-900">
-        <img src="./hero-cars.jpg" alt="Parked vehicle fleet and key handover at RoadGH office" class="w-full h-full object-cover object-center" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3A]/85 via-[#0F1E3A]/45 via-50% to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0F1E3A]/45 via-transparent to-transparent"></div>
-        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-10 sm:pb-12">
-          <div class="max-w-lg sm:max-w-xl space-y-2.5">
-            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-sm">
-              Rent verified cars across Ghana.
-            </h1>
-            <p class="text-slate-100 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
-              Verified 2015+ vehicles with working AC and direct owner set prices across Accra, Kumasi, Tema, and beyond.
-            </p>
-          </div>
-        </div>
-      </div>
+      <!-- Compact Solid Midnight Navy Hero Bar (Number 1: Navy + Crisp White) -->
+      <div class="bg-[#0F1E3A] text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center space-y-3">
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Rent Your Ideal Car in Ghana
+          </h1>
+          <p class="text-white/90 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
+            Affordable, reliable rentals across Accra, Kumasi &amp; beyond.
+          </p>
 
-      <!-- Overlapping "Find a Vehicle" Card + Two Service Cards -->
-      <div class="bg-surface border-b border-[#E4DCCA] pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="relative z-20 -mt-10 sm:-mt-14 bg-white rounded-xl border border-[#E4DCCA] shadow-lg p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h2 class="font-display font-extrabold text-lg text-brand-900">Find a Vehicle</h2>
-              <p id="heroStatusNote" class="text-xs text-slate-700 flex items-center gap-1.5">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-gold-500 shrink-0"></i>
-                <span>Demo catalog active until you add Supabase keys in <code class="bg-slate-100 px-1.5 py-0.5 rounded text-brand-900">config.js</code>.</span>
-              </p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" for="heroCitySelect">Pick up City</label>
-                <select id="heroCitySelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-surface focus:bg-white focus:border-brand-900 focus:outline-none">
-                  <option value="All">All Cities</option>
+          <!-- Centered Pure White Rounded Search Bar -->
+          <div class="pt-4">
+            <div class="bg-white rounded-xl shadow-md max-w-3xl mx-auto p-1.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+              <div class="flex-1 min-w-0 flex items-center px-2 border-b sm:border-b-0 sm:border-r border-[#DDE3EC]">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#0F1E3A] shrink-0 mr-1.5"></i>
+                <select id="heroCitySelect" aria-label="Pickup Location" class="w-full py-2.5 pr-2 text-sm font-bold text-[#0F1E3A] bg-transparent focus:outline-none">
+                  <option value="All">All Locations in Ghana</option>
                   <option value="Accra">Accra</option>
                   <option value="Kumasi">Kumasi</option>
                   <option value="Tema">Tema</option>
@@ -283,68 +256,51 @@
                   <option value="Tamale">Tamale</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" for="heroTypeSelect">Vehicle Type</label>
-                <select id="heroTypeSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-surface focus:bg-white focus:border-brand-900 focus:outline-none">
-                  <option value="All">All Types</option>
-                  <option value="SUV">SUVs</option>
-                  <option value="Saloon Car">Saloon Cars</option>
-                  <option value="Pickup Truck">Pickup Trucks</option>
-                </select>
+              <div class="flex-1 min-w-0 flex items-center px-2 border-b sm:border-b-0 sm:border-r border-[#DDE3EC]">
+                <i data-lucide="calendar" class="w-4 h-4 text-[#0F1E3A] shrink-0 mr-1.5"></i>
+                <input id="heroDateInput" type="date" aria-label="Pickup Date (optional)" class="w-full py-2.5 pr-2 text-sm font-bold text-[#0F1E3A] bg-transparent focus:outline-none" />
               </div>
-              <button id="heroBrowseBtn" type="button" class="w-full py-2.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition-colors shadow-sm flex items-center justify-center gap-2">
+              <button id="heroBrowseBtn" type="button" class="sm:w-auto w-full py-2.5 px-6 rounded-lg bg-[#0F1E3A] hover:bg-[#1B2F56] text-white font-bold text-sm transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
                 <i data-lucide="search" class="w-4 h-4"></i>
-                Browse Cars
+                Search Cars
               </button>
-            </div>
-            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700">
-              <span>or</span>
-              <button id="heroMyBookingsLink" type="button" class="font-bold text-brand-900 hover:text-gold-600 hover:underline">View My Bookings</button>
-              <span class="text-slate-500">·</span>
-              <button id="heroListBtn" type="button" class="font-bold text-brand-900 hover:text-gold-600 hover:underline">List Your Car</button>
             </div>
           </div>
 
-          <!-- Two Side-by-Side Service Cards -->
-          <div class="grid sm:grid-cols-2 gap-4 mt-6">
-            <button id="cardCarRentalsBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF8] border border-[#E4DCCA] hover:border-brand-900 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex items-start justify-between gap-4">
-              <div class="space-y-1.5">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">LIVE</span>
-                <h2 class="font-display font-extrabold text-lg text-brand-900">Car Rentals</h2>
-                <p class="text-sm text-slate-800">Verified 2015+ cars with AC &amp; owner set prices.</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-900 flex items-center justify-center shrink-0 group-hover:bg-brand-900 group-hover:text-white transition-colors">
-                <i data-lucide="key-round" class="w-5 h-5"></i>
-              </div>
-            </button>
-
-            <button id="cardListYourCarBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF8] border border-[#E4DCCA] hover:border-gold-500 rounded-2xl p-5 transition-all shadow-sm hover:shadow-md flex items-start justify-between gap-4">
-              <div class="space-y-1.5">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold text-[10px] uppercase tracking-wider">FOR OWNERS</span>
-                <h2 class="font-display font-extrabold text-lg text-brand-900">List Your Car</h2>
-                <p class="text-sm text-slate-800">Set your own daily rates and reach verified renters.</p>
-              </div>
-              <div class="w-11 h-11 rounded-xl bg-gold-50 text-gold-600 border border-gold-400/30 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-white transition-colors">
-                <i data-lucide="car" class="w-5 h-5"></i>
-              </div>
-            </button>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
+            <p id="heroStatusNote" class="text-white/90 font-semibold flex items-center gap-1.5">
+              <i data-lucide="badge-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+              <span>Live verified marketplace · Direct owner set pricing.</span>
+            </p>
+            <span class="text-white/40 hidden sm:inline">|</span>
+            <div class="flex items-center gap-3 text-white/90">
+              <button id="heroMyBookingsLink" type="button" class="font-bold text-white hover:underline">My Bookings</button>
+              <span class="text-white/40">·</span>
+              <button id="heroListBtn" type="button" class="font-bold text-white hover:underline">List Your Car</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Marketplace Filter Bar -->
-      <div id="marketplaceSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-white border border-[#E4DCCA] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <!-- Strict Categories -->
+      <!-- Featured Rental Cars Section -->
+      <div id="marketplaceSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F1E3A] tracking-tight">Featured Rental Cars</h2>
+          <span id="resultsSummary" class="text-xs font-bold text-slate-700">Showing verified 2015+ cars</span>
+        </div>
+
+        <div class="bg-white border border-[#DDE3EC] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Category Filter Pills -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="categoryPills">
-              <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-900 text-white">All <span class="opacity-75 text-xs ml-1" data-count="All">0</span></button>
-              <button type="button" data-cat="SUV" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">SUVs <span class="opacity-75 text-xs ml-1" data-count="SUV">0</span></button>
-              <button type="button" data-cat="Saloon Car" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Saloon Cars <span class="opacity-75 text-xs ml-1" data-count="Saloon Car">0</span></button>
-              <button type="button" data-cat="Pickup Truck" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Pickup Trucks <span class="opacity-75 text-xs ml-1" data-count="Pickup Truck">0</span></button>
-              <button type="button" id="airportFilterPill" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5">
+              <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-[#0F1E3A] text-white">All <span class="opacity-80 text-xs ml-1" data-count="All">0</span></button>
+              <button type="button" data-cat="Saloon Car" class="cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]">Sedans <span class="opacity-75 text-xs ml-1" data-count="Saloon Car">0</span></button>
+              <button type="button" data-cat="SUV" class="cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]">SUVs <span class="opacity-75 text-xs ml-1" data-count="SUV">0</span></button>
+              <button type="button" data-cat="Pickup Truck" class="cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]">Pickups <span class="opacity-75 text-xs ml-1" data-count="Pickup Truck">0</span></button>
+              <button type="button" data-cat="Luxury" class="cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]">Luxury <span class="opacity-75 text-xs ml-1" data-count="Luxury">0</span></button>
+              <button type="button" id="airportFilterPill" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7] flex items-center gap-1.5">
                 <i data-lucide="plane" class="w-3.5 h-3.5"></i>
-                Airport Pickup / Drop off
+                Airport Transfer
               </button>
             </div>
 
@@ -352,9 +308,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:w-[540px]">
               <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input id="searchInput" type="text" placeholder="Search make, plate..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none" />
+                <input id="searchInput" type="text" placeholder="Search make, plate..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none" />
               </div>
-              <select id="cityFilter" class="px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none">
+              <select id="cityFilter" class="px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none">
                 <option value="All">All Cities</option>
                 <option value="Accra">Accra</option>
                 <option value="Kumasi">Kumasi</option>
@@ -363,19 +319,19 @@
                 <option value="Cape Coast">Cape Coast</option>
                 <option value="Tamale">Tamale</option>
               </select>
-              <select id="driverFilter" class="px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none">
+              <select id="driverFilter" class="px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none">
                 <option value="All">Any Drive Option</option>
                 <option value="self">Self Drive Allowed</option>
                 <option value="driver_only">With Driver Only</option>
               </select>
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 pt-1 border-t border-stone-100">
-            <span id="resultsSummary">Showing verified 2015+ cars</span>
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="snowflake" class="w-3.5 h-3.5 text-sky-600"></i>
-              All listings require cold working AC &amp; manual Ghana Card verification
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 pt-2 border-t border-[#DDE3EC]">
+            <span class="flex items-center gap-1.5 font-bold">
+              <i data-lucide="snowflake" class="w-3.5 h-3.5 text-[#0F1E3A]"></i>
+              Verified 2015+ vehicles with cold working AC
             </span>
+            <span class="font-bold text-slate-700">Direct owner set daily rates</span>
           </div>
         </div>
 
@@ -394,7 +350,7 @@
       </div>
 
       <!-- About RoadGH Section (Real Promises Only) -->
-      <div id="aboutRoadGH" class="bg-surface border-t border-[#E4DCCA] mt-6">
+      <div id="aboutRoadGH" class="bg-surface border-t border-[#DDE3EC] mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
           <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.14em] text-gold-500">About RoadGH</p>
@@ -404,17 +360,17 @@
             </p>
           </div>
           <div class="grid md:grid-cols-3 gap-5">
-            <div class="rounded-2xl bg-white border border-[#E4DCCA] p-5 space-y-2 shadow-sm">
+            <div class="rounded-2xl bg-white border border-[#DDE3EC] p-5 space-y-2 shadow-sm">
               <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">1</div>
               <h3 class="font-display font-bold text-base text-brand-900">Verified owners &amp; vehicles</h3>
               <p class="text-sm text-slate-800 leading-relaxed">Manual Ghana Card, live selfie, and DVLA document checks before cars go live.</p>
             </div>
-            <div class="rounded-2xl bg-white border border-[#E4DCCA] p-5 space-y-2 shadow-sm">
+            <div class="rounded-2xl bg-white border border-[#DDE3EC] p-5 space-y-2 shadow-sm">
               <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">2</div>
               <h3 class="font-display font-bold text-base text-brand-900">Direct owner set prices</h3>
               <p class="text-sm text-slate-800 leading-relaxed">Direct owner set prices with no hidden middleman markups. No listing fee to get started.</p>
             </div>
-            <div class="rounded-2xl bg-white border border-[#E4DCCA] p-5 space-y-2 shadow-sm">
+            <div class="rounded-2xl bg-white border border-[#DDE3EC] p-5 space-y-2 shadow-sm">
               <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">3</div>
               <h3 class="font-display font-bold text-base text-brand-900">Safe public pickup hubs</h3>
               <p class="text-sm text-slate-800 leading-relaxed">Meet at recognized hubs like Accra Mall, Airport T3, East Legon, or Kumasi City Mall with WhatsApp confirmation and a live map pin.</p>
@@ -452,7 +408,7 @@
           </button>
         </div>
 
-        <form id="listCarForm" class="bg-white border border-[#E4DCCA] rounded-2xl p-5 sm:p-8 shadow-sm space-y-8">
+        <form id="listCarForm" class="bg-white border border-[#DDE3EC] rounded-2xl p-5 sm:p-8 shadow-sm space-y-8">
           <!-- Step 1: Owner Info -->
           <div>
             <h3 class="text-base font-bold text-brand-950 flex items-center gap-2 pb-3 border-b border-stone-100">
@@ -462,15 +418,15 @@
             <div class="grid sm:grid-cols-2 gap-4 mt-4">
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="ownerName">Full Name (matches Ghana Card) *</label>
-                <input id="ownerName" type="text" required placeholder="e.g. Samuel Ofori" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="ownerName" type="text" required placeholder="e.g. Samuel Ofori" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="ownerPhone">Phone / WhatsApp *</label>
-                <input id="ownerPhone" type="tel" required placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="ownerPhone" type="tel" required placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carCity">City *</label>
-                <select id="carCity" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+                <select id="carCity" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
                   <option value="Accra">Accra</option>
                   <option value="Kumasi">Kumasi</option>
                   <option value="Tema">Tema</option>
@@ -480,7 +436,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carNeighborhood">Neighborhood / Area *</label>
-                <input id="carNeighborhood" type="text" required placeholder="e.g. East Legon, Airport, Ahodwo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="carNeighborhood" type="text" required placeholder="e.g. East Legon, Airport, Ahodwo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
             </div>
           </div>
@@ -494,7 +450,7 @@
             <div class="grid sm:grid-cols-3 gap-4 mt-4">
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carCategory">Category *</label>
-                <select id="carCategory" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+                <select id="carCategory" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
                   <option value="SUV">SUV</option>
                   <option value="Saloon Car">Saloon Car</option>
                   <option value="Pickup Truck">Pickup Truck</option>
@@ -502,24 +458,24 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carYear">Model Year (2015+) *</label>
-                <input id="carYear" type="number" min="2015" max="2027" value="2021" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="carYear" type="number" min="2015" max="2027" value="2021" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carPlate">Plate Number *</label>
-                <input id="carPlate" type="text" required placeholder="e.g. GR-5120-24" class="w-full px-3.5 py-2.5 text-sm uppercase rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="carPlate" type="text" required placeholder="e.g. GR-5120-24" class="w-full px-3.5 py-2.5 text-sm uppercase rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carMake">Make *</label>
-                <input id="carMake" type="text" required placeholder="e.g. Toyota" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="carMake" type="text" required placeholder="e.g. Toyota" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carModel">Model *</label>
-                <input id="carModel" type="text" required placeholder="e.g. Camry SE" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+                <input id="carModel" type="text" required placeholder="e.g. Camry SE" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carColor">Color *</label>
                 <div class="flex gap-2">
-                  <select id="carColor" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+                  <select id="carColor" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
                     <option value="White|#F3F4F6">White</option>
                     <option value="Silver|#BFC5CC">Silver</option>
                     <option value="Graphite Grey|#525860">Graphite Grey</option>
@@ -533,14 +489,14 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carTransmission">Transmission</label>
-                <select id="carTransmission" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+                <select id="carTransmission" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
                   <option value="Automatic">Automatic</option>
                   <option value="Manual">Manual</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carSeats">Seats</label>
-                <select id="carSeats" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+                <select id="carSeats" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
                   <option value="5">5 Seats</option>
                   <option value="7">7 Seats</option>
                   <option value="4">4 Seats</option>
@@ -580,14 +536,14 @@
             <p class="text-xs text-slate-700 mt-3">No platform mandated prices. Owners set their own daily rates for local and outside city trips.</p>
 
             <!-- Service Area Restriction -->
-            <div class="mt-4 p-4 rounded-xl border border-[#E4DCCA] bg-stone-50/70">
+            <div class="mt-4 p-4 rounded-xl border border-[#DDE3EC] bg-stone-50/70">
               <p class="text-xs font-bold text-stone-800 mb-2">Where can this car travel?</p>
               <div class="grid sm:grid-cols-2 gap-2.5">
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-brand-200 bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
                   <input type="radio" name="allowOutsideCity" value="true" checked class="mt-0.5 text-brand-900 focus:ring-brand-700" />
                   <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local &amp; Outside City allowed</strong><span class="text-slate-700">Renters can book in city and inter city trips.</span></span>
                 </label>
-                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-[#E4DCCA] bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-[#DDE3EC] bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
                   <input type="radio" name="allowOutsideCity" value="false" class="mt-0.5 text-brand-900 focus:ring-brand-700" />
                   <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local only (within city only)</strong><span class="text-slate-700">Outside City trips disabled for renters.</span></span>
                 </label>
@@ -595,7 +551,7 @@
             </div>
 
             <!-- Optional Availability Window -->
-            <div class="mt-4 p-4 rounded-xl border border-[#E4DCCA] bg-stone-50/70">
+            <div class="mt-4 p-4 rounded-xl border border-[#DDE3EC] bg-stone-50/70">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <p class="text-xs font-bold text-stone-800">Availability Window (Optional)</p>
                 <span class="text-[11px] font-bold text-slate-700">Leave blank to stay listed continuously</span>
@@ -603,22 +559,22 @@
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-800 mb-1" for="carAvailFrom">Available From</label>
-                  <input id="carAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="carAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-800 mb-1" for="carAvailUntil">Available Until</label>
-                  <input id="carAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="carAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
               </div>
               <p class="text-[11px] text-slate-700 mt-1.5">Optional. Leave blank to keep your car listed continuously, or set dates to auto hide it from the main page once the period ends.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4 mt-4">
-              <div id="wrapLocalSelf" class="p-4 rounded-xl border border-[#E4DCCA] bg-stone-50/70">
+              <div id="wrapLocalSelf" class="p-4 rounded-xl border border-[#DDE3EC] bg-stone-50/70">
                 <label class="block text-xs font-bold text-stone-800 mb-1" for="rateLocalSelf">Local (Accra/Kumasi): Self Drive</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                  <input id="rateLocalSelf" type="number" min="1" placeholder="e.g. 650" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="rateLocalSelf" type="number" min="1" placeholder="e.g. 650" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <p class="text-[11px] text-slate-700 mt-1">Optional if offering With Driver Only</p>
               </div>
@@ -626,15 +582,15 @@
                 <label class="block text-xs font-bold text-brand-950 mb-1" for="rateLocalDriver">Local (Accra/Kumasi): With Driver *</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                  <input id="rateLocalDriver" type="number" min="1" required placeholder="e.g. 850" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="rateLocalDriver" type="number" min="1" required placeholder="e.g. 850" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <p class="text-[11px] text-slate-700 mt-1">Required daily rate with your driver</p>
               </div>
-              <div id="wrapOutsideSelf" class="p-4 rounded-xl border border-[#E4DCCA] bg-stone-50/70">
+              <div id="wrapOutsideSelf" class="p-4 rounded-xl border border-[#DDE3EC] bg-stone-50/70">
                 <label class="block text-xs font-bold text-stone-800 mb-1" for="rateOutsideSelf">Outside City: Self Drive</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                  <input id="rateOutsideSelf" type="number" min="1" placeholder="e.g. 900" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="rateOutsideSelf" type="number" min="1" placeholder="e.g. 900" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <p class="text-[11px] text-slate-700 mt-1">Inter city trips outside your listed city</p>
               </div>
@@ -642,7 +598,7 @@
                 <label class="block text-xs font-bold text-brand-950 mb-1" for="rateOutsideDriver">Outside City: With Driver *</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                  <input id="rateOutsideDriver" type="number" min="1" required placeholder="e.g. 1200" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                  <input id="rateOutsideDriver" type="number" min="1" required placeholder="e.g. 1200" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <p class="text-[11px] text-slate-700 mt-1">Required inter city rate with driver</p>
               </div>
@@ -662,14 +618,14 @@
                   <label class="block text-xs font-bold text-stone-800 mb-1" for="rateAirportPickup">Airport Pickup only (flat GH₵)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                    <input id="rateAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                    <input id="rateAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-stone-800 mb-1" for="rateAirportDropoff">Airport Drop off only (flat GH₵)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
-                    <input id="rateAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+                    <input id="rateAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
                   </div>
                 </div>
               </div>
@@ -702,7 +658,7 @@
                     Take Live Selfie
                   </button>
                   <div id="selfiePreviewWrap" class="hidden mt-2.5 flex items-center gap-2.5 bg-white border border-brand-200 rounded-lg p-1.5">
-                    <img id="selfiePreviewImg" src="" alt="Selfie holding Ghana Card preview" class="w-12 h-12 rounded-md object-cover border border-[#E4DCCA] shrink-0" />
+                    <img id="selfiePreviewImg" src="" alt="Selfie holding Ghana Card preview" class="w-12 h-12 rounded-md object-cover border border-[#DDE3EC] shrink-0" />
                     <div class="min-w-0 flex-1">
                       <p class="text-[11px] font-bold text-emerald-800 truncate">Photo ready</p>
                       <button id="retakeSelfieBtn" type="button" class="text-[11px] font-bold text-brand-800 hover:underline">Retake</button>
@@ -785,7 +741,7 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white border border-[#E4DCCA] rounded-2xl p-4 shadow-sm">
+          <div class="bg-white border border-[#DDE3EC] rounded-2xl p-4 shadow-sm">
             <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">My Cars</p>
             <p id="ownerStatTotal" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
@@ -810,7 +766,7 @@
           <button id="ownerEmptyListBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-bold hover:bg-brand-800">List Your Car</button>
         </div>
 
-        <div class="bg-white border border-[#E4DCCA] rounded-2xl shadow-sm overflow-hidden">
+        <div class="bg-white border border-[#DDE3EC] rounded-2xl shadow-sm overflow-hidden">
           <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
             <h3 class="font-extrabold text-brand-950 text-base">Incoming Booking Requests</h3>
             <span id="ownerIncomingCount" class="text-xs font-bold text-slate-700">0 requests</span>
@@ -845,7 +801,7 @@
             <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Live Verified</p>
             <p id="adminStatVerified" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
-          <div class="bg-white border border-[#E4DCCA] rounded-2xl p-4 shadow-sm">
+          <div class="bg-white border border-[#DDE3EC] rounded-2xl p-4 shadow-sm">
             <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">Total Bookings</p>
             <p id="adminStatBookings" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
@@ -862,7 +818,7 @@
 
         <!-- Recent Bookings -->
         <div class="grid grid-cols-1 gap-6">
-          <div class="bg-white border border-[#E4DCCA] rounded-2xl shadow-sm overflow-hidden">
+          <div class="bg-white border border-[#DDE3EC] rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
               <h3 class="font-extrabold text-brand-950 text-base">Recent Bookings</h3>
               <span id="adminBookingsLabel" class="text-xs font-bold text-slate-700">0 total</span>
@@ -887,13 +843,13 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-brand-900 border-t-2 border-gold-500 mt-12 text-white">
+  <footer class="bg-[#0F1E3A] border-t border-white/15 mt-12 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/95">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-950 border border-white/15 shrink-0">
           <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <circle cx="50" cy="50" r="37" stroke="#FFFFFF" stroke-width="10"/>
-            <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#C68B2C"/>
+            <path d="M51 11.4 A38.6 38.6 0 0 1 85.8 43.5 Q81.8 20.5 51 11.4 Z" fill="#94A3B8"/>
             <path d="M33.2 35.8 H55.8 C64.8 35.8 69.8 41.0 69.8 48.6 C69.8 54.4 66.2 58.6 60.4 59.8 L70.2 70.8 H57.4 L43.4 54.6 H54.4 C58.6 54.6 60.6 52.3 60.6 48.9 C60.6 45.6 58.6 43.5 54.4 43.5 H41.2 L33.2 35.8 Z" fill="#FFFFFF"/>
             <path d="M34.6 44.8 L42.8 53.6 V70.8 H34.6 V44.8 Z" fill="#FFFFFF"/>
           </svg>
@@ -914,7 +870,7 @@
 
   <!-- ==================== BOOKING MODAL ==================== -->
   <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E4DCCA]">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-[#DDE3EC]">
       <!-- Modal Header -->
       <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-6 py-4 border-b border-stone-100 flex items-center justify-between gap-3">
         <div>
@@ -928,7 +884,7 @@
 
       <form id="bookingForm" class="p-5 sm:p-6 space-y-5">
         <!-- Modal Photo Gallery -->
-        <div id="bmGalleryWrap" class="hidden relative rounded-2xl overflow-hidden border border-[#E4DCCA] bg-stone-100">
+        <div id="bmGalleryWrap" class="hidden relative rounded-2xl overflow-hidden border border-[#DDE3EC] bg-stone-100">
           <img id="bmGalleryImg" src="" alt="Car photo" draggable="false" oncontextmenu="return false;" class="protected-car-img w-full h-48 sm:h-56 object-cover" />
           <div id="bmGalleryWatermark" class="hidden absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
             <div class="absolute inset-0 flex items-center justify-center">
@@ -946,25 +902,25 @@
         </div>
 
         <!-- All 4 Owner Set Daily Rates + Details -->
-        <div id="bmRatesSummary" class="rounded-xl bg-stone-50 border border-[#E4DCCA] p-3">
+        <div id="bmRatesSummary" class="rounded-xl bg-stone-50 border border-[#DDE3EC] p-3">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Owner's Daily Rates</span>
             <span id="bmQuickMeta" class="text-[11px] font-bold text-brand-900"></span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-white border border-[#E4DCCA]/80 p-2">
+            <div class="rounded-lg bg-white border border-[#DDE3EC]/80 p-2">
               <p class="text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Local (City)</p>
               <div class="flex items-center justify-between"><span class="text-slate-700">Self</span><span id="bmRateLocalSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-slate-700">Driver</span><span id="bmRateLocalDriver" class="font-bold text-brand-950"></span></div>
             </div>
-            <div id="bmRateBoxOutside" class="rounded-lg bg-white border border-[#E4DCCA]/80 p-2">
+            <div id="bmRateBoxOutside" class="rounded-lg bg-white border border-[#DDE3EC]/80 p-2">
               <p class="text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Outside City</p>
               <div class="flex items-center justify-between"><span class="text-slate-700">Self</span><span id="bmRateOutsideSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-slate-700">Driver</span><span id="bmRateOutsideDriver" class="font-bold text-brand-950"></span></div>
             </div>
           </div>
           <div id="bmMetaBadges" class="hidden flex flex-wrap gap-1.5 mt-2"></div>
-          <p id="bmCarNotes" class="hidden text-xs text-slate-800 mt-2 pt-2 border-t border-[#E4DCCA]/80 leading-relaxed"></p>
+          <p id="bmCarNotes" class="hidden text-xs text-slate-800 mt-2 pt-2 border-t border-[#DDE3EC]/80 leading-relaxed"></p>
         </div>
 
         <!-- Airport Transfer Option (shown only when owner sets flat airport rates) -->
@@ -986,20 +942,20 @@
           <div class="grid sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1" for="bmTransferDate">Transfer Date *</label>
-              <input id="bmTransferDate" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+              <input id="bmTransferDate" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1" for="bmFlightTime">Pickup / Arrival Time *</label>
-              <input id="bmFlightTime" type="time" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+              <input id="bmFlightTime" type="time" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1" for="bmFlightNumber">Flight Number (Optional)</label>
-              <input id="bmFlightNumber" type="text" placeholder="e.g. BA 078 / KQ 508" class="w-full px-3 py-2 text-sm uppercase rounded-xl border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+              <input id="bmFlightNumber" type="text" placeholder="e.g. BA 078 / KQ 508" class="w-full px-3 py-2 text-sm uppercase rounded-xl border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="bmTransferAddress">Drop off / Pickup Location in Town *</label>
-            <input id="bmTransferAddress" type="text" placeholder="e.g. East Legon, Osu, Cantonments, Airport Residential" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] bg-white focus:border-brand-700 focus:outline-none" />
+            <input id="bmTransferAddress" type="text" placeholder="e.g. East Legon, Osu, Cantonments, Airport Residential" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] bg-white focus:border-brand-700 focus:outline-none" />
           </div>
         </div>
 
@@ -1027,11 +983,11 @@
         <div id="bmRentalDatesWrap" class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="bmStartDate">Pickup Date *</label>
-            <input id="bmStartDate" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="bmStartDate" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="bmEndDate">Return Date *</label>
-            <input id="bmEndDate" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="bmEndDate" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
         </div>
 
@@ -1061,7 +1017,7 @@
 
           <!-- Public Hub Picker -->
           <div id="hubPickerWrap">
-            <select id="bmHubSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+            <select id="bmHubSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
               <option value="Accra Mall, Tetteh Quarshie (GA-184-3219)">Accra Mall, Tetteh Quarshie (GA-184-3219)</option>
               <option value="Kotoka International Airport, Terminal 3 (GL-048-1120)">Kotoka International Airport, Terminal 3 (GL-048-1120)</option>
               <option value="West Hills Mall, Weija (GS-019-7402)">West Hills Mall, Weija (GS-019-7402)</option>
@@ -1077,9 +1033,9 @@
                 <label class="block text-[11px] font-bold text-slate-800" for="bmGpsInput">GhanaPost GPS Digital Address <span class="font-bold text-slate-700">(Optional if you picked a spot on the map)</span></label>
                 <span id="mapPinSelectedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Map pin selected</span>
               </div>
-              <input id="bmGpsInput" type="text" placeholder="e.g. GA-184-3219 (optional)" class="w-full px-3.5 py-2 text-sm uppercase rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="bmGpsInput" type="text" placeholder="e.g. GA-184-3219 (optional)" class="w-full px-3.5 py-2 text-sm uppercase rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#E4DCCA]">
+            <div class="rounded-2xl overflow-hidden border border-[#DDE3EC]">
               <div class="bg-stone-100 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-800 font-bold">
                 <span>Drag pin, tap map, or tap a Safe Hub marker</span>
                 <div class="flex items-center gap-2">
@@ -1120,11 +1076,11 @@
         <div class="grid sm:grid-cols-2 gap-3 pt-1">
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="bmRenterName">Your Full Name *</label>
-            <input id="bmRenterName" type="text" required placeholder="e.g. Nana Yaw Asante" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="bmRenterName" type="text" required placeholder="e.g. Nana Yaw Asante" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="bmRenterPhone">Phone / WhatsApp *</label>
-            <input id="bmRenterPhone" type="tel" required placeholder="+233 54 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="bmRenterPhone" type="tel" required placeholder="+233 54 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
         </div>
 
@@ -1137,7 +1093,7 @@
 
   <!-- ==================== ACCOUNT MODAL (CREATE ACCOUNT / SIGN IN) ==================== -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E4DCCA] overflow-hidden">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#DDE3EC] overflow-hidden">
       <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Your RoadGH Account</h3>
@@ -1165,19 +1121,19 @@
         <form id="signupForm" class="space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signupName">Full Name *</label>
-            <input id="signupName" type="text" required placeholder="e.g. Samuel Ofori" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signupName" type="text" required placeholder="e.g. Samuel Ofori" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signupPhone">Phone / WhatsApp *</label>
-            <input id="signupPhone" type="tel" required placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signupPhone" type="tel" required placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signupEmail">Email Address *</label>
-            <input id="signupEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signupEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signupPassword">Password *</label>
-            <input id="signupPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signupPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <button id="signupSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
             Create Free Account
@@ -1188,11 +1144,11 @@
         <form id="signinForm" class="hidden space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signinEmail">Email Address *</label>
-            <input id="signinEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signinEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signinPassword">Password *</label>
-            <input id="signinPassword" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="signinPassword" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             <div class="mt-1.5 text-right">
               <button id="forgotPasswordLink" type="button" class="text-xs font-bold text-brand-800 hover:text-brand-950 hover:underline">
                 Forgot password?
@@ -1211,7 +1167,7 @@
           </p>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1" for="forgotEmail">Email Address *</label>
-            <input id="forgotEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="forgotEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <button id="forgotSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
             Send Reset Link
@@ -1228,7 +1184,7 @@
 
   <!-- ==================== CONNECTION / DEMO INFO MODAL ==================== -->
   <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border border-[#E4DCCA] overflow-hidden">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border border-[#DDE3EC] overflow-hidden">
       <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
         <h3 class="font-extrabold text-brand-950">Supabase Connection Status</h3>
         <button id="closeConfigModal" type="button" class="p-1.5 rounded-lg hover:bg-stone-100 text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -1254,7 +1210,7 @@
 
   <!-- ==================== CANCEL CONFIRMATION MODAL ==================== -->
   <div id="cancelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E4DCCA] p-6 space-y-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#DDE3EC] p-6 space-y-4">
       <h3 class="font-extrabold text-brand-950">Cancel this booking?</h3>
       <p id="cancelModalText" class="text-sm text-slate-800">This updates the booking status to Cancelled.</p>
       <div class="flex gap-2 justify-end">
@@ -1266,7 +1222,7 @@
 
   <!-- ==================== SET NEW PASSWORD MODAL ==================== -->
   <div id="resetPasswordModal" class="fixed inset-0 z-[56] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E4DCCA] overflow-hidden">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#DDE3EC] overflow-hidden">
       <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Set New Password</h3>
@@ -1280,11 +1236,11 @@
         <div id="resetPasswordFeedback" class="hidden rounded-xl text-xs px-3.5 py-2.5 border"></div>
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1" for="newPasswordInput">New Password *</label>
-          <input id="newPasswordInput" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+          <input id="newPasswordInput" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1" for="confirmPasswordInput">Confirm Password *</label>
-          <input id="confirmPasswordInput" type="password" required minlength="6" placeholder="Re enter your new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+          <input id="confirmPasswordInput" type="password" required minlength="6" placeholder="Re enter your new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
         </div>
         <button id="saveNewPasswordBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
           Save New Password
@@ -1295,7 +1251,7 @@
 
   <!-- ==================== LIVE SELFIE CAMERA MODAL ==================== -->
   <div id="selfieCameraModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E4DCCA] overflow-hidden">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#DDE3EC] overflow-hidden">
       <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-brand-950 text-base leading-tight">Live Selfie Verification</h3>
@@ -1319,10 +1275,10 @@
               </mask>
             </defs>
             <rect width="400" height="300" fill="rgba(7,39,29,0.45)" mask="url(#selfieCutoutMask)"/>
-            <ellipse cx="155" cy="140" rx="68" ry="86" fill="none" stroke="#C68B2C" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <ellipse cx="155" cy="140" rx="68" ry="86" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
             <rect x="242" y="122" width="118" height="76" rx="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 4"/>
             <text x="155" y="250" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Inter, sans-serif" font-weight="600">Your Face</text>
-            <text x="301" y="218" text-anchor="middle" fill="#C68B2C" font-size="11" font-family="Inter, sans-serif" font-weight="600">Ghana Card</text>
+            <text x="301" y="218" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif" font-weight="600">Ghana Card</text>
           </svg>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -1340,7 +1296,7 @@
 
   <!-- ==================== BOOKING CONFIRMATION MODAL (WHATSAPP ALERT) ==================== -->
   <div id="bookingConfirmModal" class="fixed inset-0 z-[57] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E4DCCA] p-6 space-y-5 text-center">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#DDE3EC] p-6 space-y-5 text-center">
       <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
         <i data-lucide="check-circle-2" class="w-6 h-6"></i>
       </div>
@@ -1348,7 +1304,7 @@
         <h3 class="font-extrabold text-xl text-brand-950">Booking Request Sent!</h3>
         <p id="bcSummaryText" class="text-sm text-slate-800 mt-1"></p>
       </div>
-      <div class="rounded-2xl bg-stone-50 border border-[#E4DCCA] p-3.5 text-xs text-slate-800 text-left space-y-1" id="bcDetailsBox"></div>
+      <div class="rounded-2xl bg-stone-50 border border-[#DDE3EC] p-3.5 text-xs text-slate-800 text-left space-y-1" id="bcDetailsBox"></div>
       <div class="space-y-2.5">
         <a id="bcWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -1363,7 +1319,7 @@
 
   <!-- ==================== VERIFICATION DOC LIGHTBOX MODAL ==================== -->
   <div id="docLightboxModal" class="fixed inset-0 z-[58] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl border border-[#E4DCCA] flex flex-col">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl border border-[#DDE3EC] flex flex-col">
       <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-2">
         <h3 id="docLightboxTitle" class="font-extrabold text-brand-950 text-sm sm:text-base truncate">Verification Document</h3>
         <div class="flex items-center gap-2 shrink-0">
@@ -1382,7 +1338,7 @@
 
   <!-- ==================== ADMIN DELETE CONFIRM MODAL ==================== -->
   <div id="adminDeleteModal" class="fixed inset-0 z-[59] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E4DCCA] p-6 space-y-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#DDE3EC] p-6 space-y-4">
       <h3 class="font-extrabold text-brand-950">Delete this car listing?</h3>
       <p id="adminDeleteText" class="text-sm text-slate-800">This permanently removes the car listing from RoadGH.</p>
       <div class="flex gap-2 justify-end">
@@ -1394,7 +1350,7 @@
 
   <!-- ==================== FULL EDIT LISTING MODAL (OWNER & ADMIN) ==================== -->
   <div id="editPricesModal" class="fixed inset-0 z-[58] hidden items-center justify-center p-3 sm:p-5 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-hidden shadow-2xl border border-[#E4DCCA] flex flex-col">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-hidden shadow-2xl border border-[#DDE3EC] flex flex-col">
       <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-extrabold text-brand-950 text-lg leading-tight">Edit Listing</h3>
@@ -1407,7 +1363,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epCategory">Category *</label>
-            <select id="epCategory" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+            <select id="epCategory" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
               <option value="SUV">SUV</option>
               <option value="Saloon Car">Saloon Car</option>
               <option value="Pickup Truck">Pickup Truck</option>
@@ -1415,27 +1371,27 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epYear">Year (2015+) *</label>
-            <input id="epYear" type="number" min="2015" max="2027" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epYear" type="number" min="2015" max="2027" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div class="col-span-2 sm:col-span-1">
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epPlate">Plate Number *</label>
-            <input id="epPlate" type="text" required class="w-full px-3 py-2 text-sm uppercase rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epPlate" type="text" required class="w-full px-3 py-2 text-sm uppercase rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epMake">Make *</label>
-            <input id="epMake" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epMake" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epModel">Model *</label>
-            <input id="epModel" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epModel" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epColor">Color *</label>
-            <input id="epColor" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epColor" type="text" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epCity">City *</label>
-            <select id="epCity" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+            <select id="epCity" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
               <option value="Accra">Accra</option>
               <option value="Kumasi">Kumasi</option>
               <option value="Tema">Tema</option>
@@ -1446,18 +1402,18 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epNeighborhood">Neighborhood</label>
-            <input id="epNeighborhood" type="text" placeholder="e.g. East Legon" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+            <input id="epNeighborhood" type="text" placeholder="e.g. East Legon" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epTransmission">Transmission</label>
-            <select id="epTransmission" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+            <select id="epTransmission" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
               <option value="Automatic">Automatic</option>
               <option value="Manual">Manual</option>
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epSeats">Seats</label>
-            <select id="epSeats" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none">
+            <select id="epSeats" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none">
               <option value="4">4 Seats</option>
               <option value="5">5 Seats</option>
               <option value="7">7 Seats</option>
@@ -1474,18 +1430,18 @@
 
         <div>
           <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epNotes">Short Description / Notes</label>
-          <textarea id="epNotes" rows="2" placeholder="Optional details about fuel type, pickup notes, Bluetooth/rear camera, etc." class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none"></textarea>
+          <textarea id="epNotes" rows="2" placeholder="Optional details about fuel type, pickup notes, Bluetooth/rear camera, etc." class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none"></textarea>
         </div>
 
         <!-- Service Area Restriction -->
         <div class="space-y-2 pt-2 border-t border-stone-100">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Service Area</h4>
           <div class="grid sm:grid-cols-2 gap-2.5">
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E4DCCA] bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DDE3EC] bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
               <input type="radio" name="epAllowOutsideCity" value="true" checked class="text-brand-900 focus:ring-brand-700" />
               <span class="text-xs font-bold text-brand-950">Local &amp; Outside City allowed</span>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E4DCCA] bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DDE3EC] bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
               <input type="radio" name="epAllowOutsideCity" value="false" class="text-brand-900 focus:ring-brand-700" />
               <span class="text-xs font-bold text-brand-950">Local only (within city only)</span>
             </label>
@@ -1501,11 +1457,11 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAvailFrom">Available From</label>
-              <input id="epAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAvailUntil">Available Until</label>
-              <input id="epAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
           <p class="text-[11px] text-slate-700">Optional. Leave blank to keep your car listed continuously, or set dates to auto hide it from the main page once the period ends.</p>
@@ -1523,19 +1479,19 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epLocalSelf">Local Self Drive (GH₵)</label>
-              <input id="epLocalSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epLocalSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epLocalDriver">Local w/ Driver (GH₵) *</label>
-              <input id="epLocalDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epLocalDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
             <div id="epWrapOutsideSelf">
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epOutsideSelf">Outside Self Drive (GH₵)</label>
-              <input id="epOutsideSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epOutsideSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
             <div id="epWrapOutsideDriver">
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epOutsideDriver">Outside w/ Driver (GH₵) *</label>
-              <input id="epOutsideDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epOutsideDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
         </div>
@@ -1553,11 +1509,11 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAirportPickup">Airport Pickup only (GH₵)</label>
-              <input id="epAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAirportDropoff">Airport Drop off only (GH₵)</label>
-              <input id="epAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-[#E4DCCA] focus:border-brand-700 focus:outline-none" />
+              <input id="epAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DDE3EC] focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
         </div>
@@ -1579,7 +1535,7 @@
 
   <!-- ==================== LEGAL MODAL (TERMS & PRIVACY) ==================== -->
   <div id="legalModal" class="fixed inset-0 z-[59] hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-hidden shadow-2xl border border-[#E4DCCA] flex flex-col">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-hidden shadow-2xl border border-[#DDE3EC] flex flex-col">
       <div class="bg-brand-900 text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
         <div>
           <h3 id="legalModalTitle" class="font-extrabold text-lg leading-tight">Terms &amp; Conditions</h3>
@@ -1870,6 +1826,7 @@
         city: 'All',
         driverFilter: 'All',
         airportOnlyFilter: false,
+        heroDate: '',
         bmMode: 'rental',
         search: '',
         cars: isLiveMode ? [] : safeGet('roadgh_demo_cars', DEMO_CARS.slice()),
@@ -2038,7 +1995,7 @@
           // Hide developer/demo mode badge completely for everyday riders & owners
           if (btn) btn.className = 'hidden';
           if (heroNote) {
-            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-4 h-4 text-emerald-700 shrink-0"></i><span><strong class="font-bold text-[#0F1E3A]">Live verified marketplace · Direct owner set pricing.</strong></span>';
+            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-4 h-4 text-emerald-300 shrink-0"></i><span class="font-bold text-white">Live verified marketplace · Direct owner set pricing.</span>';
           }
         }
       }
@@ -2086,7 +2043,18 @@
         return state.cars.filter(c => {
           if (c.is_available === false) return false;
           if (isCarAvailabilityEnded(c)) return false;
-          if (state.category !== 'All' && c.category !== state.category) return false;
+          if (state.category === 'Luxury') {
+            const luxText = `${c.make || ''} ${c.model || ''}`.toLowerCase();
+            if (!/(mercedes|benz|bmw|audi|lexus|porsche|range rover|land rover|land cruiser|prado|jaguar|cadillac|infiniti|maserati|bentley|rolls)/.test(luxText)) return false;
+          } else if (state.category !== 'All' && c.category !== state.category) {
+            return false;
+          }
+          if (state.heroDate) {
+            const af = c.available_from ? String(c.available_from).slice(0, 10) : '';
+            const au = c.available_until ? String(c.available_until).slice(0, 10) : '';
+            if (af && state.heroDate < af) return false;
+            if (au && state.heroDate > au) return false;
+          }
           if (state.city !== 'All' && c.city !== state.city) return false;
           if (state.driverFilter === 'self' && !c.self_drive_allowed) return false;
           if (state.driverFilter === 'driver_only' && c.self_drive_allowed) return false;
@@ -2101,9 +2069,11 @@
 
       function updateCategoryCounts() {
         const visibleCars = state.cars.filter(c => c.is_available !== false && !isCarAvailabilityEnded(c));
-        const counts = { All: visibleCars.length, SUV: 0, 'Saloon Car': 0, 'Pickup Truck': 0 };
+        const counts = { All: visibleCars.length, SUV: 0, 'Saloon Car': 0, 'Pickup Truck': 0, Luxury: 0 };
         visibleCars.forEach(c => {
           if (counts[c.category] != null) counts[c.category]++;
+          const luxText = `${c.make || ''} ${c.model || ''}`.toLowerCase();
+          if (/(mercedes|benz|bmw|audi|lexus|porsche|range rover|land rover|land cruiser|prado|jaguar|cadillac|infiniti|maserati|bentley|rolls)/.test(luxText)) counts.Luxury++;
         });
         Object.keys(counts).forEach(k => {
           document.querySelectorAll(`[data-count="${k}"]`).forEach(el => {
@@ -2121,7 +2091,7 @@
           empty.classList.add('hidden');
           document.getElementById('resultsSummary').textContent = 'Loading verified cars...';
           grid.innerHTML = [0, 1, 2].map(() => `
-            <div class="bg-white border border-[#E4DCCA] rounded-2xl overflow-hidden shadow-sm animate-pulse">
+            <div class="bg-white border border-[#DDE3EC] rounded-2xl overflow-hidden shadow-sm animate-pulse">
               <div class="h-44 bg-stone-200/80"></div>
               <div class="p-5 space-y-3">
                 <div class="h-4 bg-stone-200 rounded w-3/4"></div>
@@ -2178,7 +2148,7 @@
           const acLabel = car.has_ac === false ? 'No AC' : 'AC';
 
           return `
-            <article data-open-car="${escapeHtml(car.id)}" class="car-card-item cursor-pointer bg-white border border-[#E4DCCA] rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-stone-300 transition-all flex flex-col">
+            <article data-open-car="${escapeHtml(car.id)}" class="car-card-item cursor-pointer bg-white border border-[#DDE3EC] rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-stone-300 transition-all flex flex-col">
               <!-- Compact Photo Gallery -->
               <div class="relative border-b border-stone-100">
                 ${mediaHtml}
@@ -2197,7 +2167,7 @@
               <div class="p-3.5 sm:p-4 flex flex-col gap-2.5">
                 <div class="min-w-0">
                   <h3 class="font-display font-bold text-[15px] sm:text-base text-brand-950 leading-snug truncate">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h3>
-                  <p class="text-xs text-slate-700 mt-0.5 truncate">${escapeHtml(car.city)} · ${escapeHtml(transLabel)} · ${escapeHtml(acLabel)}</p>
+                  <p class="text-xs text-slate-700 mt-0.5 truncate">${escapeHtml(car.color || car.city)} · ${escapeHtml(car.seats || 5)} Seats · ${escapeHtml(transLabel)} · ${escapeHtml(acLabel)}</p>
                 </div>
 
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
@@ -2205,7 +2175,7 @@
                     <span class="font-display font-extrabold text-sm sm:text-[15px] text-brand-950">${minRate ? `From ${fmtGHS(minRate)}` : 'Rate on request'}</span>
                     ${minRate ? `<span class="text-[11px] font-bold text-slate-700"> / day</span>` : ''}
                   </div>
-                  <button type="button" data-book-id="${escapeHtml(car.id)}" class="book-car-btn shrink-0 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-display font-bold text-xs transition-colors flex items-center gap-1 shadow-sm">
+                  <button type="button" data-book-id="${escapeHtml(car.id)}" class="book-car-btn shrink-0 px-4 py-2 rounded-lg bg-[#0F1E3A] hover:bg-[#1B2F56] text-white font-display font-bold text-xs transition-colors flex items-center gap-1 shadow-sm">
                     View / Book
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                   </button>
@@ -2251,7 +2221,7 @@
         state.bmScope = 'local';
           if (outsideBtn) {
             outsideBtn.disabled = true;
-            outsideBtn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-slate-700 border-[#E4DCCA] cursor-not-allowed line-through';
+            outsideBtn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-slate-700 border-[#DDE3EC] cursor-not-allowed line-through';
           }
           if (scopeNote) {
             scopeNote.textContent = `Within ${car.city} only. Owner does not allow outside city trips.`;
@@ -2265,7 +2235,7 @@
           if (btn.disabled) return;
           const active = btn.dataset.scope === state.bmScope;
           btn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ' +
-            (active ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#E4DCCA] hover:bg-stone-50');
+            (active ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#DDE3EC] hover:bg-stone-50');
         });
 
         // Driver buttons (respect With Driver Only)
@@ -2274,24 +2244,24 @@
         if (!car.self_drive_allowed) {
           state.bmDriver = 'with_driver';
           selfBtn.disabled = true;
-          selfBtn.className = 'driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-slate-700 border-[#E4DCCA] cursor-not-allowed line-through';
+          selfBtn.className = 'driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-slate-700 border-[#DDE3EC] cursor-not-allowed line-through';
           driverNote.classList.remove('hidden');
         } else {
           selfBtn.disabled = false;
           driverNote.classList.add('hidden');
           selfBtn.className = 'driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ' +
-            (state.bmDriver === 'self_drive' ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#E4DCCA] hover:bg-stone-50');
+            (state.bmDriver === 'self_drive' ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#DDE3EC] hover:bg-stone-50');
         }
 
         const withBtn = document.getElementById('bmWithDriverBtn');
         withBtn.className = 'driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ' +
-          (state.bmDriver === 'with_driver' ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#E4DCCA] hover:bg-stone-50');
+          (state.bmDriver === 'with_driver' ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#DDE3EC] hover:bg-stone-50');
 
         // Handover toggle
         document.querySelectorAll('.handover-btn').forEach(btn => {
           const active = btn.dataset.handover === state.bmHandover;
           btn.className = 'handover-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ' +
-            (active ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#E4DCCA] hover:bg-stone-50');
+            (active ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-slate-800 border-[#DDE3EC] hover:bg-stone-50');
         });
         document.getElementById('hubPickerWrap').classList.toggle('hidden', state.bmHandover !== 'public_hub');
         document.getElementById('mapPinWrap').classList.toggle('hidden', state.bmHandover !== 'map_pin');
@@ -2304,7 +2274,7 @@
         document.querySelectorAll('.pay-btn').forEach(btn => {
           const active = btn.dataset.pay === state.bmPay;
           btn.className = 'pay-btn p-3 rounded-xl border text-left transition-all ' +
-            (active ? 'bg-brand-50 border-brand-900 ring-1 ring-brand-900' : 'bg-white border-[#E4DCCA] hover:bg-stone-50');
+            (active ? 'bg-brand-50 border-brand-900 ring-1 ring-brand-900' : 'bg-white border-[#DDE3EC] hover:bg-stone-50');
         });
 
         // Airport transfer mode buttons & conditional form switching
@@ -2332,7 +2302,7 @@
           btn.classList.toggle('border-brand-900', active);
           btn.classList.toggle('bg-white', !active);
           btn.classList.toggle('text-slate-800', !active);
-          btn.classList.toggle('border-[#E4DCCA]', !active);
+          btn.classList.toggle('border-[#DDE3EC]', !active);
         });
 
         const isAirportMode = state.bmMode === 'airport_pickup' || state.bmMode === 'airport_dropoff';
@@ -2510,9 +2480,9 @@
           const statusStyle = {
             pending_owner_approval: 'bg-gold-100 text-gold-600 border-gold-400/50',
             confirmed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-            completed: 'bg-stone-100 text-slate-800 border-[#E4DCCA]',
+            completed: 'bg-stone-100 text-slate-800 border-[#DDE3EC]',
             cancelled: 'bg-red-50 text-red-700 border-red-200'
-          }[b.status] || 'bg-stone-100 text-slate-800 border-[#E4DCCA]';
+          }[b.status] || 'bg-stone-100 text-slate-800 border-[#DDE3EC]';
 
           const statusText = {
             pending_owner_approval: 'Pending Owner Approval',
@@ -2526,7 +2496,7 @@
             : `Map Pin: ${b.ghanapost_gps ? b.ghanapost_gps + ' ' : ''}(${Number(b.map_lat).toFixed(4)}, ${Number(b.map_lng).toFixed(4)})`;
 
           return `
-            <div class="bg-white border border-[#E4DCCA] rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="bg-white border border-[#DDE3EC] rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 class="font-extrabold text-brand-950 text-base">${escapeHtml(b.car_title)}</h3>
@@ -2657,16 +2627,11 @@
       document.getElementById('logoHomeBtn').addEventListener('click', () => switchTab('rent'));
       document.getElementById('heroBrowseBtn').addEventListener('click', () => {
         const cityVal = document.getElementById('heroCitySelect').value;
-        const typeVal = document.getElementById('heroTypeSelect').value;
+        const dateEl = document.getElementById('heroDateInput');
         state.city = cityVal;
-        state.category = typeVal;
+        state.heroDate = dateEl ? (dateEl.value || '') : '';
         const cityFilterEl = document.getElementById('cityFilter');
         if (cityFilterEl) cityFilterEl.value = cityVal;
-        document.querySelectorAll('.cat-pill').forEach(b => {
-          const active = b.dataset.cat === typeVal;
-          b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
-            (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
-        });
         renderCars();
         document.getElementById('marketplaceSection').scrollIntoView({ behavior: 'smooth' });
       });
@@ -2697,7 +2662,7 @@
           document.querySelectorAll('.cat-pill').forEach(b => {
             const active = b.dataset.cat === state.category;
             b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
-              (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
+              (active ? 'bg-[#0F1E3A] text-white border border-[#0F1E3A]' : 'bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]');
           });
           renderCars();
         });
@@ -2716,8 +2681,8 @@
         airportPillEl.addEventListener('click', () => {
           state.airportOnlyFilter = !state.airportOnlyFilter;
           airportPillEl.className = state.airportOnlyFilter
-            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-brand-900 text-white border border-brand-900 flex items-center gap-1.5 shadow-sm'
-            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
+            ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-[#0F1E3A] text-white border border-[#0F1E3A] flex items-center gap-1.5 shadow-sm'
+            : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7] flex items-center gap-1.5';
           renderCars();
         });
       }
@@ -2731,8 +2696,11 @@
         state.city = 'All';
         state.driverFilter = 'All';
         state.airportOnlyFilter = false;
+        state.heroDate = '';
+        const hdEl = document.getElementById('heroDateInput');
+        if (hdEl) hdEl.value = '';
         const ap = document.getElementById('airportFilterPill');
-        if (ap) ap.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
+        if (ap) ap.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7] flex items-center gap-1.5';
         state.search = '';
         document.getElementById('searchInput').value = '';
         document.getElementById('cityFilter').value = 'All';
@@ -2740,7 +2708,7 @@
         document.querySelectorAll('.cat-pill').forEach(b => {
           const active = b.dataset.cat === 'All';
           b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
-            (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
+            (active ? 'bg-[#0F1E3A] text-white border border-[#0F1E3A]' : 'bg-white text-[#0F1E3A] border border-[#DDE3EC] hover:bg-[#E8EEF7]');
         });
         renderCars();
       });
@@ -4003,7 +3971,7 @@
             const ownerId = car.owner_id || '';
             const isVerified = Boolean(car.is_verified);
             const media = car.photo_url
-              ? `<img src="${escapeHtml(car.photo_url)}" alt="${escapeHtml(car.make)}" class="w-full sm:w-44 h-32 rounded-xl object-cover border border-[#E4DCCA] shrink-0" />`
+              ? `<img src="${escapeHtml(car.photo_url)}" alt="${escapeHtml(car.make)}" class="w-full sm:w-44 h-32 rounded-xl object-cover border border-[#DDE3EC] shrink-0" />`
               : `<div class="w-full sm:w-44 h-32 rounded-xl car-stage flex items-center justify-center shrink-0 px-2">${renderCarSvg(car.category, car.colorHex)}</div>`;
 
             return `
@@ -4012,7 +3980,7 @@
                 <div class="flex-1 space-y-2.5 min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
                     <h4 class="font-extrabold text-brand-950 text-base">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h4>
-                    <span class="font-mono text-[11px] font-bold bg-stone-100 border border-[#E4DCCA] px-2 py-0.5 rounded">${escapeHtml(car.plate_number)}</span>
+                    <span class="font-mono text-[11px] font-bold bg-stone-100 border border-[#DDE3EC] px-2 py-0.5 rounded">${escapeHtml(car.plate_number)}</span>
                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isVerified ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
                       ${isVerified ? 'Live Verified' : 'Pending Review'}
                     </span>
@@ -4023,10 +3991,10 @@
                     ${escapeHtml(car.category)} • ${escapeHtml(car.color)} • ${escapeHtml(car.city)}${car.neighborhood ? ', ' + escapeHtml(car.neighborhood) : ''} • Owner: <strong>${escapeHtml(ownerName)}</strong>${ownerPhone ? ' (' + escapeHtml(ownerPhone) + ')' : ''}
                   </p>
                   <div class="flex flex-wrap gap-2 text-[11px]">
-                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
-                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
-                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
-                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
+                    <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
                   </div>
                   <div class="flex flex-wrap items-center gap-2 pt-1">
                     <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card Front: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
@@ -4360,7 +4328,7 @@
         wrap.innerHTML = state.selectedCarPhotos.map((file, idx) => {
           const url = URL.createObjectURL(file);
           const labels = ['Exterior', 'Interior', 'AC / Dash', 'Rear / Trunk'];
-          return `<div class="relative rounded-xl overflow-hidden border border-[#E4DCCA] bg-stone-100">
+          return `<div class="relative rounded-xl overflow-hidden border border-[#DDE3EC] bg-stone-100">
             <img src="${url}" alt="Selected car photo ${idx + 1}" class="w-full h-24 object-cover" />
             <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold">${labels[idx] || 'Photo ' + (idx + 1)}</span>
             <button type="button" data-remove-photo="${idx}" class="remove-car-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
@@ -4432,7 +4400,7 @@
           SAFE_HUB_PINS.forEach(hub => {
             const hubIcon = L.divIcon({
               className: '',
-              html: '<div style="width:14px;height:14px;border-radius:9999px;background:#0F1E3A;border:2px solid #C68B2C;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>',
+              html: '<div style="width:14px;height:14px;border-radius:9999px;background:#0F1E3A;border:2px solid #94A3B8;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>',
               iconSize: [14, 14],
               iconAnchor: [7, 7]
             });
@@ -4519,10 +4487,10 @@
                       ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Live &amp; Verified</span>'
                       : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-slate-800">Paused / Booked</span>'));
             const thumb = photos.length
-              ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(car.make)}" class="w-full sm:w-40 h-28 rounded-xl object-cover border border-[#E4DCCA] shrink-0" />`
+              ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(car.make)}" class="w-full sm:w-40 h-28 rounded-xl object-cover border border-[#DDE3EC] shrink-0" />`
               : `<div class="w-full sm:w-40 h-28 rounded-xl car-stage flex items-center justify-center shrink-0 px-2">${renderCarSvg(car.category, car.colorHex)}</div>`;
 
-            return `<div class="bg-white border border-[#E4DCCA] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row gap-4">
+            return `<div class="bg-white border border-[#DDE3EC] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row gap-4">
               ${thumb}
               <div class="flex-1 space-y-2 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -4533,11 +4501,11 @@
                 <p class="text-xs text-slate-700">${escapeHtml(car.category)} • ${escapeHtml(car.city)}${!allowOutside ? ` • <strong class="text-brand-900">Within ${escapeHtml(car.city)} only</strong>` : ''}${availWin ? ` • Window: ${escapeHtml(availWin)}` : ''} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
                 ${availEnded ? `<p class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent.</p>` : ''}
                 <div class="flex flex-wrap gap-2 text-[11px]">
-                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
-                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
+                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
                   ${allowOutside
-                    ? `<span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
-                       <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#E4DCCA]">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>`
+                    ? `<span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
+                       <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DDE3EC]">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>`
                     : `<span class="px-2 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 font-bold">Local only (no outside city trips)</span>`}
                 </div>
               </div>
@@ -4601,7 +4569,7 @@
         document.getElementById('epPhotoCount').textContent = `${total} / 4`;
         const items = [];
         state.editExistingPhotoUrls.forEach((url, idx) => {
-          items.push(`<div class="relative rounded-xl overflow-hidden border border-[#E4DCCA] bg-stone-100">
+          items.push(`<div class="relative rounded-xl overflow-hidden border border-[#DDE3EC] bg-stone-100">
             <img src="${escapeHtml(url)}" alt="Existing photo ${idx + 1}" class="w-full h-20 object-cover" />
             <button type="button" data-rm-existing="${idx}" class="ep-rm-photo-btn absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
           </div>`);
