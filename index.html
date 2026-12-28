@@ -21,8 +21,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'Georgia', 'serif'],
-            display: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'Georgia', 'serif']
+            sans: ['Arial', '"Helvetica Neue"', 'Helvetica', 'sans-serif'],
+            display: ['Arial', '"Helvetica Neue"', 'Helvetica', 'sans-serif']
           },
           colors: {
             brand: {
@@ -59,7 +59,7 @@
   <style>
     html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea,
     .font-sans, .font-display, .nav-tab, button[type="submit"] {
-      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     }
     body {
       background-color: #F4F7FB;
@@ -108,7 +108,7 @@
       -webkit-user-drag: none;
     }
     .rg-wm-diagonal {
-      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
       font-weight: 600;
       letter-spacing: 0.22em;
       color: rgba(255, 255, 255, 0.40);
@@ -117,7 +117,7 @@
       white-space: nowrap;
     }
     .rg-wm-pill {
-      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
       font-weight: 600;
       letter-spacing: 0.06em;
       background: rgba(15, 30, 58, 0.62);
@@ -1436,8 +1436,8 @@
             <rect width="400" height="300" fill="rgba(7,39,29,0.45)" mask="url(#selfieCutoutMask)"/>
             <ellipse cx="155" cy="140" rx="68" ry="86" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
             <rect x="242" y="122" width="118" height="76" rx="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <text x="155" y="250" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Inter, sans-serif" font-weight="600">Your Face</text>
-            <text x="301" y="218" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif" font-weight="600">Ghana Card</text>
+            <text x="155" y="250" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Arial, Helvetica, sans-serif" font-weight="600">Your Face</text>
+            <text x="301" y="218" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="Arial, Helvetica, sans-serif" font-weight="600">Ghana Card</text>
           </svg>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -4423,12 +4423,12 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
 
-          // 1) Faint diagonal center watermark ("roadgh.com" in Times New Roman)
+          // 1) Faint diagonal center watermark ("roadgh.com" in Arial)
           const diagSize = Math.max(22, Math.round(Math.min(w, h) * 0.082));
           ctx.save();
           ctx.translate(w / 2, h / 2);
           ctx.rotate((-22 * Math.PI) / 180);
-          ctx.font = `600 ${diagSize}px "Times New Roman", Times, serif`;
+          ctx.font = `600 ${diagSize}px Arial, "Helvetica Neue", Helvetica, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(diagSize * 0.16)}px`;
@@ -4443,7 +4443,7 @@
           // 2) Crisp bottom-right frosted Midnight Navy corner pill
           const pillFontSize = Math.max(13, Math.round(w * 0.019));
           ctx.save();
-          ctx.font = `600 ${pillFontSize}px "Times New Roman", Times, serif`;
+          ctx.font = `600 ${pillFontSize}px Arial, "Helvetica Neue", Helvetica, sans-serif`;
           if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.max(1, Math.round(pillFontSize * 0.06))}px`;
           const label = 'roadgh.com';
           const metrics = ctx.measureText(label);
