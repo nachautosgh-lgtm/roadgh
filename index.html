@@ -113,14 +113,24 @@
   
     body {
       color: #0F1E3A;
+      font-weight: 600;
+    }
+    p, li, span, a, label, button, td, th {
+      font-weight: inherit;
     }
     input::placeholder,
     textarea::placeholder {
       color: #475569;
+      font-weight: 500;
       opacity: 1;
     }
     select, input, textarea {
       color: #0F1E3A;
+      font-weight: 600;
+    }
+    #legalContentTerms p,
+    #legalContentPrivacy p {
+      font-weight: 500;
     }
   </style>
 </head>
@@ -146,22 +156,22 @@
             <div class="flex items-center gap-1.5 leading-none">
               <span class="font-display font-extrabold text-xl tracking-tight text-brand-900">Road<span class="text-gold-500">GH</span></span>
             </div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-700 leading-tight mt-0.5 hidden sm:block">Car Rentals · Ghana</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-700 leading-tight mt-0.5 hidden sm:block">Car Rentals · Ghana</p>
           </div>
         </button>
 
         <!-- Desktop Nav Tabs -->
         <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl" aria-label="Primary navigation">
-          <button type="button" data-tab="rent" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">Rent a Car</button>
-          <button type="button" data-tab="list" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">List Your Car</button>
-          <button type="button" data-tab="bookings" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          <button type="button" data-tab="rent" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">Rent a Car</button>
+          <button type="button" data-tab="list" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">List Your Car</button>
+          <button type="button" data-tab="bookings" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5">
             My Bookings
             <span id="bookingsBadgeDesktop" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
-          <button type="button" data-tab="mylistings" id="myListingsNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap">
+          <button type="button" data-tab="mylistings" id="myListingsNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap">
             My Listings
           </button>
-          <button type="button" data-tab="admin" id="adminNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap items-center gap-1.5">
+          <button type="button" data-tab="admin" id="adminNavBtnDesktop" class="nav-tab hidden px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap items-center gap-1.5">
             Admin
             <span id="adminPendingBadgeDesktop" class="text-[11px] font-bold bg-amber-500 text-brand-950 px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
@@ -169,18 +179,18 @@
 
         <!-- Right Status Pill + Account Controls + Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
-          <button id="modeStatusBtn" type="button" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-gold-50 border-gold-400/50 text-gold-600 hover:bg-gold-100">
+          <button id="modeStatusBtn" type="button" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-gold-50 border-gold-400/50 text-gold-600 hover:bg-gold-100">
             <span id="modeDot" class="w-2 h-2 rounded-full bg-gold-500"></span>
             <span id="modeLabel">Demo Mode</span>
           </button>
           <div id="desktopAuthSignedOut" class="hidden sm:flex items-center gap-1.5">
-            <button id="openAuthBtnDesktop" type="button" class="px-3 py-1.5 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition-colors whitespace-nowrap">
+            <button id="openAuthBtnDesktop" type="button" class="px-3 py-1.5 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-colors whitespace-nowrap">
               Sign In / Sign Up
             </button>
           </div>
           <div id="desktopAuthSignedIn" class="hidden items-center gap-2 bg-brand-50 border border-brand-100 rounded-full pl-2.5 pr-1.5 py-1">
-            <span id="desktopUserLabel" class="text-xs font-semibold text-brand-950 max-w-[140px] truncate">Account</span>
-            <button id="signOutBtnDesktop" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-semibold text-slate-800 transition-colors">Sign Out</button>
+            <span id="desktopUserLabel" class="text-xs font-bold text-brand-950 max-w-[140px] truncate">Account</span>
+            <button id="signOutBtnDesktop" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-bold text-slate-800 transition-colors">Sign Out</button>
           </div>
           <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-800 hover:bg-stone-100" aria-label="Open menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
@@ -191,29 +201,29 @@
       <!-- Mobile Nav Drawer -->
       <div id="mobileMenu" class="hidden md:hidden pb-3 pt-2 border-t border-stone-100 space-y-2">
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-tab="rent" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">Rent a Car</button>
-          <button type="button" data-tab="list" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left">List Your Car</button>
-          <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center justify-between">
+          <button type="button" data-tab="rent" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold text-left">Rent a Car</button>
+          <button type="button" data-tab="list" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold text-left">List Your Car</button>
+          <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold text-left flex items-center justify-between">
             <span>My Bookings</span>
             <span id="bookingsBadgeMobile" class="text-[11px] font-bold bg-brand-900 text-white px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
-          <button type="button" data-tab="mylistings" id="myListingsNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-left bg-brand-50 border border-brand-100 text-brand-950">
+          <button type="button" data-tab="mylistings" id="myListingsNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-bold text-left bg-brand-50 border border-brand-100 text-brand-950">
             My Listings (Owner Panel)
           </button>
-          <button type="button" data-tab="admin" id="adminNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-left items-center justify-between bg-amber-50 border border-amber-200/80 text-brand-950">
+          <button type="button" data-tab="admin" id="adminNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-bold text-left items-center justify-between bg-amber-50 border border-amber-200/80 text-brand-950">
             <span>Admin Approvals</span>
             <span id="adminPendingBadgeMobile" class="text-[11px] font-bold bg-amber-500 text-brand-950 px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
         </div>
         <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
           <div id="mobileAuthSignedOut" class="w-full">
-            <button id="openAuthBtnMobile" type="button" class="w-full px-3 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold">
+            <button id="openAuthBtnMobile" type="button" class="w-full px-3 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-bold">
               Sign In / Sign Up
             </button>
           </div>
           <div id="mobileAuthSignedIn" class="hidden w-full items-center justify-between gap-2 bg-brand-50 border border-brand-100 rounded-xl px-3 py-2">
-            <span id="mobileUserLabel" class="text-xs font-semibold text-brand-950 truncate">Account</span>
-            <button id="signOutBtnMobile" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-slate-800 shrink-0">Sign Out</button>
+            <span id="mobileUserLabel" class="text-xs font-bold text-brand-950 truncate">Account</span>
+            <button id="signOutBtnMobile" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-bold text-slate-800 shrink-0">Sign Out</button>
           </div>
         </div>
       </div>
@@ -223,11 +233,11 @@
   <!-- Top trust bar -->
   <div class="bg-brand-900 text-white border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 font-medium">
+      <div class="flex items-center gap-2 font-bold">
         <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-500 text-white font-bold text-[10px] uppercase tracking-wide">Verified</span>
-        <span>2015+ vehicles with working AC · <strong>Direct owner-set prices</strong>.</span>
+        <span>2015+ vehicles with working AC · <strong>Direct owner set prices</strong>.</span>
       </div>
-      <span class="text-white/90 hidden sm:inline">No hidden middleman fees</span>
+      <span class="text-white font-bold hidden sm:inline">No hidden middleman fees</span>
     </div>
   </div>
 
@@ -246,7 +256,7 @@
               Rent verified cars across Ghana.
             </h1>
             <p class="text-slate-100 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
-              Verified 2015+ vehicles with working AC and direct owner-set prices across Accra, Kumasi, Tema, and beyond.
+              Verified 2015+ vehicles with working AC and direct owner set prices across Accra, Kumasi, Tema, and beyond.
             </p>
           </div>
         </div>
@@ -265,7 +275,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" for="heroCitySelect">Pick-up City</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="heroCitySelect">Pick up City</label>
                 <select id="heroCitySelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-surface focus:bg-white focus:border-brand-900 focus:outline-none">
                   <option value="All">All Cities</option>
                   <option value="Accra">Accra</option>
@@ -277,7 +287,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" for="heroTypeSelect">Vehicle Type</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="heroTypeSelect">Vehicle Type</label>
                 <select id="heroTypeSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-surface focus:bg-white focus:border-brand-900 focus:outline-none">
                   <option value="All">All Types</option>
                   <option value="SUV">SUVs</option>
@@ -292,9 +302,9 @@
             </div>
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700">
               <span>or</span>
-              <button id="heroMyBookingsLink" type="button" class="font-semibold text-brand-900 hover:text-gold-600 hover:underline">View My Bookings</button>
+              <button id="heroMyBookingsLink" type="button" class="font-bold text-brand-900 hover:text-gold-600 hover:underline">View My Bookings</button>
               <span class="text-slate-500">·</span>
-              <button id="heroListBtn" type="button" class="font-semibold text-brand-900 hover:text-gold-600 hover:underline">List Your Car</button>
+              <button id="heroListBtn" type="button" class="font-bold text-brand-900 hover:text-gold-600 hover:underline">List Your Car</button>
             </div>
           </div>
 
@@ -304,7 +314,7 @@
               <div class="space-y-1.5">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">LIVE</span>
                 <h2 class="font-display font-extrabold text-lg text-brand-900">Car Rentals</h2>
-                <p class="text-sm text-slate-800">Verified 2015+ cars with AC &amp; owner-set prices.</p>
+                <p class="text-sm text-slate-800">Verified 2015+ cars with AC &amp; owner set prices.</p>
               </div>
               <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-900 flex items-center justify-center shrink-0 group-hover:bg-brand-900 group-hover:text-white transition-colors">
                 <i data-lucide="key-round" class="w-5 h-5"></i>
@@ -331,13 +341,13 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <!-- Strict Categories -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="categoryPills">
-              <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-900 text-white">All <span class="opacity-75 text-xs ml-1" data-count="All">0</span></button>
-              <button type="button" data-cat="SUV" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">SUVs <span class="opacity-75 text-xs ml-1" data-count="SUV">0</span></button>
-              <button type="button" data-cat="Saloon Car" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Saloon Cars <span class="opacity-75 text-xs ml-1" data-count="Saloon Car">0</span></button>
-              <button type="button" data-cat="Pickup Truck" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Pickup Trucks <span class="opacity-75 text-xs ml-1" data-count="Pickup Truck">0</span></button>
-              <button type="button" id="airportFilterPill" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5">
+              <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-900 text-white">All <span class="opacity-75 text-xs ml-1" data-count="All">0</span></button>
+              <button type="button" data-cat="SUV" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">SUVs <span class="opacity-75 text-xs ml-1" data-count="SUV">0</span></button>
+              <button type="button" data-cat="Saloon Car" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Saloon Cars <span class="opacity-75 text-xs ml-1" data-count="Saloon Car">0</span></button>
+              <button type="button" data-cat="Pickup Truck" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-stone-100 text-slate-800 hover:bg-stone-200">Pickup Trucks <span class="opacity-75 text-xs ml-1" data-count="Pickup Truck">0</span></button>
+              <button type="button" id="airportFilterPill" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5">
                 <i data-lucide="plane" class="w-3.5 h-3.5"></i>
-                Airport Pickup / Drop-off
+                Airport Pickup / Drop off
               </button>
             </div>
 
@@ -358,7 +368,7 @@
               </select>
               <select id="driverFilter" class="px-3 py-2 text-sm rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:border-brand-700 focus:outline-none">
                 <option value="All">Any Drive Option</option>
-                <option value="self">Self-Drive Allowed</option>
+                <option value="self">Self Drive Allowed</option>
                 <option value="driver_only">With Driver Only</option>
               </select>
             </div>
@@ -382,7 +392,7 @@
           </div>
           <h3 class="text-base font-bold text-brand-900">No cars match your filters</h3>
           <p class="text-sm text-slate-700 mt-1">Try switching category to All or clearing your search term.</p>
-          <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800">Reset Filters</button>
+          <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-brand-900 text-white text-sm font-bold hover:bg-brand-800">Reset Filters</button>
         </div>
       </div>
 
@@ -404,8 +414,8 @@
             </div>
             <div class="rounded-2xl bg-surface border border-slate-200 p-5 space-y-2">
               <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">2</div>
-              <h3 class="font-display font-bold text-base text-brand-900">Direct owner-set prices</h3>
-              <p class="text-sm text-slate-800 leading-relaxed">Direct owner-set prices with no hidden middleman markups. No listing fee to get started.</p>
+              <h3 class="font-display font-bold text-base text-brand-900">Direct owner set prices</h3>
+              <p class="text-sm text-slate-800 leading-relaxed">Direct owner set prices with no hidden middleman markups. No listing fee to get started.</p>
             </div>
             <div class="rounded-2xl bg-surface border border-slate-200 p-5 space-y-2">
               <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">3</div>
@@ -422,10 +432,10 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div class="bg-brand-900 text-white rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden">
           <div class="absolute right-0 top-0 w-48 h-48 rounded-full bg-gold-500/20 blur-2xl pointer-events-none"></div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-gold-500 text-white px-2.5 py-1 rounded-full">Owner-Set Pricing</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-gold-500 text-white px-2.5 py-1 rounded-full">Owner Set Pricing</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">List Your Car on RoadGH</h2>
           <p class="text-brand-100/90 text-sm sm:text-base mt-1.5 max-w-2xl">
-            Set your own daily prices for Accra/Kumasi local trips and outside-city journeys. Choose whether to allow Self-Drive or require With Driver Only.
+            Set your own daily prices for Accra/Kumasi local trips and outside city journeys. Choose whether to allow Self Drive or require With Driver Only.
           </p>
         </div>
 
@@ -454,15 +464,15 @@
             </h3>
             <div class="grid sm:grid-cols-2 gap-4 mt-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="ownerName">Full Name (matches Ghana Card) *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="ownerName">Full Name (matches Ghana Card) *</label>
                 <input id="ownerName" type="text" required placeholder="e.g. Samuel Ofori" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="ownerPhone">Phone / WhatsApp *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="ownerPhone">Phone / WhatsApp *</label>
                 <input id="ownerPhone" type="tel" required placeholder="+233 24 000 0000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carCity">City *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carCity">City *</label>
                 <select id="carCity" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
                   <option value="Accra">Accra</option>
                   <option value="Kumasi">Kumasi</option>
@@ -472,7 +482,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carNeighborhood">Neighborhood / Area *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carNeighborhood">Neighborhood / Area *</label>
                 <input id="carNeighborhood" type="text" required placeholder="e.g. East Legon, Airport, Ahodwo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
             </div>
@@ -486,7 +496,7 @@
             </h3>
             <div class="grid sm:grid-cols-3 gap-4 mt-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carCategory">Category *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carCategory">Category *</label>
                 <select id="carCategory" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
                   <option value="SUV">SUV</option>
                   <option value="Saloon Car">Saloon Car</option>
@@ -494,23 +504,23 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carYear">Model Year (2015+) *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carYear">Model Year (2015+) *</label>
                 <input id="carYear" type="number" min="2015" max="2027" value="2021" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carPlate">Plate Number *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carPlate">Plate Number *</label>
                 <input id="carPlate" type="text" required placeholder="e.g. GR-5120-24" class="w-full px-3.5 py-2.5 text-sm uppercase rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carMake">Make *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carMake">Make *</label>
                 <input id="carMake" type="text" required placeholder="e.g. Toyota" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carModel">Model *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carModel">Model *</label>
                 <input id="carModel" type="text" required placeholder="e.g. Camry SE" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carColor">Color *</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carColor">Color *</label>
                 <div class="flex gap-2">
                   <select id="carColor" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
                     <option value="White|#F3F4F6">White</option>
@@ -525,14 +535,14 @@
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carTransmission">Transmission</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carTransmission">Transmission</label>
                 <select id="carTransmission" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
                   <option value="Automatic">Automatic</option>
                   <option value="Manual">Manual</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-800 mb-1" for="carSeats">Seats</label>
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="carSeats">Seats</label>
                 <select id="carSeats" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none">
                   <option value="5">5 Seats</option>
                   <option value="7">7 Seats</option>
@@ -542,10 +552,10 @@
               </div>
               <div class="sm:col-span-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <label class="block text-xs font-semibold text-slate-800" for="carPhotoFile">Car Photos (up to 4: exterior, interior, AC/dashboard, trunk)</label>
-                  <span id="carPhotoCountLabel" class="text-[11px] font-semibold text-brand-800">0 / 4 selected</span>
+                  <label class="block text-xs font-bold text-slate-800" for="carPhotoFile">Car Photos (up to 4: exterior, interior, AC/dashboard, trunk)</label>
+                  <span id="carPhotoCountLabel" class="text-[11px] font-bold text-brand-800">0 / 4 selected</span>
                 </div>
-                <input id="carPhotoFile" type="file" accept="image/*" multiple class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
+                <input id="carPhotoFile" type="file" accept="image/*" multiple class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
                 <div id="carPhotoPreviews" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3"></div>
               </div>
             </div>
@@ -558,7 +568,7 @@
             </label>
           </div>
 
-          <!-- Step 3: 100% Owner-Set Pricing -->
+          <!-- Step 3: 100% Owner Set Pricing -->
           <div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-100">
               <h3 class="text-base font-bold text-brand-950 flex items-center gap-2">
@@ -567,10 +577,10 @@
               </h3>
               <label class="inline-flex items-center gap-2 cursor-pointer bg-gold-50 border border-gold-400/50 px-3 py-1.5 rounded-xl">
                 <input id="driverOnlyToggle" type="checkbox" class="rounded border-gold-500 text-brand-900 focus:ring-brand-700" />
-                <span class="text-xs font-bold text-brand-950">With Driver Only (no self-drive)</span>
+                <span class="text-xs font-bold text-brand-950">With Driver Only (no self drive)</span>
               </label>
             </div>
-            <p class="text-xs text-slate-700 mt-3">No platform-mandated prices. Owners set their own daily rates for local and outside-city trips.</p>
+            <p class="text-xs text-slate-700 mt-3">No platform mandated prices. Owners set their own daily rates for local and outside city trips.</p>
 
             <!-- Service Area Restriction -->
             <div class="mt-4 p-4 rounded-xl border border-stone-200 bg-stone-50/70">
@@ -578,7 +588,7 @@
               <div class="grid sm:grid-cols-2 gap-2.5">
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-brand-200 bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
                   <input type="radio" name="allowOutsideCity" value="true" checked class="mt-0.5 text-brand-900 focus:ring-brand-700" />
-                  <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local &amp; Outside City allowed</strong><span class="text-slate-700">Renters can book in-city and inter-city trips.</span></span>
+                  <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local &amp; Outside City allowed</strong><span class="text-slate-700">Renters can book in city and inter city trips.</span></span>
                 </label>
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
                   <input type="radio" name="allowOutsideCity" value="false" class="mt-0.5 text-brand-900 focus:ring-brand-700" />
@@ -591,24 +601,24 @@
             <div class="mt-4 p-4 rounded-xl border border-stone-200 bg-stone-50/70">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <p class="text-xs font-bold text-stone-800">Availability Window (Optional)</p>
-                <span class="text-[11px] font-medium text-slate-700">Leave blank to stay listed continuously</span>
+                <span class="text-[11px] font-bold text-slate-700">Leave blank to stay listed continuously</span>
               </div>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-800 mb-1" for="carAvailFrom">Available From</label>
+                  <label class="block text-[11px] font-bold text-slate-800 mb-1" for="carAvailFrom">Available From</label>
                   <input id="carAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-800 mb-1" for="carAvailUntil">Available Until</label>
+                  <label class="block text-[11px] font-bold text-slate-800 mb-1" for="carAvailUntil">Available Until</label>
                   <input id="carAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
               </div>
-              <p class="text-[11px] text-slate-700 mt-1.5">Optional. Leave blank to keep your car listed continuously, or set dates to auto-hide it from the main page once the period ends.</p>
+              <p class="text-[11px] text-slate-700 mt-1.5">Optional. Leave blank to keep your car listed continuously, or set dates to auto hide it from the main page once the period ends.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4 mt-4">
               <div id="wrapLocalSelf" class="p-4 rounded-xl border border-stone-200 bg-stone-50/70">
-                <label class="block text-xs font-bold text-stone-800 mb-1" for="rateLocalSelf">Local (Accra/Kumasi): Self-Drive</label>
+                <label class="block text-xs font-bold text-stone-800 mb-1" for="rateLocalSelf">Local (Accra/Kumasi): Self Drive</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
                   <input id="rateLocalSelf" type="number" min="1" placeholder="e.g. 650" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
@@ -624,12 +634,12 @@
                 <p class="text-[11px] text-slate-700 mt-1">Required daily rate with your driver</p>
               </div>
               <div id="wrapOutsideSelf" class="p-4 rounded-xl border border-stone-200 bg-stone-50/70">
-                <label class="block text-xs font-bold text-stone-800 mb-1" for="rateOutsideSelf">Outside City: Self-Drive</label>
+                <label class="block text-xs font-bold text-stone-800 mb-1" for="rateOutsideSelf">Outside City: Self Drive</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
                   <input id="rateOutsideSelf" type="number" min="1" placeholder="e.g. 900" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
-                <p class="text-[11px] text-slate-700 mt-1">Inter-city trips outside your listed city</p>
+                <p class="text-[11px] text-slate-700 mt-1">Inter city trips outside your listed city</p>
               </div>
               <div id="wrapOutsideDriver" class="p-4 rounded-xl border border-brand-200 bg-brand-50/60">
                 <label class="block text-xs font-bold text-brand-950 mb-1" for="rateOutsideDriver">Outside City: With Driver *</label>
@@ -637,7 +647,7 @@
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
                   <input id="rateOutsideDriver" type="number" min="1" required placeholder="e.g. 1200" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                 </div>
-                <p class="text-[11px] text-slate-700 mt-1">Required inter-city rate with driver</p>
+                <p class="text-[11px] text-slate-700 mt-1">Required inter city rate with driver</p>
               </div>
             </div>
             <!-- Optional Airport Transfer Flat Rates -->
@@ -647,19 +657,19 @@
                   <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700"></i>
                   Airport Transfer Flat Rates (GH₵)
                 </p>
-                <span class="text-[11px] font-semibold text-sky-800">Optional</span>
+                <span class="text-[11px] font-bold text-sky-800">Optional</span>
               </div>
-              <p class="text-[11px] text-slate-800 mb-3">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop-off.</p>
+              <p class="text-[11px] text-slate-800 mb-3">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop off.</p>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-stone-800 mb-1" for="rateAirportPickup">Airport Pickup only (flat GH₵)</label>
+                  <label class="block text-xs font-bold text-stone-800 mb-1" for="rateAirportPickup">Airport Pickup only (flat GH₵)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
                     <input id="rateAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-stone-800 mb-1" for="rateAirportDropoff">Airport Drop-off only (flat GH₵)</label>
+                  <label class="block text-xs font-bold text-stone-800 mb-1" for="rateAirportDropoff">Airport Drop off only (flat GH₵)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">GH₵</span>
                     <input id="rateAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
@@ -679,7 +689,7 @@
             <div class="grid sm:grid-cols-3 gap-4 mt-4">
               <div class="p-4 rounded-xl border border-dashed border-stone-300 bg-stone-50">
                 <label class="block text-xs font-bold text-stone-800 mb-1" for="ghanaCardDoc">Ghana Card Photo (Front)</label>
-                <input id="ghanaCardDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
+                <input id="ghanaCardDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
                 <p class="text-[11px] text-slate-700 mt-1.5 flex items-center gap-1">
                   <i data-lucide="lock" class="w-3 h-3 shrink-0"></i> Private &amp; reviewed only by our team
                 </p>
@@ -698,13 +708,13 @@
                     <img id="selfiePreviewImg" src="" alt="Selfie holding Ghana Card preview" class="w-12 h-12 rounded-md object-cover border border-stone-200 shrink-0" />
                     <div class="min-w-0 flex-1">
                       <p class="text-[11px] font-bold text-emerald-800 truncate">Photo ready</p>
-                      <button id="retakeSelfieBtn" type="button" class="text-[11px] font-semibold text-brand-800 hover:underline">Retake</button>
+                      <button id="retakeSelfieBtn" type="button" class="text-[11px] font-bold text-brand-800 hover:underline">Retake</button>
                     </div>
                   </div>
                 </div>
                 <div class="pt-1 border-t border-brand-200/60">
-                  <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-700 mb-1">Or Upload Photo</span>
-                  <input id="selfieGhanaCardDoc" type="file" accept="image/*" capture="user" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">Or Upload Photo</span>
+                  <input id="selfieGhanaCardDoc" type="file" accept="image/*" capture="user" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
                   <p id="selfieFileStatus" class="text-[11px] text-brand-800 mt-1 flex items-center gap-1">
                     <i data-lucide="shield-check" class="w-3 h-3 shrink-0"></i> Hold your Ghana Card beside your face
                   </p>
@@ -712,7 +722,7 @@
               </div>
               <div class="p-4 rounded-xl border border-dashed border-stone-300 bg-stone-50">
                 <label class="block text-xs font-bold text-stone-800 mb-1" for="dvlaDoc">DVLA Roadworthy / Insurance</label>
-                <input id="dvlaDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
+                <input id="dvlaDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
                 <p class="text-[11px] text-slate-700 mt-1.5 flex items-center gap-1">
                   <i data-lucide="lock" class="w-3 h-3 shrink-0"></i> Reviewed before going live
                 </p>
@@ -741,7 +751,7 @@
             <h2 class="text-2xl font-extrabold text-brand-950">My Bookings</h2>
             <p class="text-sm text-slate-700">Track booking requests, pickup hubs, GhanaPost GPS pins, and payment preference.</p>
           </div>
-          <button id="bookingsBrowseBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800 flex items-center gap-1.5">
+          <button id="bookingsBrowseBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-900 text-white text-sm font-bold hover:bg-brand-800 flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
             New Booking
           </button>
@@ -755,7 +765,7 @@
           </div>
           <h3 class="text-base font-bold text-stone-800">No bookings yet</h3>
           <p class="text-sm text-slate-700 mt-1 max-w-sm mx-auto">Pick a verified 2015+ vehicle from Rent a Car to calculate your live total and request a booking.</p>
-          <button id="emptyGoRentBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800">Browse Verified Cars</button>
+          <button id="emptyGoRentBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-bold hover:bg-brand-800">Browse Verified Cars</button>
         </div>
       </div>
     </section>
@@ -768,10 +778,10 @@
             <p class="text-sm text-slate-700">Manage your cars, update your 4 daily rates anytime, pause availability, and view incoming booking requests.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button id="myListingsRefreshBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-semibold flex items-center gap-1.5">
+            <button id="myListingsRefreshBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
             </button>
-            <button id="myListingsAddCarBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold flex items-center gap-1.5">
+            <button id="myListingsAddCarBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="plus" class="w-4 h-4"></i> Add Car
             </button>
           </div>
@@ -779,19 +789,19 @@
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wider">My Cars</p>
+            <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">My Cars</p>
             <p id="ownerStatTotal" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
           <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Live &amp; Verified</p>
+            <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Live &amp; Verified</p>
             <p id="ownerStatLive" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
           <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Pending / Paused</p>
+            <p class="text-xs font-bold text-amber-800 uppercase tracking-wider">Pending / Paused</p>
             <p id="ownerStatPaused" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
           <div class="bg-white border border-brand-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-brand-800 uppercase tracking-wider">Incoming Requests</p>
+            <p class="text-xs font-bold text-brand-800 uppercase tracking-wider">Incoming Requests</p>
             <p id="ownerStatIncoming" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
         </div>
@@ -800,13 +810,13 @@
         <div id="ownerCarsEmpty" class="hidden text-center py-14 bg-white border border-dashed border-stone-300 rounded-2xl">
           <h3 class="text-base font-bold text-stone-800">You haven't listed a car yet</h3>
           <p class="text-sm text-slate-700 mt-1">List your 2015+ vehicle and set your own daily prices.</p>
-          <button id="ownerEmptyListBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800">List Your Car</button>
+          <button id="ownerEmptyListBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-900 text-white text-sm font-bold hover:bg-brand-800">List Your Car</button>
         </div>
 
         <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
           <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
             <h3 class="font-extrabold text-brand-950 text-base">Incoming Booking Requests</h3>
-            <span id="ownerIncomingCount" class="text-xs font-semibold text-slate-700">0 requests</span>
+            <span id="ownerIncomingCount" class="text-xs font-bold text-slate-700">0 requests</span>
           </div>
           <div id="ownerIncomingList" class="divide-y divide-stone-100"></div>
         </div>
@@ -822,7 +832,7 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-950 mt-1.5">RoadGH Approval Dashboard</h2>
             <p class="text-sm text-slate-700">Review private Ghana Card / Selfie / DVLA docs and approve listings for publication.</p>
           </div>
-          <button id="adminRefreshBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold flex items-center gap-1.5">
+          <button id="adminRefreshBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-bold flex items-center gap-1.5">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             Refresh Data
           </button>
@@ -831,15 +841,15 @@
         <!-- KPI Counts -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Pending Review</p>
+            <p class="text-xs font-bold text-amber-800 uppercase tracking-wider">Pending Review</p>
             <p id="adminStatPending" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
           <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">Live Verified</p>
+            <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Live Verified</p>
             <p id="adminStatVerified" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
           <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm">
-            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Total Bookings</p>
+            <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">Total Bookings</p>
             <p id="adminStatBookings" class="text-3xl font-extrabold text-brand-950 mt-1">0</p>
           </div>
         </div>
@@ -858,7 +868,7 @@
           <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
               <h3 class="font-extrabold text-brand-950 text-base">Recent Bookings</h3>
-              <span id="adminBookingsLabel" class="text-xs font-semibold text-slate-700">0 total</span>
+              <span id="adminBookingsLabel" class="text-xs font-bold text-slate-700">0 total</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
@@ -898,9 +908,9 @@
         <a href="mailto:support@roadgh.com" class="hover:text-brand-900 hover:underline">support@roadgh.com</a>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <button id="openTermsBtn" type="button" class="font-semibold text-slate-800 hover:text-brand-900 hover:underline">Terms &amp; Conditions</button>
+        <button id="openTermsBtn" type="button" class="font-bold text-slate-800 hover:text-brand-900 hover:underline">Terms &amp; Conditions</button>
         <span class="text-slate-500">|</span>
-        <button id="openPrivacyBtn" type="button" class="font-semibold text-slate-800 hover:text-brand-900 hover:underline">Privacy Policy</button>
+        <button id="openPrivacyBtn" type="button" class="font-bold text-slate-800 hover:text-brand-900 hover:underline">Privacy Policy</button>
       </div>
     </div>
   </footer>
@@ -938,20 +948,20 @@
           <div id="bmGalleryDots" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-full"></div>
         </div>
 
-        <!-- All 4 Owner-Set Daily Rates + Details -->
+        <!-- All 4 Owner Set Daily Rates + Details -->
         <div id="bmRatesSummary" class="rounded-xl bg-stone-50 border border-stone-200 p-3">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Owner's Daily Rates</span>
-            <span id="bmQuickMeta" class="text-[11px] font-semibold text-brand-900"></span>
+            <span id="bmQuickMeta" class="text-[11px] font-bold text-brand-900"></span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="rounded-lg bg-white border border-stone-200/80 p-2">
-              <p class="text-[10px] uppercase tracking-wider font-semibold text-slate-700 mb-1">Local (City)</p>
+              <p class="text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Local (City)</p>
               <div class="flex items-center justify-between"><span class="text-slate-700">Self</span><span id="bmRateLocalSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-slate-700">Driver</span><span id="bmRateLocalDriver" class="font-bold text-brand-950"></span></div>
             </div>
             <div id="bmRateBoxOutside" class="rounded-lg bg-white border border-stone-200/80 p-2">
-              <p class="text-[10px] uppercase tracking-wider font-semibold text-slate-700 mb-1">Outside City</p>
+              <p class="text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Outside City</p>
               <div class="flex items-center justify-between"><span class="text-slate-700">Self</span><span id="bmRateOutsideSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-slate-700">Driver</span><span id="bmRateOutsideDriver" class="font-bold text-brand-950"></span></div>
             </div>
@@ -972,9 +982,9 @@
 
         <!-- Streamlined Airport Transfer Details -->
         <div id="bmAirportFieldsWrap" class="hidden rounded-xl bg-sky-50/70 border border-sky-200 p-3.5 space-y-3">
-          <p id="bmAirportSummaryNote" class="text-xs font-semibold text-sky-950 flex items-center gap-1.5">
+          <p id="bmAirportSummaryNote" class="text-xs font-bold text-sky-950 flex items-center gap-1.5">
             <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700 shrink-0"></i>
-            Flat-rate single-day airport transfer with driver.
+            Flat rate single day airport transfer with driver.
           </p>
           <div class="grid sm:grid-cols-3 gap-3">
             <div>
@@ -991,7 +1001,7 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-800 mb-1" for="bmTransferAddress">Drop-off / Pickup Location in Town *</label>
+            <label class="block text-xs font-bold text-slate-800 mb-1" for="bmTransferAddress">Drop off / Pickup Location in Town *</label>
             <input id="bmTransferAddress" type="text" placeholder="e.g. East Legon, Osu, Cantonments, Airport Residential" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
           </div>
         </div>
@@ -1009,7 +1019,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1.5">Driver Option</label>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-driver="self_drive" id="bmSelfDriveBtn" class="driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">Self-Drive</button>
+              <button type="button" data-driver="self_drive" id="bmSelfDriveBtn" class="driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">Self Drive</button>
               <button type="button" data-driver="with_driver" id="bmWithDriverBtn" class="driver-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">With Driver</button>
             </div>
             <p id="bmDriverNote" class="text-[11px] text-amber-700 mt-1 hidden">This owner requires With Driver Only.</p>
@@ -1028,14 +1038,14 @@
           </div>
         </div>
 
-        <!-- Live Owner-Set Price Summary -->
+        <!-- Live Owner Set Price Summary -->
         <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="space-y-0.5">
-            <p class="text-xs font-semibold text-brand-800">Owner's Set Rate: <span id="bmRateDisplay" class="font-bold">GH₵ 0/day</span></p>
-            <p class="text-xs text-slate-800"><span id="bmDaysDisplay">1 day</span> • Direct owner-set rate</p>
+            <p class="text-xs font-bold text-brand-800">Owner's Set Rate: <span id="bmRateDisplay" class="font-bold">GH₵ 0/day</span></p>
+            <p class="text-xs text-slate-800"><span id="bmDaysDisplay">1 day</span> • Direct owner set rate</p>
           </div>
           <div class="text-right">
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-700">Estimated Total</p>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-slate-700">Estimated Total</p>
             <p id="bmTotalDisplay" class="text-2xl font-extrabold text-brand-950">GH₵ 0</p>
           </div>
         </div>
@@ -1067,19 +1077,19 @@
           <div id="mapPinWrap" class="hidden space-y-2.5">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
-                <label class="block text-[11px] font-semibold text-slate-800" for="bmGpsInput">GhanaPost GPS Digital Address <span class="font-normal text-slate-700">(Optional if you picked a spot on the map)</span></label>
+                <label class="block text-[11px] font-bold text-slate-800" for="bmGpsInput">GhanaPost GPS Digital Address <span class="font-bold text-slate-700">(Optional if you picked a spot on the map)</span></label>
                 <span id="mapPinSelectedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Map pin selected</span>
               </div>
               <input id="bmGpsInput" type="text" placeholder="e.g. GA-184-3219 (optional)" class="w-full px-3.5 py-2 text-sm uppercase rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div class="rounded-2xl overflow-hidden border border-stone-200">
-              <div class="bg-stone-100 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-800 font-medium">
+              <div class="bg-stone-100 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-800 font-bold">
                 <span>Drag pin, tap map, or tap a Safe Hub marker</span>
                 <div class="flex items-center gap-2">
-                  <button id="useMyGpsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-brand-900 hover:bg-brand-800 text-white font-semibold flex items-center gap-1">
+                  <button id="useMyGpsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-brand-900 hover:bg-brand-800 text-white font-bold flex items-center gap-1">
                     <i data-lucide="crosshair" class="w-3 h-3"></i> Use My GPS Location
                   </button>
-                  <span id="pinCoordsText" class="font-mono text-brand-900 font-semibold">5.6037, -0.1870</span>
+                  <span id="pinCoordsText" class="font-mono text-brand-900 font-bold">5.6037, -0.1870</span>
                 </div>
               </div>
               <div id="leafletPickupMap" class="w-full h-56 bg-stone-200" style="z-index: 1;"></div>
@@ -1187,7 +1197,7 @@
             <label class="block text-xs font-bold text-slate-800 mb-1" for="signinPassword">Password *</label>
             <input id="signinPassword" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             <div class="mt-1.5 text-right">
-              <button id="forgotPasswordLink" type="button" class="text-xs font-semibold text-brand-800 hover:text-brand-950 hover:underline">
+              <button id="forgotPasswordLink" type="button" class="text-xs font-bold text-brand-800 hover:text-brand-950 hover:underline">
                 Forgot password?
               </button>
             </div>
@@ -1210,7 +1220,7 @@
             Send Reset Link
           </button>
           <div class="text-center pt-1">
-            <button id="backToSigninBtn" type="button" class="text-xs font-semibold text-slate-800 hover:text-brand-950 hover:underline">
+            <button id="backToSigninBtn" type="button" class="text-xs font-bold text-slate-800 hover:text-brand-950 hover:underline">
               Back to Sign In
             </button>
           </div>
@@ -1229,7 +1239,7 @@
       <div class="p-6 space-y-4 text-sm">
         <div id="configStatusBox" class="rounded-2xl p-4 bg-gold-50 border border-gold-400/50 text-stone-800">
           <p class="font-bold text-gold-600 flex items-center gap-1.5"><i data-lucide="flask-conical" class="w-4 h-4"></i> Running in Demo Mode</p>
-          <p class="text-xs text-slate-800 mt-1">Showing pre-loaded sample Ghana cars and saving test bookings locally in your browser.</p>
+          <p class="text-xs text-slate-800 mt-1">Showing pre loaded sample Ghana cars and saving test bookings locally in your browser.</p>
         </div>
         <div class="space-y-2 text-xs text-slate-800">
           <p class="font-bold text-stone-800">How to switch to Live Supabase:</p>
@@ -1240,7 +1250,7 @@
             <li><strong>Never</strong> paste your <code class="bg-red-50 text-red-700 px-1 rounded">service_role</code> key in frontend code.</li>
           </ol>
         </div>
-        <button id="okConfigModal" type="button" class="w-full py-2.5 rounded-xl bg-brand-900 text-white font-semibold text-sm hover:bg-brand-800">Got It</button>
+        <button id="okConfigModal" type="button" class="w-full py-2.5 rounded-xl bg-brand-900 text-white font-bold text-sm hover:bg-brand-800">Got It</button>
       </div>
     </div>
   </div>
@@ -1251,8 +1261,8 @@
       <h3 class="font-extrabold text-brand-950">Cancel this booking?</h3>
       <p id="cancelModalText" class="text-sm text-slate-800">This updates the booking status to Cancelled.</p>
       <div class="flex gap-2 justify-end">
-        <button id="cancelKeepBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-800 font-semibold text-sm hover:bg-stone-200">Keep Booking</button>
-        <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Yes, Cancel</button>
+        <button id="cancelKeepBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-800 font-bold text-sm hover:bg-stone-200">Keep Booking</button>
+        <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-sm hover:bg-red-700">Yes, Cancel</button>
       </div>
     </div>
   </div>
@@ -1277,7 +1287,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1" for="confirmPasswordInput">Confirm Password *</label>
-          <input id="confirmPasswordInput" type="password" required minlength="6" placeholder="Re-enter your new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+          <input id="confirmPasswordInput" type="password" required minlength="6" placeholder="Re enter your new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
         </div>
         <button id="saveNewPasswordBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
           Save New Password
@@ -1347,7 +1357,7 @@
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           Notify Owner on WhatsApp
         </a>
-        <button id="bcViewBookingsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm transition-colors">
+        <button id="bcViewBookingsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
           View My Bookings
         </button>
       </div>
@@ -1360,7 +1370,7 @@
       <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between gap-2">
         <h3 id="docLightboxTitle" class="font-extrabold text-brand-950 text-sm sm:text-base truncate">Verification Document</h3>
         <div class="flex items-center gap-2 shrink-0">
-          <a id="docLightboxOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-slate-800">Open Full Size</a>
+          <a id="docLightboxOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-slate-800">Open Full Size</a>
           <button id="closeDocLightbox" type="button" class="p-1.5 rounded-xl hover:bg-stone-100 text-slate-700" aria-label="Close document preview">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
@@ -1379,8 +1389,8 @@
       <h3 class="font-extrabold text-brand-950">Delete this car listing?</h3>
       <p id="adminDeleteText" class="text-sm text-slate-800">This permanently removes the car listing from RoadGH.</p>
       <div class="flex gap-2 justify-end">
-        <button id="adminDeleteCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-800 font-semibold text-sm hover:bg-stone-200">Keep Listing</button>
-        <button id="adminDeleteConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700">Yes, Delete</button>
+        <button id="adminDeleteCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-800 font-bold text-sm hover:bg-stone-200">Keep Listing</button>
+        <button id="adminDeleteConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-sm hover:bg-red-700">Yes, Delete</button>
       </div>
     </div>
   </div>
@@ -1460,7 +1470,7 @@
           <div class="col-span-2 flex items-end">
             <label class="flex items-center gap-2 p-2.5 w-full rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
               <input id="epWorkingAc" type="checkbox" required checked class="rounded border-sky-400 text-brand-900" />
-              <span class="text-xs font-semibold text-sky-950">Working cold AC confirmed</span>
+              <span class="text-xs font-bold text-sky-950">Working cold AC confirmed</span>
             </label>
           </div>
         </div>
@@ -1489,7 +1499,7 @@
         <div class="space-y-2 pt-2 border-t border-stone-100">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Availability Window (Optional)</h4>
-            <button type="button" id="epClearAvailDatesBtn" class="text-[11px] font-semibold text-brand-800 hover:underline">Clear dates</button>
+            <button type="button" id="epClearAvailDatesBtn" class="text-[11px] font-bold text-brand-800 hover:underline">Clear dates</button>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -1501,13 +1511,13 @@
               <input id="epAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
-          <p class="text-[11px] text-slate-700">Optional. Leave blank to keep your car listed continuously, or set dates to auto-hide it from the main page once the period ends.</p>
+          <p class="text-[11px] text-slate-700">Optional. Leave blank to keep your car listed continuously, or set dates to auto hide it from the main page once the period ends.</p>
         </div>
 
         <!-- 4 Custom Daily Rates -->
         <div class="space-y-2.5 pt-2 border-t border-stone-100">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Owner-Set Daily Rates (GH₵)</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Owner Set Daily Rates (GH₵)</h4>
             <label class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-gold-50 border border-gold-400/50 cursor-pointer">
               <input id="epDriverOnly" type="checkbox" class="rounded border-gold-500 text-brand-900" />
               <span class="text-[11px] font-bold text-brand-950">With Driver Only</span>
@@ -1515,7 +1525,7 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epLocalSelf">Local Self-Drive (GH₵)</label>
+              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epLocalSelf">Local Self Drive (GH₵)</label>
               <input id="epLocalSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
@@ -1523,7 +1533,7 @@
               <input id="epLocalDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div id="epWrapOutsideSelf">
-              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epOutsideSelf">Outside Self-Drive (GH₵)</label>
+              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epOutsideSelf">Outside Self Drive (GH₵)</label>
               <input id="epOutsideSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div id="epWrapOutsideDriver">
@@ -1540,16 +1550,16 @@
               <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700"></i>
               Airport Transfer Flat Rates (GH₵)
             </h4>
-            <span class="text-[11px] font-semibold text-slate-700">Optional</span>
+            <span class="text-[11px] font-bold text-slate-700">Optional</span>
           </div>
-          <p class="text-[11px] text-slate-700">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop-off.</p>
+          <p class="text-[11px] text-slate-700">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop off.</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAirportPickup">Airport Pickup only (GH₵)</label>
               <input id="epAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAirportDropoff">Airport Drop-off only (GH₵)</label>
+              <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epAirportDropoff">Airport Drop off only (GH₵)</label>
               <input id="epAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
           </div>
@@ -1559,10 +1569,10 @@
         <div class="space-y-2.5 pt-2 border-t border-stone-100">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Manage Photos (up to 4)</h4>
-            <span id="epPhotoCount" class="text-[11px] font-semibold text-brand-800">0 / 4</span>
+            <span id="epPhotoCount" class="text-[11px] font-bold text-brand-800">0 / 4</span>
           </div>
           <div id="epPhotosGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          <input id="epAddPhotosInput" type="file" accept="image/*" multiple class="w-full text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
+          <input id="epAddPhotosInput" type="file" accept="image/*" multiple class="w-full text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200 cursor-pointer" />
         </div>
 
         <button id="savePricesBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm">Save Listing Changes</button>
@@ -1597,7 +1607,7 @@
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">2. Vehicle &amp; Owner Standards</h4>
-            <p>Owners confirm that every listed vehicle is model year <strong>2015 or newer</strong>, has cold working air conditioning, holds valid DVLA roadworthiness and motor insurance, and displays accurate owner-set daily pricing.</p>
+            <p>Owners confirm that every listed vehicle is model year <strong>2015 or newer</strong>, has cold working air conditioning, holds valid DVLA roadworthiness and motor insurance, and displays accurate owner set daily pricing.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">3. Safety &amp; Verification</h4>
@@ -1605,7 +1615,7 @@
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Prohibited Use</h4>
-            <p>Illegal use, reckless driving, and unauthorized sub-renting are strictly prohibited on vehicles booked through RoadGH.</p>
+            <p>Illegal use, reckless driving, and unauthorized sub renting are strictly prohibited on vehicles booked through RoadGH.</p>
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">5. Liability &amp; Updates</h4>
@@ -1629,7 +1639,7 @@
           </section>
           <section>
             <h4 class="font-extrabold text-brand-950 text-sm mb-1">4. Account &amp; Data Deletion</h4>
-            <p>To request updates or permanent deletion of your account, listings, or verification documents, email <a href="mailto:support@roadgh.com" class="font-semibold text-brand-900 underline">support@roadgh.com</a>.</p>
+            <p>To request updates or permanent deletion of your account, listings, or verification documents, email <a href="mailto:support@roadgh.com" class="font-bold text-brand-900 underline">support@roadgh.com</a>.</p>
           </section>
         </div>
       </div>
@@ -1640,7 +1650,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-brand-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 text-sm font-medium">
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-brand-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 text-sm font-bold">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
     <span id="toastText"></span>
   </div>
@@ -1702,7 +1712,7 @@
       }
       const isLiveMode = Boolean(sbClient);
 
-      // ---------- Seeded Demo Ghana Vehicles (2015+, Working AC, Owner-Set Pricing) ----------
+      // ---------- Seeded Demo Ghana Vehicles (2015+, Working AC, Owner Set Pricing) ----------
       const DEMO_CARS = [
         {
           id: 'demo-1',
@@ -2031,7 +2041,7 @@
           // Hide developer/demo mode badge completely for everyday riders & owners
           if (btn) btn.className = 'hidden';
           if (heroNote) {
-            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i><span>Live verified marketplace · Direct owner-set pricing.</span>';
+            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i><span><strong class="font-bold text-white">Live verified marketplace · Direct owner set pricing.</strong></span>';
           }
         }
       }
@@ -2196,7 +2206,7 @@
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
                   <div class="leading-tight">
                     <span class="font-display font-extrabold text-sm sm:text-[15px] text-brand-950">${minRate ? `From ${fmtGHS(minRate)}` : 'Rate on request'}</span>
-                    ${minRate ? `<span class="text-[11px] font-medium text-slate-700"> / day</span>` : ''}
+                    ${minRate ? `<span class="text-[11px] font-bold text-slate-700"> / day</span>` : ''}
                   </div>
                   <button type="button" data-book-id="${escapeHtml(car.id)}" class="book-car-btn shrink-0 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-display font-bold text-xs transition-colors flex items-center gap-1 shadow-sm">
                     View / Book
@@ -2247,7 +2257,7 @@
             outsideBtn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-slate-700 border-stone-200 cursor-not-allowed line-through';
           }
           if (scopeNote) {
-            scopeNote.textContent = `Within ${car.city} only. Owner does not allow outside-city trips.`;
+            scopeNote.textContent = `Within ${car.city} only. Owner does not allow outside city trips.`;
             scopeNote.classList.remove('hidden');
           }
         } else {
@@ -2313,7 +2323,7 @@
         }
         if (dropBtn) {
           dropBtn.classList.toggle('hidden', !hasAirDrop);
-          if (hasAirDrop) dropBtn.textContent = `Airport Drop-off (${fmtGHS(car.airport_dropoff_rate)} flat)`;
+          if (hasAirDrop) dropBtn.textContent = `Airport Drop off (${fmtGHS(car.airport_dropoff_rate)} flat)`;
         }
         if ((state.bmMode === 'airport_pickup' && !hasAirPick) || (state.bmMode === 'airport_dropoff' && !hasAirDrop)) {
           state.bmMode = 'rental';
@@ -2355,10 +2365,10 @@
           if (noteEl) {
             noteEl.textContent = state.bmMode === 'airport_pickup'
               ? `Airport Pickup only: flat ${fmtGHS(flatRate)} with driver.`
-              : `Airport Drop-off only: flat ${fmtGHS(flatRate)} with driver.`;
+              : `Airport Drop off only: flat ${fmtGHS(flatRate)} with driver.`;
           }
           document.getElementById('bmRateDisplay').textContent = fmtGHS(flatRate) + ' flat';
-          document.getElementById('bmDaysDisplay').textContent = state.bmMode === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off';
+          document.getElementById('bmDaysDisplay').textContent = state.bmMode === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off';
           document.getElementById('bmTotalDisplay').textContent = fmtGHS(flatRate);
         } else {
           const rate = getSelectedRate(car);
@@ -2430,12 +2440,12 @@
         const outsideDriverEl = document.getElementById('bmRateOutsideDriver');
         const quickMetaEl = document.getElementById('bmQuickMeta');
         const carNotesEl = document.getElementById('bmCarNotes');
-        if (localSelfEl) localSelfEl.innerHTML = (car.self_drive_allowed && car.rate_local_self_drive) ? escapeHtml(fmtGHS(car.rate_local_self_drive)) : '<span class="text-[10px] font-semibold text-amber-700">Driver Only</span>';
+        if (localSelfEl) localSelfEl.innerHTML = (car.self_drive_allowed && car.rate_local_self_drive) ? escapeHtml(fmtGHS(car.rate_local_self_drive)) : '<span class="text-[10px] font-bold text-amber-700">Driver Only</span>';
         if (localDriverEl) localDriverEl.textContent = fmtGHS(car.rate_local_with_driver);
         const allowOutsideModal = car.allow_outside_city !== false;
         const outBoxEl = document.getElementById('bmRateBoxOutside');
         if (outBoxEl) outBoxEl.classList.toggle('hidden', !allowOutsideModal);
-        if (outsideSelfEl) outsideSelfEl.innerHTML = (allowOutsideModal && car.self_drive_allowed && car.rate_outside_self_drive) ? escapeHtml(fmtGHS(car.rate_outside_self_drive)) : '<span class="text-[10px] font-semibold text-slate-700">N/A</span>';
+        if (outsideSelfEl) outsideSelfEl.innerHTML = (allowOutsideModal && car.self_drive_allowed && car.rate_outside_self_drive) ? escapeHtml(fmtGHS(car.rate_outside_self_drive)) : '<span class="text-[10px] font-bold text-slate-700">N/A</span>';
         if (outsideDriverEl) outsideDriverEl.textContent = allowOutsideModal ? fmtGHS(car.rate_outside_with_driver) : 'N/A';
 
         const metaBadgesEl = document.getElementById('bmMetaBadges');
@@ -2527,8 +2537,8 @@
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusStyle}">${escapeHtml(statusText)}</span>
                 </div>
                 ${b.transfer_type ? `
-                  <p class="text-xs font-semibold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1 inline-flex flex-wrap items-center gap-1.5">
-                    <span>${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span>
+                  <p class="text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1 inline-flex flex-wrap items-center gap-1.5">
+                    <span>${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}</span>
                     <span>• ${escapeHtml(b.start_date)}</span>
                     ${b.flight_time ? `<span>at ${escapeHtml(b.flight_time)}</span>` : ''}
                     ${b.flight_number ? `<span>• Flight ${escapeHtml(b.flight_number)}</span>` : ''}
@@ -2541,7 +2551,7 @@
                   <p class="text-xs text-slate-800">
                     <strong>${escapeHtml(b.start_date)}</strong> to <strong>${escapeHtml(b.end_date)}</strong> (${b.total_days} day${b.total_days > 1 ? 's' : ''})
                     • ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'}
-                    • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}
+                    • ${b.driver_option === 'self_drive' ? 'Self Drive' : 'With Driver'}
                   </p>
                   <p class="text-xs text-slate-700 flex items-center gap-1.5">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-800 shrink-0"></i>
@@ -2554,16 +2564,16 @@
               </div>
               <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">
                 <div class="text-left md:text-right">
-                  <p class="text-[11px] text-slate-700 uppercase font-semibold">Owner Rate Total</p>
+                  <p class="text-[11px] text-slate-700 uppercase font-bold">Owner Rate Total</p>
                   <p class="text-xl font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
                 </div>
                 ${b.status !== 'cancelled' ? `
                   <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5">
                     ${(() => {
                       const waOwnerUrl = (b.status === 'pending_owner_approval' || b.status === 'confirmed') ? buildWhatsAppBookingUrl(b) : null;
-                      return waOwnerUrl ? `<a href="${escapeHtml(waOwnerUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Owner</a>` : '';
+                      return waOwnerUrl ? `<a href="${escapeHtml(waOwnerUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Owner</a>` : '';
                     })()}
-                    <button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Cancel</button>
+                    <button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold">Cancel</button>
                   </div>` : ''}
               </div>
             </div>`;
@@ -2657,7 +2667,7 @@
         if (cityFilterEl) cityFilterEl.value = cityVal;
         document.querySelectorAll('.cat-pill').forEach(b => {
           const active = b.dataset.cat === typeVal;
-          b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ' +
+          b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
             (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
         });
         renderCars();
@@ -2689,7 +2699,7 @@
           state.category = btn.dataset.cat;
           document.querySelectorAll('.cat-pill').forEach(b => {
             const active = b.dataset.cat === state.category;
-            b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ' +
+            b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
               (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
           });
           renderCars();
@@ -2709,8 +2719,8 @@
         airportPillEl.addEventListener('click', () => {
           state.airportOnlyFilter = !state.airportOnlyFilter;
           airportPillEl.className = state.airportOnlyFilter
-            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-brand-900 text-white border border-brand-900 flex items-center gap-1.5 shadow-sm'
-            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
+            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-brand-900 text-white border border-brand-900 flex items-center gap-1.5 shadow-sm'
+            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
           renderCars();
         });
       }
@@ -2725,14 +2735,14 @@
         state.driverFilter = 'All';
         state.airportOnlyFilter = false;
         const ap = document.getElementById('airportFilterPill');
-        if (ap) ap.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
+        if (ap) ap.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
         state.search = '';
         document.getElementById('searchInput').value = '';
         document.getElementById('cityFilter').value = 'All';
         document.getElementById('driverFilter').value = 'All';
         document.querySelectorAll('.cat-pill').forEach(b => {
           const active = b.dataset.cat === 'All';
-          b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ' +
+          b.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ' +
             (active ? 'bg-brand-900 text-white' : 'bg-stone-100 text-slate-800 hover:bg-stone-200');
         });
         renderCars();
@@ -2916,7 +2926,7 @@
           daily_rate_applied: rate,
           total_amount_ghs: totalAmount,
           handover_type: isAirportMode ? 'public_hub' : state.bmHandover,
-          hub_name: isAirportMode ? (transferType === 'airport_pickup' ? 'Airport Pickup (Kotoka / Terminal)' : 'Airport Drop-off (Kotoka / Terminal)') : (state.bmHandover === 'public_hub' ? document.getElementById('bmHubSelect').value : null),
+          hub_name: isAirportMode ? (transferType === 'airport_pickup' ? 'Airport Pickup (Kotoka / Terminal)' : 'Airport Drop off (Kotoka / Terminal)') : (state.bmHandover === 'public_hub' ? document.getElementById('bmHubSelect').value : null),
           ghanapost_gps: (!isAirportMode && state.bmHandover === 'map_pin') ? (gpsVal || null) : null,
           map_lat: isAirportMode ? null : state.bmPinLat,
           map_lng: isAirportMode ? null : state.bmPinLng,
@@ -3071,12 +3081,12 @@
         const rateOutsideDriver = allowOutsideCity ? Number(document.getElementById('rateOutsideDriver').value || 0) : null;
 
         if (!driverOnly && !rateLocalSelf) {
-          errBox.textContent = 'Enter a Local Self-Drive rate, or toggle "With Driver Only".';
+          errBox.textContent = 'Enter a Local Self Drive rate, or toggle "With Driver Only".';
           errBox.classList.remove('hidden');
           return;
         }
         if (allowOutsideCity && !driverOnly && !rateOutsideSelf) {
-          errBox.textContent = 'Enter an Outside City Self-Drive rate, choose "Local only", or toggle "With Driver Only".';
+          errBox.textContent = 'Enter an Outside City Self Drive rate, choose "Local only", or toggle "With Driver Only".';
           errBox.classList.remove('hidden');
           return;
         }
@@ -3730,7 +3740,7 @@
           return;
         }
         if (pw1 !== pw2) {
-          showResetFeedback('Those passwords do not match. Please re-enter them.', 'error');
+          showResetFeedback('Those passwords do not match. Please re enter them.', 'error');
           return;
         }
         const btn = document.getElementById('saveNewPasswordBtn');
@@ -3813,12 +3823,12 @@
           `Vehicle: ${b.car_title}${b.plate_number ? ' (' + b.plate_number + ')' : ''}`,
         ];
         if (b.transfer_type) {
-          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}`);
+          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}`);
           lines.push(`Date: ${b.start_date}${b.flight_time ? ' at ' + b.flight_time : ''}`);
           if (b.flight_number) lines.push(`Flight: ${b.flight_number}`);
           lines.push(`Town Location: ${b.transfer_address || b.hub_name || 'Specified in RoadGH'}`);
         } else {
-          const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`;
+          const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self Drive' : 'With Driver'}`;
           const mapsLink = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
             ? ` https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
             : '';
@@ -3846,13 +3856,13 @@
           `Vehicle: ${carTitle}${plate ? ' (' + plate + ')' : ''}`,
         ];
         if (b.transfer_type) {
-          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}`);
+          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}`);
           lines.push(`Date: ${b.start_date}${b.flight_time ? ' at ' + b.flight_time : ''}`);
           if (b.flight_number) lines.push(`Flight: ${b.flight_number}`);
           if (b.transfer_address) lines.push(`Location: ${b.transfer_address}`);
         } else {
           lines.push(`Dates: ${b.start_date} to ${b.end_date}`);
-          lines.push(`Trip: ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`);
+          lines.push(`Trip: ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self Drive' : 'With Driver'}`);
         }
         lines.push(`Total: ${fmtGHS(b.total_amount_ghs)}`);
         lines.push(``);
@@ -3866,7 +3876,7 @@
         const detailsEl = document.getElementById('bcDetailsBox');
         if (booking.transfer_type) {
           detailsEl.innerHTML =
-            `<div><strong>Service:</strong> ${booking.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</div>` +
+            `<div><strong>Service:</strong> ${booking.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}</div>` +
             `<div><strong>Date &amp; Time:</strong> ${escapeHtml(booking.start_date)}${booking.flight_time ? ' at ' + escapeHtml(booking.flight_time) : ''}</div>` +
             (booking.flight_number ? `<div><strong>Flight:</strong> ${escapeHtml(booking.flight_number)}</div>` : '') +
             `<div><strong>Town Location:</strong> ${escapeHtml(booking.transfer_address || booking.hub_name || '')}</div>` +
@@ -3877,7 +3887,7 @@
             : (booking.ghanapost_gps ? `GPS: ${booking.ghanapost_gps}` : `Pinned on map (${Number(booking.map_lat).toFixed(4)}, ${Number(booking.map_lng).toFixed(4)})`);
           detailsEl.innerHTML =
             `<div><strong>Dates:</strong> ${escapeHtml(booking.start_date)} to ${escapeHtml(booking.end_date)} (${booking.total_days} day${booking.total_days > 1 ? 's' : ''})</div>` +
-            `<div><strong>Trip:</strong> ${booking.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${booking.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}</div>` +
+            `<div><strong>Trip:</strong> ${booking.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${booking.driver_option === 'self_drive' ? 'Self Drive' : 'With Driver'}</div>` +
             `<div><strong>Handover:</strong> ${escapeHtml(handoverLine)}</div>` +
             `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
         }
@@ -4022,13 +4032,13 @@
                     <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
                   </div>
                   <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card Front: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                    <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card Front: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
                       <i data-lucide="id-card" class="w-3.5 h-3.5"></i> Ghana Card Front
                     </button>
-                    <button type="button" data-doc-type="selfie-ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="" data-label="Selfie Holding Ghana Card: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                    <button type="button" data-doc-type="selfie-ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="" data-label="Selfie Holding Ghana Card: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
                       <i data-lucide="camera" class="w-3.5 h-3.5"></i> Selfie Holding Card
                     </button>
-                    <button type="button" data-doc-type="dvla" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.dvla_doc_path || '')}" data-label="DVLA Roadworthy: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-semibold flex items-center gap-1">
+                    <button type="button" data-doc-type="dvla" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.dvla_doc_path || '')}" data-label="DVLA Roadworthy: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
                       <i data-lucide="file-text" class="w-3.5 h-3.5"></i> DVLA / Insurance
                     </button>
                   </div>
@@ -4038,7 +4048,7 @@
                     ? `<button type="button" data-approve-id="${escapeHtml(car.id)}" data-owner-id="${escapeHtml(ownerId)}" class="admin-approve-btn flex-1 lg:flex-none py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Approve &amp; Publish</button>`
                     : `<button type="button" data-unpublish-id="${escapeHtml(car.id)}" class="admin-unpublish-btn flex-1 lg:flex-none py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Unpublish</button>`}
                   <button type="button" data-admin-edit-id="${escapeHtml(car.id)}" class="admin-edit-btn py-2 px-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold">Edit Listing</button>
-                  <button type="button" data-delete-id="${escapeHtml(car.id)}" data-delete-title="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model + ' (' + car.plate_number + ')')}" class="admin-delete-btn py-2 px-3 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Reject / Delete</button>
+                  <button type="button" data-delete-id="${escapeHtml(car.id)}" data-delete-title="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model + ' (' + car.plate_number + ')')}" class="admin-delete-btn py-2 px-3 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold">Reject / Delete</button>
                 </div>
               </div>`;
           }).join('');
@@ -4051,9 +4061,9 @@
               const title = b.car_title || (b.cars ? `${b.cars.year || ''} ${b.cars.make || ''} ${b.cars.model || ''}`.trim() : 'Car');
               const plate = b.plate_number || (b.cars ? b.cars.plate_number : '');
               return `<tr>
-                <td class="px-4 py-2.5"><div class="font-semibold text-brand-950">${escapeHtml(title)}</div><div class="font-mono text-[10px] text-slate-700">${escapeHtml(plate)}</div></td>
+                <td class="px-4 py-2.5"><div class="font-bold text-brand-950">${escapeHtml(title)}</div><div class="font-mono text-[10px] text-slate-700">${escapeHtml(plate)}</div></td>
                 <td class="px-4 py-2.5"><div>${escapeHtml(b.renter_name)}</div><div class="text-[10px] text-slate-700">${escapeHtml(b.renter_phone)}</div></td>
-                <td class="px-4 py-2.5 text-slate-800">${b.transfer_type ? `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px] mb-0.5">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span><br/>${escapeHtml(b.start_date)}${b.flight_time ? ' · ' + escapeHtml(b.flight_time) : ''}${b.flight_number ? `<br/><span class="text-[10px] font-semibold">Flight ${escapeHtml(b.flight_number)}</span>` : ''}` : `${escapeHtml(b.start_date)}<br/><span class="text-[10px]">${escapeHtml(b.end_date)}</span>`}</td>
+                <td class="px-4 py-2.5 text-slate-800">${b.transfer_type ? `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px] mb-0.5">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}</span><br/>${escapeHtml(b.start_date)}${b.flight_time ? ' · ' + escapeHtml(b.flight_time) : ''}${b.flight_number ? `<br/><span class="text-[10px] font-bold">Flight ${escapeHtml(b.flight_number)}</span>` : ''}` : `${escapeHtml(b.start_date)}<br/><span class="text-[10px]">${escapeHtml(b.end_date)}</span>`}</td>
                 <td class="px-4 py-2.5 text-right font-bold text-brand-950">${fmtGHS(b.total_amount_ghs)}</td>
               </tr>`;
             }).join('')
@@ -4355,7 +4365,7 @@
           const labels = ['Exterior', 'Interior', 'AC / Dash', 'Rear / Trunk'];
           return `<div class="relative rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
             <img src="${url}" alt="Selected car photo ${idx + 1}" class="w-full h-24 object-cover" />
-            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-semibold">${labels[idx] || 'Photo ' + (idx + 1)}</span>
+            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/55 text-white text-[10px] font-bold">${labels[idx] || 'Photo ' + (idx + 1)}</span>
             <button type="button" data-remove-photo="${idx}" class="remove-car-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">×</button>
           </div>`;
         }).join('');
@@ -4524,14 +4534,14 @@
                   ${statusPill}
                 </div>
                 <p class="text-xs text-slate-700">${escapeHtml(car.category)} • ${escapeHtml(car.city)}${!allowOutside ? ` • <strong class="text-brand-900">Within ${escapeHtml(car.city)} only</strong>` : ''}${availWin ? ` • Window: ${escapeHtml(availWin)}` : ''} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
-                ${availEnded ? `<p class="text-[11px] font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent.</p>` : ''}
+                ${availEnded ? `<p class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent.</p>` : ''}
                 <div class="flex flex-wrap gap-2 text-[11px]">
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
                   ${allowOutside
                     ? `<span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
                        <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>`
-                    : `<span class="px-2 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 font-semibold">Local only (no outside-city trips)</span>`}
+                    : `<span class="px-2 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 font-bold">Local only (no outside city trips)</span>`}
                 </div>
               </div>
               <div class="flex lg:flex-col justify-end gap-2 shrink-0 lg:w-44">
@@ -4539,7 +4549,7 @@
                 <button type="button" data-toggle-avail-id="${escapeHtml(car.id)}" data-current-avail="${isAvail}" class="owner-toggle-avail-btn py-2 px-3 rounded-xl border text-xs font-bold ${isAvail ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}">
                   ${isAvail ? 'Pause Listing' : 'Mark Available'}
                 </button>
-                <button type="button" data-delete-id="${escapeHtml(car.id)}" data-delete-title="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model + ' (' + car.plate_number + ')')}" class="owner-delete-btn py-2 px-3 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Delete Listing</button>
+                <button type="button" data-delete-id="${escapeHtml(car.id)}" data-delete-title="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model + ' (' + car.plate_number + ')')}" class="owner-delete-btn py-2 px-3 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold">Delete Listing</button>
               </div>
             </div>`;
           }).join('');
@@ -4561,22 +4571,22 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-bold text-brand-950 text-sm">${escapeHtml(title)}</span>
                   <span class="font-mono text-[10px] bg-stone-100 px-1.5 py-0.5 rounded">${escapeHtml(plate)}</span>
-                  ${b.transfer_type ? `<span class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px]">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span>` : ''}
+                  ${b.transfer_type ? `<span class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px]">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop off'}</span>` : ''}
                 </div>
                 <p class="text-xs text-slate-800">Renter: <strong>${escapeHtml(b.renter_name)}</strong> (${escapeHtml(b.renter_phone)}) • ${b.transfer_type ? `${escapeHtml(b.start_date)}${b.flight_time ? ' at ' + escapeHtml(b.flight_time) : ''}${b.flight_number ? ' • Flight ' + escapeHtml(b.flight_number) : ''}` : `${escapeHtml(b.start_date)} to ${escapeHtml(b.end_date)}`}</p>
                 <p class="text-xs text-slate-700">
                   ${b.transfer_type
                     ? `Location: ${escapeHtml(b.transfer_address || b.hub_name || 'Specified in RoadGH')}`
-                    : `${b.trip_scope === 'local' ? 'Local' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'} • ${b.handover_type === 'public_hub' ? escapeHtml(b.hub_name || 'Safe Hub') : `GPS: ${escapeHtml(b.ghanapost_gps || 'Pin')}`}`}
-                  ${mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="ml-1.5 font-semibold text-brand-800 hover:underline">Open Map</a>` : ''}
+                    : `${b.trip_scope === 'local' ? 'Local' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self Drive' : 'With Driver'} • ${b.handover_type === 'public_hub' ? escapeHtml(b.hub_name || 'Safe Hub') : `GPS: ${escapeHtml(b.ghanapost_gps || 'Pin')}`}`}
+                  ${mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="ml-1.5 font-bold text-brand-800 hover:underline">Open Map</a>` : ''}
                 </p>
               </div>
               <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
                 <div class="text-left sm:text-right">
                   <p class="text-lg font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
-                  <p class="text-[11px] font-semibold text-slate-700">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
+                  <p class="text-[11px] font-bold text-slate-700">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
                 </div>
-                ${waRenterUrl ? `<a href="${escapeHtml(waRenterUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Renter</a>` : ''}
+                ${waRenterUrl ? `<a href="${escapeHtml(waRenterUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Renter</a>` : ''}
               </div>
             </div>`;
           }).join('');
@@ -4792,11 +4802,11 @@
           rate_outside_with_driver: allowOutside ? Number(document.getElementById('epOutsideDriver').value || 0) : null
         };
         if (!driverOnly && !patch.rate_local_self_drive) {
-          showToast('Enter a Local Self-Drive rate or check "With Driver Only".');
+          showToast('Enter a Local Self Drive rate or check "With Driver Only".');
           return;
         }
         if (allowOutside && !driverOnly && !patch.rate_outside_self_drive) {
-          showToast('Enter an Outside City Self-Drive rate, choose "Local only", or check "With Driver Only".');
+          showToast('Enter an Outside City Self Drive rate, choose "Local only", or check "With Driver Only".');
           return;
         }
         if (allowOutside && !patch.rate_outside_with_driver) {
