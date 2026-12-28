@@ -297,6 +297,10 @@
               <button type="button" data-cat="SUV" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-stone-700 hover:bg-stone-200">SUVs <span class="opacity-75 text-xs ml-1" data-count="SUV">0</span></button>
               <button type="button" data-cat="Saloon Car" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-stone-700 hover:bg-stone-200">Saloon Cars <span class="opacity-75 text-xs ml-1" data-count="Saloon Car">0</span></button>
               <button type="button" data-cat="Pickup Truck" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-stone-100 text-stone-700 hover:bg-stone-200">Pickup Trucks <span class="opacity-75 text-xs ml-1" data-count="Pickup Truck">0</span></button>
+              <button type="button" id="airportFilterPill" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5">
+                <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+                Airport Pickup / Drop-off
+              </button>
             </div>
 
             <!-- Search + City + Driver Filter -->
@@ -598,6 +602,33 @@
                 <p class="text-[11px] text-stone-500 mt-1">Required inter-city rate with driver</p>
               </div>
             </div>
+            <!-- Optional Airport Transfer Flat Rates -->
+            <div class="mt-4 p-4 rounded-xl border border-sky-200 bg-sky-50/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <p class="text-xs font-bold text-brand-950 flex items-center gap-1.5">
+                  <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700"></i>
+                  Airport Transfer Flat Rates (GH₵)
+                </p>
+                <span class="text-[11px] font-semibold text-sky-800">Optional</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mb-3">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop-off.</p>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-800 mb-1" for="rateAirportPickup">Airport Pickup only (flat GH₵)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">GH₵</span>
+                    <input id="rateAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-800 mb-1" for="rateAirportDropoff">Airport Drop-off only (flat GH₵)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">GH₵</span>
+                    <input id="rateAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full pl-11 pr-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Step 4: Private Verification Docs -->
@@ -885,8 +916,44 @@
           <p id="bmCarNotes" class="hidden text-xs text-stone-600 mt-2 pt-2 border-t border-stone-200/80 leading-relaxed"></p>
         </div>
 
+        <!-- Airport Transfer Option (shown only when owner sets flat airport rates) -->
+        <div id="bmModePickerWrap" class="hidden space-y-2">
+          <label class="block text-xs font-bold text-stone-700">Booking Type</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-bmmode="rental" id="bmModeRentalBtn" class="bm-mode-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center">Car Rental (Daily)</button>
+            <button type="button" data-bmmode="airport_pickup" id="bmModePickupBtn" class="bm-mode-btn hidden py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center"></button>
+            <button type="button" data-bmmode="airport_dropoff" id="bmModeDropoffBtn" class="bm-mode-btn hidden py-2.5 px-3 rounded-xl border text-xs font-bold transition-all text-center"></button>
+          </div>
+        </div>
+
+        <!-- Streamlined Airport Transfer Details -->
+        <div id="bmAirportFieldsWrap" class="hidden rounded-xl bg-sky-50/70 border border-sky-200 p-3.5 space-y-3">
+          <p id="bmAirportSummaryNote" class="text-xs font-semibold text-sky-950 flex items-center gap-1.5">
+            <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700 shrink-0"></i>
+            Flat-rate single-day airport transfer with driver.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1" for="bmTransferDate">Transfer Date *</label>
+              <input id="bmTransferDate" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1" for="bmFlightTime">Pickup / Arrival Time *</label>
+              <input id="bmFlightTime" type="time" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1" for="bmFlightNumber">Flight Number (Optional)</label>
+              <input id="bmFlightNumber" type="text" placeholder="e.g. BA 078 / KQ 508" class="w-full px-3 py-2 text-sm uppercase rounded-xl border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1" for="bmTransferAddress">Drop-off / Pickup Location in Town *</label>
+            <input id="bmTransferAddress" type="text" placeholder="e.g. East Legon, Osu, Cantonments, Airport Residential" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+          </div>
+        </div>
+
         <!-- Trip Scope & Driver Option -->
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div id="bmRentalScopeWrap" class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1.5">Trip Scope</label>
             <div class="grid grid-cols-2 gap-2">
@@ -906,7 +973,7 @@
         </div>
 
         <!-- Dates -->
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div id="bmRentalDatesWrap" class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1" for="bmStartDate">Pickup Date *</label>
             <input id="bmStartDate" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
@@ -1422,6 +1489,28 @@
           </div>
         </div>
 
+        <!-- Optional Airport Transfer Flat Rates -->
+        <div class="space-y-2 pt-2 border-t border-stone-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950 flex items-center gap-1.5">
+              <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-700"></i>
+              Airport Transfer Flat Rates (GH₵)
+            </h4>
+            <span class="text-[11px] font-semibold text-stone-500">Optional</span>
+          </div>
+          <p class="text-[11px] text-stone-500">Optional. Set affordable flat rates for customers who only need a Kotoka / airport pickup or drop-off.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epAirportPickup">Airport Pickup only (GH₵)</label>
+              <input id="epAirportPickup" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epAirportDropoff">Airport Drop-off only (GH₵)</label>
+              <input id="epAirportDropoff" type="number" min="0" placeholder="e.g. 250" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
         <!-- Manage Photos (up to 4) -->
         <div class="space-y-2.5 pt-2 border-t border-stone-100">
           <div class="flex items-center justify-between">
@@ -1729,6 +1818,8 @@
         category: 'All',
         city: 'All',
         driverFilter: 'All',
+        airportOnlyFilter: false,
+        bmMode: 'rental',
         search: '',
         cars: isLiveMode ? [] : safeGet('roadgh_demo_cars', DEMO_CARS.slice()),
         isLoadingCars: isLiveMode,
@@ -1948,6 +2039,7 @@
           if (state.city !== 'All' && c.city !== state.city) return false;
           if (state.driverFilter === 'self' && !c.self_drive_allowed) return false;
           if (state.driverFilter === 'driver_only' && c.self_drive_allowed) return false;
+          if (state.airportOnlyFilter && !(Number(c.airport_pickup_rate) > 0 || Number(c.airport_dropoff_rate) > 0)) return false;
           if (q) {
             const hay = `${c.year} ${c.make} ${c.model} ${c.color} ${c.plate_number} ${c.city} ${c.neighborhood || ''} ${c.owner_name || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -2043,6 +2135,7 @@
                     Verified
                   </span>
                   ${!allowOutside ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-900/90 text-white shadow-sm">Within ${escapeHtml(car.city)} only</span>` : ''}
+                  ${(Number(car.airport_pickup_rate) > 0 || Number(car.airport_dropoff_rate) > 0) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white shadow-sm">Airport Transfer</span>` : ''}
                 </div>
                 ${car.is_demo_pending ? `<div class="absolute bottom-2 left-2.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gold-500 text-white">Pending Review</span></div>` : ''}
               </div>
@@ -2101,7 +2194,8 @@
         const outsideBtn = document.getElementById('bmOutsideCityBtn');
         const scopeNote = document.getElementById('bmScopeNote');
         if (!allowOutside) {
-          state.bmScope = 'local';
+          state.bmMode = 'rental';
+        state.bmScope = 'local';
           if (outsideBtn) {
             outsideBtn.disabled = true;
             outsideBtn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed line-through';
@@ -2160,13 +2254,74 @@
             (active ? 'bg-brand-50 border-brand-900 ring-1 ring-brand-900' : 'bg-white border-stone-200 hover:bg-stone-50');
         });
 
+        // Airport transfer mode buttons & conditional form switching
+        const hasAirPick = Number(car.airport_pickup_rate) > 0;
+        const hasAirDrop = Number(car.airport_dropoff_rate) > 0;
+        const modeWrap = document.getElementById('bmModePickerWrap');
+        const pickBtn = document.getElementById('bmModePickupBtn');
+        const dropBtn = document.getElementById('bmModeDropoffBtn');
+        if (modeWrap) modeWrap.classList.toggle('hidden', !(hasAirPick || hasAirDrop));
+        if (pickBtn) {
+          pickBtn.classList.toggle('hidden', !hasAirPick);
+          if (hasAirPick) pickBtn.textContent = `Airport Pickup (${fmtGHS(car.airport_pickup_rate)} flat)`;
+        }
+        if (dropBtn) {
+          dropBtn.classList.toggle('hidden', !hasAirDrop);
+          if (hasAirDrop) dropBtn.textContent = `Airport Drop-off (${fmtGHS(car.airport_dropoff_rate)} flat)`;
+        }
+        if ((state.bmMode === 'airport_pickup' && !hasAirPick) || (state.bmMode === 'airport_dropoff' && !hasAirDrop)) {
+          state.bmMode = 'rental';
+        }
+        document.querySelectorAll('.bm-mode-btn').forEach(btn => {
+          const active = btn.dataset.bmmode === state.bmMode;
+          btn.classList.toggle('bg-brand-900', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-brand-900', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-stone-700', !active);
+          btn.classList.toggle('border-stone-200', !active);
+        });
+
+        const isAirportMode = state.bmMode === 'airport_pickup' || state.bmMode === 'airport_dropoff';
+        const airWrap = document.getElementById('bmAirportFieldsWrap');
+        const rScope = document.getElementById('bmRentalScopeWrap');
+        const rDates = document.getElementById('bmRentalDatesWrap');
+        const rHand = document.getElementById('bmRentalHandoverWrap');
+        if (airWrap) airWrap.classList.toggle('hidden', !isAirportMode);
+        if (rScope) rScope.classList.toggle('hidden', isAirportMode);
+        if (rDates) rDates.classList.toggle('hidden', isAirportMode);
+        if (rHand) rHand.classList.toggle('hidden', isAirportMode);
+
+        // Toggle native HTML required flags cleanly so hidden inputs never block submit
+        document.getElementById('bmStartDate').required = !isAirportMode;
+        document.getElementById('bmEndDate').required = !isAirportMode;
+        const trDateReq = document.getElementById('bmTransferDate');
+        const trTimeReq = document.getElementById('bmFlightTime');
+        const trAddrReq = document.getElementById('bmTransferAddress');
+        if (trDateReq) trDateReq.required = isAirportMode;
+        if (trTimeReq) trTimeReq.required = isAirportMode;
+        if (trAddrReq) trAddrReq.required = isAirportMode;
+
         // Pricing calculation purely from owner's rate
-        const rate = getSelectedRate(car);
-        const days = computeDays();
-        const total = rate * days;
-        document.getElementById('bmRateDisplay').textContent = fmtGHS(rate) + '/day';
-        document.getElementById('bmDaysDisplay').textContent = `${days} day${days > 1 ? 's' : ''}`;
-        document.getElementById('bmTotalDisplay').textContent = fmtGHS(total);
+        if (isAirportMode) {
+          const flatRate = state.bmMode === 'airport_pickup' ? Number(car.airport_pickup_rate) : Number(car.airport_dropoff_rate);
+          const noteEl = document.getElementById('bmAirportSummaryNote');
+          if (noteEl) {
+            noteEl.textContent = state.bmMode === 'airport_pickup'
+              ? `Airport Pickup only — flat ${fmtGHS(flatRate)} with driver.`
+              : `Airport Drop-off only — flat ${fmtGHS(flatRate)} with driver.`;
+          }
+          document.getElementById('bmRateDisplay').textContent = fmtGHS(flatRate) + ' flat';
+          document.getElementById('bmDaysDisplay').textContent = state.bmMode === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off';
+          document.getElementById('bmTotalDisplay').textContent = fmtGHS(flatRate);
+        } else {
+          const rate = getSelectedRate(car);
+          const days = computeDays();
+          const total = rate * days;
+          document.getElementById('bmRateDisplay').textContent = fmtGHS(rate) + '/day';
+          document.getElementById('bmDaysDisplay').textContent = `${days} day${days > 1 ? 's' : ''}`;
+          document.getElementById('bmTotalDisplay').textContent = fmtGHS(total);
+        }
       }
 
       function openBookingModal(carId) {
@@ -2206,6 +2361,18 @@
         if (availUntil && defaultEnd > availUntil) defaultEnd = availUntil;
         startInp.value = defaultStart;
         endInp.value = defaultEnd;
+        const trDateInp = document.getElementById('bmTransferDate');
+        if (trDateInp) {
+          trDateInp.min = minPick;
+          if (availUntil) trDateInp.max = availUntil; else trDateInp.removeAttribute('max');
+          trDateInp.value = defaultStart;
+        }
+        const fnInp = document.getElementById('bmFlightNumber');
+        const ftInp = document.getElementById('bmFlightTime');
+        const taInp = document.getElementById('bmTransferAddress');
+        if (fnInp) fnInp.value = '';
+        if (ftInp) ftInp.value = '';
+        if (taInp) taInp.value = '';
 
         state.bmPhotoIdx = 0;
         renderBookingModalGallery();
@@ -2313,15 +2480,28 @@
                   <span class="font-mono text-[11px] font-bold bg-stone-100 px-2 py-0.5 rounded">${escapeHtml(b.plate_number)}</span>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusStyle}">${escapeHtml(statusText)}</span>
                 </div>
-                <p class="text-xs text-stone-600">
-                  <strong>${escapeHtml(b.start_date)}</strong> to <strong>${escapeHtml(b.end_date)}</strong> (${b.total_days} day${b.total_days > 1 ? 's' : ''})
-                  • ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'}
-                  • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}
-                </p>
-                <p class="text-xs text-stone-500 flex items-center gap-1.5">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-800 shrink-0"></i>
-                  ${escapeHtml(handoverLine)}
-                </p>
+                ${b.transfer_type ? `
+                  <p class="text-xs font-semibold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-1 inline-flex flex-wrap items-center gap-1.5">
+                    <span>${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span>
+                    <span>• ${escapeHtml(b.start_date)}</span>
+                    ${b.flight_time ? `<span>at ${escapeHtml(b.flight_time)}</span>` : ''}
+                    ${b.flight_number ? `<span>• Flight ${escapeHtml(b.flight_number)}</span>` : ''}
+                  </p>
+                  <p class="text-xs text-stone-600 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-800 shrink-0"></i>
+                    Town Location: ${escapeHtml(b.transfer_address || b.hub_name || 'Specified with owner')}
+                  </p>
+                ` : `
+                  <p class="text-xs text-stone-600">
+                    <strong>${escapeHtml(b.start_date)}</strong> to <strong>${escapeHtml(b.end_date)}</strong> (${b.total_days} day${b.total_days > 1 ? 's' : ''})
+                    • ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'}
+                    • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}
+                  </p>
+                  <p class="text-xs text-stone-500 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-800 shrink-0"></i>
+                    ${escapeHtml(handoverLine)}
+                  </p>
+                `}
                 <p class="text-xs text-stone-500">
                   Payment: <strong>${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</strong> (at handover) • Renter: ${escapeHtml(b.renter_name)} (${escapeHtml(b.renter_phone)})
                 </p>
@@ -2333,9 +2513,10 @@
                 </div>
                 ${b.status !== 'cancelled' ? `
                   <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5">
-                    <a href="${escapeHtml(buildWhatsAppBookingUrl(b))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap">
-                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Notify Owner
-                    </a>
+                    ${(() => {
+                      const waOwnerUrl = (b.status === 'pending_owner_approval' || b.status === 'confirmed') ? buildWhatsAppBookingUrl(b) : null;
+                      return waOwnerUrl ? `<a href="${escapeHtml(waOwnerUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Owner</a>` : '';
+                    })()}
                     <button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-semibold">Cancel</button>
                   </div>` : ''}
               </div>
@@ -2403,6 +2584,8 @@
             allow_outside_city: row.allow_outside_city !== false,
             available_from: row.available_from || null,
             available_until: row.available_until || null,
+            airport_pickup_rate: (row.airport_pickup_rate != null && row.airport_pickup_rate !== '') ? Number(row.airport_pickup_rate) : null,
+            airport_dropoff_rate: (row.airport_dropoff_rate != null && row.airport_dropoff_rate !== '') ? Number(row.airport_dropoff_rate) : null,
             owner_name: row.profiles?.full_name || 'Verified Owner',
             owner_phone: row.profiles?.phone || '',
             owner_initials: row.profiles?.avatar_initials || 'VO',
@@ -2475,6 +2658,17 @@
         state.city = e.target.value;
         renderCars();
       });
+      const airportPillEl = document.getElementById('airportFilterPill');
+      if (airportPillEl) {
+        airportPillEl.addEventListener('click', () => {
+          state.airportOnlyFilter = !state.airportOnlyFilter;
+          airportPillEl.className = state.airportOnlyFilter
+            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-brand-900 text-white border border-brand-900 flex items-center gap-1.5 shadow-sm'
+            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
+          renderCars();
+        });
+      }
+
       document.getElementById('driverFilter').addEventListener('change', e => {
         state.driverFilter = e.target.value;
         renderCars();
@@ -2483,6 +2677,9 @@
         state.category = 'All';
         state.city = 'All';
         state.driverFilter = 'All';
+        state.airportOnlyFilter = false;
+        const ap = document.getElementById('airportFilterPill');
+        if (ap) ap.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 flex items-center gap-1.5';
         state.search = '';
         document.getElementById('searchInput').value = '';
         document.getElementById('cityFilter').value = 'All';
@@ -2505,6 +2702,13 @@
       });
 
       // Booking modal controls
+      document.querySelectorAll('.bm-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bmMode = btn.dataset.bmmode;
+          updateBookingModalUI();
+        });
+      });
+
       document.getElementById('closeBookingModal').addEventListener('click', closeBookingModal);
       document.getElementById('bookingModal').addEventListener('click', e => {
         if (e.target.id === 'bookingModal') closeBookingModal();
@@ -2589,20 +2793,18 @@
         e.preventDefault();
         const car = state.bookingModalCar;
         if (!car) return;
-        const startVal = document.getElementById('bmStartDate').value;
-        const endVal = document.getElementById('bmEndDate').value;
-        if (endVal < startVal) {
-          showToast('Return date cannot be earlier than pickup date.');
-          return;
-        }
-        if (car.allow_outside_city === false && state.bmScope === 'outside_city') {
-          showToast(`This vehicle is available within ${car.city} only.`);
-          return;
-        }
+        const isAirportMode = state.bmMode === 'airport_pickup' || state.bmMode === 'airport_dropoff';
         const availFrom = car.available_from ? String(car.available_from).slice(0, 10) : '';
         const availUntil = car.available_until ? String(car.available_until).slice(0, 10) : '';
         if (isCarAvailabilityEnded(car)) {
           showToast('This car is no longer available for booking.');
+          return;
+        }
+
+        const startVal = isAirportMode ? document.getElementById('bmTransferDate').value : document.getElementById('bmStartDate').value;
+        const endVal = isAirportMode ? startVal : document.getElementById('bmEndDate').value;
+        if (!startVal || !endVal || endVal < startVal) {
+          showToast('Please choose valid booking date(s).');
           return;
         }
         if (availFrom && startVal < availFrom) {
@@ -2613,14 +2815,44 @@
           showToast(`This car is only available until ${availUntil}.`);
           return;
         }
-        const gpsVal = document.getElementById('bmGpsInput').value.trim().toUpperCase();
-        const hasPinCoords = state.bmPinLat != null && state.bmPinLng != null && !isNaN(state.bmPinLat) && !isNaN(state.bmPinLng);
-        if (state.bmHandover === 'map_pin' && !hasPinCoords && !gpsVal) {
-          showToast('Please tap a spot on the map, use your GPS location, or enter a GhanaPost GPS code.');
-          return;
+
+        let transferType = null;
+        let flightNumber = null;
+        let flightTime = null;
+        let transferAddress = null;
+        let rate = 0;
+        let days = 1;
+        let totalAmount = 0;
+        let gpsVal = '';
+
+        if (isAirportMode) {
+          transferType = state.bmMode;
+          flightTime = document.getElementById('bmFlightTime').value.trim();
+          flightNumber = document.getElementById('bmFlightNumber').value.trim().toUpperCase() || null;
+          transferAddress = document.getElementById('bmTransferAddress').value.trim();
+          if (!flightTime || !transferAddress) {
+            showToast('Please enter the transfer time and town location.');
+            return;
+          }
+          rate = transferType === 'airport_pickup' ? Number(car.airport_pickup_rate) : Number(car.airport_dropoff_rate);
+          days = 1;
+          totalAmount = rate;
+        } else {
+          if (car.allow_outside_city === false && state.bmScope === 'outside_city') {
+            showToast(`This vehicle is available within ${car.city} only.`);
+            return;
+          }
+          gpsVal = document.getElementById('bmGpsInput').value.trim().toUpperCase();
+          const hasPinCoords = state.bmPinLat != null && state.bmPinLng != null && !isNaN(state.bmPinLat) && !isNaN(state.bmPinLng);
+          if (state.bmHandover === 'map_pin' && !hasPinCoords && !gpsVal) {
+            showToast('Please tap a spot on the map, use your GPS location, or enter a GhanaPost GPS code.');
+            return;
+          }
+          rate = getSelectedRate(car);
+          days = computeDays();
+          totalAmount = rate * days;
         }
-        const rate = getSelectedRate(car);
-        const days = computeDays();
+
         const booking = {
           id: 'bk-' + Date.now(),
           car_id: car.id,
@@ -2630,19 +2862,23 @@
           owner_phone: car.owner_phone || '',
           renter_name: document.getElementById('bmRenterName').value.trim(),
           renter_phone: document.getElementById('bmRenterPhone').value.trim(),
-          trip_scope: state.bmScope,
-          driver_option: state.bmDriver,
-          start_date: document.getElementById('bmStartDate').value,
-          end_date: document.getElementById('bmEndDate').value,
+          trip_scope: isAirportMode ? 'local' : state.bmScope,
+          driver_option: isAirportMode ? 'with_driver' : state.bmDriver,
+          start_date: startVal,
+          end_date: endVal,
           total_days: days,
           daily_rate_applied: rate,
-          total_amount_ghs: rate * days,
-          handover_type: state.bmHandover,
-          hub_name: state.bmHandover === 'public_hub' ? document.getElementById('bmHubSelect').value : null,
-          ghanapost_gps: state.bmHandover === 'map_pin' ? (gpsVal || null) : null,
-          map_lat: state.bmPinLat,
-          map_lng: state.bmPinLng,
+          total_amount_ghs: totalAmount,
+          handover_type: isAirportMode ? 'public_hub' : state.bmHandover,
+          hub_name: isAirportMode ? (transferType === 'airport_pickup' ? 'Airport Pickup (Kotoka / Terminal)' : 'Airport Drop-off (Kotoka / Terminal)') : (state.bmHandover === 'public_hub' ? document.getElementById('bmHubSelect').value : null),
+          ghanapost_gps: (!isAirportMode && state.bmHandover === 'map_pin') ? (gpsVal || null) : null,
+          map_lat: isAirportMode ? null : state.bmPinLat,
+          map_lng: isAirportMode ? null : state.bmPinLng,
           payment_method: state.bmPay,
+          transfer_type: transferType,
+          flight_number: flightNumber,
+          flight_time: flightTime,
+          transfer_address: transferAddress,
           status: 'pending_owner_approval',
           created_at: new Date().toISOString()
         };
@@ -2665,7 +2901,11 @@
               ghanapost_gps: booking.ghanapost_gps,
               map_lat: booking.map_lat,
               map_lng: booking.map_lng,
-              payment_method: booking.payment_method
+              payment_method: booking.payment_method,
+              transfer_type: booking.transfer_type,
+              flight_number: booking.flight_number,
+              flight_time: booking.flight_time,
+              transfer_address: booking.transfer_address
             }]);
             if (error) throw error;
           } catch (err) {
@@ -2769,6 +3009,10 @@
         const allowOutsideCity = (document.querySelector('input[name="allowOutsideCity"]:checked')?.value || 'true') === 'true';
         const availFrom = document.getElementById('carAvailFrom').value || null;
         const availUntil = document.getElementById('carAvailUntil').value || null;
+        const airportPickupRaw = document.getElementById('rateAirportPickup').value.trim();
+        const airportDropoffRaw = document.getElementById('rateAirportDropoff').value.trim();
+        const airportPickupRate = airportPickupRaw !== '' && Number(airportPickupRaw) > 0 ? Number(airportPickupRaw) : null;
+        const airportDropoffRate = airportDropoffRaw !== '' && Number(airportDropoffRaw) > 0 ? Number(airportDropoffRaw) : null;
         if (availFrom && availUntil && availUntil < availFrom) {
           errBox.textContent = '"Available Until" cannot be earlier than "Available From".';
           errBox.classList.remove('hidden');
@@ -2816,6 +3060,8 @@
           allow_outside_city: allowOutsideCity,
           available_from: availFrom,
           available_until: availUntil,
+          airport_pickup_rate: airportPickupRate,
+          airport_dropoff_rate: airportDropoffRate,
           rate_local_self_drive: rateLocalSelf,
           rate_local_with_driver: rateLocalDriver,
           rate_outside_self_drive: rateOutsideSelf,
@@ -2908,6 +3154,8 @@
               allow_outside_city: newCar.allow_outside_city,
               available_from: newCar.available_from,
               available_until: newCar.available_until,
+              airport_pickup_rate: newCar.airport_pickup_rate,
+              airport_dropoff_rate: newCar.airport_dropoff_rate,
               rate_local_self_drive: newCar.rate_local_self_drive,
               rate_local_with_driver: newCar.rate_local_with_driver,
               rate_outside_self_drive: newCar.rate_outside_self_drive,
@@ -3499,56 +3747,104 @@
         return email === ADMIN_EMAIL;
       }
 
-      // ---------- WhatsApp Phone Sanitizer & Pre-Filled Booking Alert ----------
+      // ---------- WhatsApp Phone Sanitizer & Pre-Filled Booking Alerts ----------
       function formatGhanaWhatsAppPhone(raw) {
         const digits = String(raw || '').replace(/\D/g, '');
-        if (!digits) return '';
-        if (digits.startsWith('233') && digits.length >= 12) return digits;
+        if (!digits || digits.length < 9 || digits.length > 15) return null;
         if (digits.startsWith('0') && digits.length === 10) return '233' + digits.slice(1);
-        if (digits.length === 9) return '233' + digits;
+        if (digits.length === 9 && !digits.startsWith('0')) return '233' + digits;
         return digits;
       }
 
       function buildWhatsAppBookingUrl(b) {
         const phone = formatGhanaWhatsAppPhone(b.owner_phone || '');
-        const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`;
-        const mapsLink = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
-          ? ` https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
-          : '';
-        const handoverText = b.handover_type === 'public_hub'
-          ? `Safe Public Hub: ${b.hub_name}`
-          : (b.ghanapost_gps
-              ? `GhanaPost GPS: ${b.ghanapost_gps}${mapsLink}`
-              : `Map Pin:${mapsLink || ' Location pinned in RoadGH'}`);
-        const msg = [
-          `Hello ${b.owner_name || 'Owner'}, I just submitted a booking request on RoadGH (roadgh.com):`,
+        if (!phone) return null;
+        const lines = [
+          `RoadGH Booking Alert (roadgh.com)`,
           ``,
-          `Car: ${b.car_title} (${b.plate_number})`,
-          `Dates: ${b.start_date} to ${b.end_date} (${b.total_days} day${b.total_days > 1 ? 's' : ''})`,
-          `Trip: ${tripText}`,
-          `Handover: ${handoverText}`,
-          `Payment: ${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}`,
-          `Total: ${fmtGHS(b.total_amount_ghs)}`,
-          ``,
-          `Renter: ${b.renter_name} (${b.renter_phone})`
-        ].join('\n');
-        return phone
-          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          `Hello ${b.owner_name || 'Owner'}, I just submitted a booking request:`,
+          `Vehicle: ${b.car_title}${b.plate_number ? ' (' + b.plate_number + ')' : ''}`,
+        ];
+        if (b.transfer_type) {
+          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}`);
+          lines.push(`Date: ${b.start_date}${b.flight_time ? ' at ' + b.flight_time : ''}`);
+          if (b.flight_number) lines.push(`Flight: ${b.flight_number}`);
+          lines.push(`Town Location: ${b.transfer_address || b.hub_name || 'Specified in RoadGH'}`);
+        } else {
+          const tripText = `${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`;
+          const mapsLink = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
+            ? ` https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
+            : '';
+          const handoverText = b.handover_type === 'public_hub'
+            ? `Safe Public Hub: ${b.hub_name}`
+            : (b.ghanapost_gps
+                ? `GhanaPost GPS: ${b.ghanapost_gps}${mapsLink}`
+                : `Map Pin:${mapsLink || ' Location pinned in RoadGH'}`);
+          lines.push(`Dates: ${b.start_date} to ${b.end_date} (${b.total_days} day${b.total_days > 1 ? 's' : ''})`);
+          lines.push(`Trip: ${tripText}`);
+          lines.push(`Handover: ${handoverText}`);
+        }
+        lines.push(`Total: ${fmtGHS(b.total_amount_ghs)} (${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'})`);
+        lines.push(`Renter: ${b.renter_name} (${b.renter_phone})`);
+        lines.push(``);
+        lines.push(`Please check RoadGH → My Listings to confirm.`);
+        return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      function buildWhatsAppRenterUrl(b, carTitle, plate) {
+        const phone = formatGhanaWhatsAppPhone(b.renter_phone || '');
+        if (!phone) return null;
+        const lines = [
+          `Hello ${b.renter_name || 'there'}, this is the owner regarding your RoadGH request:`,
+          `Vehicle: ${carTitle}${plate ? ' (' + plate + ')' : ''}`,
+        ];
+        if (b.transfer_type) {
+          lines.push(`Service: ${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}`);
+          lines.push(`Date: ${b.start_date}${b.flight_time ? ' at ' + b.flight_time : ''}`);
+          if (b.flight_number) lines.push(`Flight: ${b.flight_number}`);
+          if (b.transfer_address) lines.push(`Location: ${b.transfer_address}`);
+        } else {
+          lines.push(`Dates: ${b.start_date} to ${b.end_date}`);
+          lines.push(`Trip: ${b.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}`);
+        }
+        lines.push(`Total: ${fmtGHS(b.total_amount_ghs)}`);
+        lines.push(``);
+        lines.push(`I'm reaching out to confirm pickup details and availability.`);
+        return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
       }
 
       function openBookingConfirmModal(booking) {
         document.getElementById('bcSummaryText').textContent =
           `${booking.car_title} (${booking.plate_number}) • ${fmtGHS(booking.total_amount_ghs)}`;
-        const handoverLine = booking.handover_type === 'public_hub'
-          ? `Hub: ${booking.hub_name}`
-          : (booking.ghanapost_gps ? `GPS: ${booking.ghanapost_gps}` : `Pinned on map (${Number(booking.map_lat).toFixed(4)}, ${Number(booking.map_lng).toFixed(4)})`);
-        document.getElementById('bcDetailsBox').innerHTML =
-          `<div><strong>Dates:</strong> ${escapeHtml(booking.start_date)} to ${escapeHtml(booking.end_date)} (${booking.total_days} day${booking.total_days > 1 ? 's' : ''})</div>` +
-          `<div><strong>Trip:</strong> ${booking.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${booking.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}</div>` +
-          `<div><strong>Handover:</strong> ${escapeHtml(handoverLine)}</div>` +
-          `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
-        document.getElementById('bcWhatsAppBtn').href = buildWhatsAppBookingUrl(booking);
+        const detailsEl = document.getElementById('bcDetailsBox');
+        if (booking.transfer_type) {
+          detailsEl.innerHTML =
+            `<div><strong>Service:</strong> ${booking.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</div>` +
+            `<div><strong>Date &amp; Time:</strong> ${escapeHtml(booking.start_date)}${booking.flight_time ? ' at ' + escapeHtml(booking.flight_time) : ''}</div>` +
+            (booking.flight_number ? `<div><strong>Flight:</strong> ${escapeHtml(booking.flight_number)}</div>` : '') +
+            `<div><strong>Town Location:</strong> ${escapeHtml(booking.transfer_address || booking.hub_name || '')}</div>` +
+            `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
+        } else {
+          const handoverLine = booking.handover_type === 'public_hub'
+            ? `Hub: ${booking.hub_name}`
+            : (booking.ghanapost_gps ? `GPS: ${booking.ghanapost_gps}` : `Pinned on map (${Number(booking.map_lat).toFixed(4)}, ${Number(booking.map_lng).toFixed(4)})`);
+          detailsEl.innerHTML =
+            `<div><strong>Dates:</strong> ${escapeHtml(booking.start_date)} to ${escapeHtml(booking.end_date)} (${booking.total_days} day${booking.total_days > 1 ? 's' : ''})</div>` +
+            `<div><strong>Trip:</strong> ${booking.trip_scope === 'local' ? 'Local (In City)' : 'Outside City'} • ${booking.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'}</div>` +
+            `<div><strong>Handover:</strong> ${escapeHtml(handoverLine)}</div>` +
+            `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
+        }
+        const waBtn = document.getElementById('bcWhatsAppBtn');
+        const waUrl = buildWhatsAppBookingUrl(booking);
+        if (waUrl) {
+          waBtn.href = waUrl;
+          waBtn.classList.remove('hidden');
+          waBtn.classList.add('flex');
+        } else {
+          waBtn.href = '#';
+          waBtn.classList.add('hidden');
+          waBtn.classList.remove('flex');
+        }
         const m = document.getElementById('bookingConfirmModal');
         m.classList.remove('hidden');
         m.classList.add('flex');
@@ -3710,7 +4006,7 @@
               return `<tr>
                 <td class="px-4 py-2.5"><div class="font-semibold text-brand-950">${escapeHtml(title)}</div><div class="font-mono text-[10px] text-stone-500">${escapeHtml(plate)}</div></td>
                 <td class="px-4 py-2.5"><div>${escapeHtml(b.renter_name)}</div><div class="text-[10px] text-stone-500">${escapeHtml(b.renter_phone)}</div></td>
-                <td class="px-4 py-2.5 text-stone-600">${escapeHtml(b.start_date)}<br/><span class="text-[10px]">${escapeHtml(b.end_date)}</span></td>
+                <td class="px-4 py-2.5 text-stone-600">${b.transfer_type ? `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px] mb-0.5">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span><br/>${escapeHtml(b.start_date)}${b.flight_time ? ' · ' + escapeHtml(b.flight_time) : ''}${b.flight_number ? `<br/><span class="text-[10px] font-semibold">Flight ${escapeHtml(b.flight_number)}</span>` : ''}` : `${escapeHtml(b.start_date)}<br/><span class="text-[10px]">${escapeHtml(b.end_date)}</span>`}</td>
                 <td class="px-4 py-2.5 text-right font-bold text-brand-950">${fmtGHS(b.total_amount_ghs)}</td>
               </tr>`;
             }).join('')
@@ -4099,22 +4395,28 @@
             const mapsUrl = (b.handover_type === 'map_pin' && b.map_lat && b.map_lng)
               ? `https://maps.google.com/?q=${Number(b.map_lat).toFixed(5)},${Number(b.map_lng).toFixed(5)}`
               : '';
+            const waRenterUrl = buildWhatsAppRenterUrl(b, title, plate);
             return `<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-bold text-brand-950 text-sm">${escapeHtml(title)}</span>
                   <span class="font-mono text-[10px] bg-stone-100 px-1.5 py-0.5 rounded">${escapeHtml(plate)}</span>
+                  ${b.transfer_type ? `<span class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 font-bold text-[10px]">${b.transfer_type === 'airport_pickup' ? 'Airport Pickup' : 'Airport Drop-off'}</span>` : ''}
                 </div>
-                <p class="text-xs text-stone-600">Renter: <strong>${escapeHtml(b.renter_name)}</strong> (${escapeHtml(b.renter_phone)}) • ${escapeHtml(b.start_date)} to ${escapeHtml(b.end_date)}</p>
+                <p class="text-xs text-stone-600">Renter: <strong>${escapeHtml(b.renter_name)}</strong> (${escapeHtml(b.renter_phone)}) • ${b.transfer_type ? `${escapeHtml(b.start_date)}${b.flight_time ? ' at ' + escapeHtml(b.flight_time) : ''}${b.flight_number ? ' • Flight ' + escapeHtml(b.flight_number) : ''}` : `${escapeHtml(b.start_date)} to ${escapeHtml(b.end_date)}`}</p>
                 <p class="text-xs text-stone-500">
-                  ${b.trip_scope === 'local' ? 'Local' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'} •
-                  ${b.handover_type === 'public_hub' ? escapeHtml(b.hub_name || 'Safe Hub') : `GPS: ${escapeHtml(b.ghanapost_gps || 'Pin')}`}
+                  ${b.transfer_type
+                    ? `Location: ${escapeHtml(b.transfer_address || b.hub_name || 'Specified in RoadGH')}`
+                    : `${b.trip_scope === 'local' ? 'Local' : 'Outside City'} • ${b.driver_option === 'self_drive' ? 'Self-Drive' : 'With Driver'} • ${b.handover_type === 'public_hub' ? escapeHtml(b.hub_name || 'Safe Hub') : `GPS: ${escapeHtml(b.ghanapost_gps || 'Pin')}`}`}
                   ${mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="ml-1.5 font-semibold text-brand-800 hover:underline">Open Map</a>` : ''}
                 </p>
               </div>
-              <div class="text-left sm:text-right shrink-0">
-                <p class="text-lg font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
-                <p class="text-[11px] font-semibold text-stone-500">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                <div class="text-left sm:text-right">
+                  <p class="text-lg font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
+                  <p class="text-[11px] font-semibold text-stone-500">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
+                </div>
+                ${waRenterUrl ? `<a href="${escapeHtml(waRenterUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Renter</a>` : ''}
               </div>
             </div>`;
           }).join('');
@@ -4173,6 +4475,8 @@
         if (epRadio) epRadio.checked = true;
         document.getElementById('epAvailFrom').value = car.available_from ? String(car.available_from).slice(0, 10) : '';
         document.getElementById('epAvailUntil').value = car.available_until ? String(car.available_until).slice(0, 10) : '';
+        document.getElementById('epAirportPickup').value = car.airport_pickup_rate != null ? car.airport_pickup_rate : '';
+        document.getElementById('epAirportDropoff').value = car.airport_dropoff_rate != null ? car.airport_dropoff_rate : '';
 
         const driverOnly = !car.self_drive_allowed;
         document.getElementById('epDriverOnly').checked = driverOnly;
@@ -4295,6 +4599,10 @@
         const allowOutside = (document.querySelector('input[name="epAllowOutsideCity"]:checked')?.value || 'true') === 'true';
         const availFrom = document.getElementById('epAvailFrom').value || null;
         const availUntil = document.getElementById('epAvailUntil').value || null;
+        const epAirPickRaw = document.getElementById('epAirportPickup').value.trim();
+        const epAirDropRaw = document.getElementById('epAirportDropoff').value.trim();
+        const epAirportPickup = epAirPickRaw !== '' && Number(epAirPickRaw) > 0 ? Number(epAirPickRaw) : null;
+        const epAirportDropoff = epAirDropRaw !== '' && Number(epAirDropRaw) > 0 ? Number(epAirDropRaw) : null;
         if (availFrom && availUntil && availUntil < availFrom) {
           showToast('"Available Until" cannot be earlier than "Available From".');
           return;
@@ -4316,6 +4624,8 @@
           allow_outside_city: allowOutside,
           available_from: availFrom,
           available_until: availUntil,
+          airport_pickup_rate: epAirportPickup,
+          airport_dropoff_rate: epAirportDropoff,
           rate_local_self_drive: driverOnly ? null : Number(document.getElementById('epLocalSelf').value || 0),
           rate_local_with_driver: Number(document.getElementById('epLocalDriver').value || 0),
           rate_outside_self_drive: (!allowOutside || driverOnly) ? null : Number(document.getElementById('epOutsideSelf').value || 0),
