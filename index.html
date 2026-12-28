@@ -538,6 +538,40 @@
             </div>
             <p class="text-xs text-stone-500 mt-3">No platform-mandated prices. Owners set their own daily rates for local and outside-city trips.</p>
 
+            <!-- Service Area Restriction -->
+            <div class="mt-4 p-4 rounded-xl border border-stone-200 bg-stone-50/70">
+              <p class="text-xs font-bold text-stone-800 mb-2">Where can this car travel?</p>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-brand-200 bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+                  <input type="radio" name="allowOutsideCity" value="true" checked class="mt-0.5 text-brand-900 focus:ring-brand-700" />
+                  <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local &amp; Outside City allowed</strong><span class="text-stone-500">Renters can book in-city and inter-city trips.</span></span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-white cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+                  <input type="radio" name="allowOutsideCity" value="false" class="mt-0.5 text-brand-900 focus:ring-brand-700" />
+                  <span class="text-xs leading-snug"><strong class="text-brand-950 block">Local only (within city only)</strong><span class="text-stone-500">Outside City trips disabled for renters.</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Optional Availability Window -->
+            <div class="mt-4 p-4 rounded-xl border border-stone-200 bg-stone-50/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="text-xs font-bold text-stone-800">Availability Window (Optional)</p>
+                <span class="text-[11px] font-medium text-stone-500">Leave blank to stay listed continuously</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-700 mb-1" for="carAvailFrom">Available From</label>
+                  <input id="carAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-700 mb-1" for="carAvailUntil">Available Until</label>
+                  <input id="carAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 bg-white focus:border-brand-700 focus:outline-none" />
+                </div>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-1.5">Optional. Leave blank to keep your car listed continuously, or set dates to auto-hide it from the main page once the period ends.</p>
+            </div>
+
             <div class="grid sm:grid-cols-2 gap-4 mt-4">
               <div id="wrapLocalSelf" class="p-4 rounded-xl border border-stone-200 bg-stone-50/70">
                 <label class="block text-xs font-bold text-stone-800 mb-1" for="rateLocalSelf">Local (Accra/Kumasi) — Self-Drive</label>
@@ -563,7 +597,7 @@
                 </div>
                 <p class="text-[11px] text-stone-500 mt-1">Inter-city trips (e.g. Cape Coast, Kumasi)</p>
               </div>
-              <div class="p-4 rounded-xl border border-brand-200 bg-brand-50/60">
+              <div id="wrapOutsideDriver" class="p-4 rounded-xl border border-brand-200 bg-brand-50/60">
                 <label class="block text-xs font-bold text-brand-950 mb-1" for="rateOutsideDriver">Outside City — With Driver *</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">GH₵</span>
@@ -976,12 +1010,13 @@
               <div class="flex items-center justify-between"><span class="text-stone-500">Self</span><span id="bmRateLocalSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-stone-500">Driver</span><span id="bmRateLocalDriver" class="font-bold text-brand-950"></span></div>
             </div>
-            <div class="rounded-lg bg-white border border-stone-200/80 p-2">
+            <div id="bmRateBoxOutside" class="rounded-lg bg-white border border-stone-200/80 p-2">
               <p class="text-[10px] uppercase tracking-wider font-semibold text-stone-500 mb-1">Outside City</p>
               <div class="flex items-center justify-between"><span class="text-stone-500">Self</span><span id="bmRateOutsideSelf" class="font-bold text-brand-950"></span></div>
               <div class="flex items-center justify-between mt-0.5"><span class="text-stone-500">Driver</span><span id="bmRateOutsideDriver" class="font-bold text-brand-950"></span></div>
             </div>
           </div>
+          <div id="bmMetaBadges" class="hidden flex flex-wrap gap-1.5 mt-2"></div>
           <p id="bmCarNotes" class="hidden text-xs text-stone-600 mt-2 pt-2 border-t border-stone-200/80 leading-relaxed"></p>
         </div>
 
@@ -991,8 +1026,9 @@
             <label class="block text-xs font-bold text-stone-700 mb-1.5">Trip Scope</label>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-scope="local" class="scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">Local (City)</button>
-              <button type="button" data-scope="outside_city" class="scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">Outside City</button>
+              <button type="button" data-scope="outside_city" id="bmOutsideCityBtn" class="scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">Outside City</button>
             </div>
+            <p id="bmScopeNote" class="text-[11px] text-amber-700 mt-1 hidden"></p>
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1.5">Driver Option</label>
@@ -1458,6 +1494,40 @@
           <textarea id="epNotes" rows="2" placeholder="Optional details about fuel type, pickup notes, Bluetooth/rear camera, etc." class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none"></textarea>
         </div>
 
+        <!-- Service Area Restriction -->
+        <div class="space-y-2 pt-2 border-t border-stone-100">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Service Area</h4>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="epAllowOutsideCity" value="true" checked class="text-brand-900 focus:ring-brand-700" />
+              <span class="text-xs font-bold text-brand-950">Local &amp; Outside City allowed</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50/60 cursor-pointer has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="epAllowOutsideCity" value="false" class="text-brand-900 focus:ring-brand-700" />
+              <span class="text-xs font-bold text-brand-950">Local only (within city only)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Optional Availability Window -->
+        <div class="space-y-2 pt-2 border-t border-stone-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-950">Availability Window (Optional)</h4>
+            <button type="button" id="epClearAvailDatesBtn" class="text-[11px] font-semibold text-brand-800 hover:underline">Clear dates</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epAvailFrom">Available From</label>
+              <input id="epAvailFrom" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epAvailUntil">Available Until</label>
+              <input id="epAvailUntil" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
+            </div>
+          </div>
+          <p class="text-[11px] text-stone-500">Optional. Leave blank to keep your car listed continuously, or set dates to auto-hide it from the main page once the period ends.</p>
+        </div>
+
         <!-- 4 Custom Daily Rates -->
         <div class="space-y-2.5 pt-2 border-t border-stone-100">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1476,11 +1546,11 @@
               <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epLocalDriver">Local w/ Driver (GH₵) *</label>
               <input id="epLocalDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
-            <div>
+            <div id="epWrapOutsideSelf">
               <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epOutsideSelf">Outside Self-Drive (GH₵)</label>
               <input id="epOutsideSelf" type="number" min="1" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
-            <div>
+            <div id="epWrapOutsideDriver">
               <label class="block text-[11px] font-bold text-stone-700 mb-1" for="epOutsideDriver">Outside w/ Driver (GH₵) *</label>
               <input id="epOutsideDriver" type="number" min="1" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 focus:border-brand-700 focus:outline-none" />
             </div>
@@ -1903,6 +1973,35 @@
       }
 
       // ---------- Formatting Helpers ----------
+      function getTodayAccraISO() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Africa/Accra',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      function isCarAvailabilityEnded(car) {
+        if (!car || !car.available_until) return false;
+        const untilStr = String(car.available_until).slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(untilStr)) return false;
+        return untilStr < getTodayAccraISO();
+      }
+
+      function formatAvailabilityWindow(car) {
+        const from = car && car.available_from ? String(car.available_from).slice(0, 10) : '';
+        const until = car && car.available_until ? String(car.available_until).slice(0, 10) : '';
+        if (from && until) return `${from} to ${until}`;
+        if (from) return `From ${from}`;
+        if (until) return `Until ${until}`;
+        return '';
+      }
+
       function fmtGHS(num) {
         if (num == null || isNaN(Number(num))) return '—';
         return 'GH₵ ' + Number(num).toLocaleString('en-GH', { maximumFractionDigits: 0 });
@@ -1982,6 +2081,7 @@
         const q = state.search.trim().toLowerCase();
         return state.cars.filter(c => {
           if (c.is_available === false) return false;
+          if (isCarAvailabilityEnded(c)) return false;
           if (state.category !== 'All' && c.category !== state.category) return false;
           if (state.city !== 'All' && c.city !== state.city) return false;
           if (state.driverFilter === 'self' && !c.self_drive_allowed) return false;
@@ -1995,8 +2095,9 @@
       }
 
       function updateCategoryCounts() {
-        const counts = { All: state.cars.length, SUV: 0, 'Saloon Car': 0, 'Pickup Truck': 0 };
-        state.cars.forEach(c => {
+        const visibleCars = state.cars.filter(c => c.is_available !== false && !isCarAvailabilityEnded(c));
+        const counts = { All: visibleCars.length, SUV: 0, 'Saloon Car': 0, 'Pickup Truck': 0 };
+        visibleCars.forEach(c => {
           if (counts[c.category] != null) counts[c.category]++;
         });
         Object.keys(counts).forEach(k => {
@@ -2058,11 +2159,12 @@
               </div>`
             : `<div class="car-stage px-3 pt-3 pb-1 flex items-center justify-center aspect-[16/10] sm:h-44 sm:aspect-auto overflow-hidden">${renderCarSvg(car.category, car.colorHex)}</div>`;
 
+          const allowOutside = car.allow_outside_city !== false;
           const candidateRates = [
             car.self_drive_allowed ? Number(car.rate_local_self_drive) : 0,
             Number(car.rate_local_with_driver),
-            car.self_drive_allowed ? Number(car.rate_outside_self_drive) : 0,
-            Number(car.rate_outside_with_driver),
+            (allowOutside && car.self_drive_allowed) ? Number(car.rate_outside_self_drive) : 0,
+            allowOutside ? Number(car.rate_outside_with_driver) : 0,
           ].filter(v => Number.isFinite(v) && v > 0);
           const minRate = candidateRates.length ? Math.min(...candidateRates) : 0;
           const transLabel = car.transmission || 'Automatic';
@@ -2073,11 +2175,12 @@
               <!-- Compact Photo Gallery -->
               <div class="relative border-b border-stone-100">
                 ${mediaHtml}
-                <div class="absolute top-2.5 left-2.5">
+                <div class="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-sm">
                     <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5L4.8 9L10 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     Verified
                   </span>
+                  ${!allowOutside ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-900/90 text-white shadow-sm">Within ${escapeHtml(car.city)} only</span>` : ''}
                 </div>
                 ${car.is_demo_pending ? `<div class="absolute bottom-2 left-2.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gold-500 text-white">Pending Review</span></div>` : ''}
               </div>
@@ -2131,8 +2234,26 @@
         const car = state.bookingModalCar;
         if (!car) return;
 
-        // Scope buttons
+        // Scope buttons (respect Local-only restriction)
+        const allowOutside = car.allow_outside_city !== false;
+        const outsideBtn = document.getElementById('bmOutsideCityBtn');
+        const scopeNote = document.getElementById('bmScopeNote');
+        if (!allowOutside) {
+          state.bmScope = 'local';
+          if (outsideBtn) {
+            outsideBtn.disabled = true;
+            outsideBtn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed line-through';
+          }
+          if (scopeNote) {
+            scopeNote.textContent = `Within ${car.city} only — owner does not allow outside-city trips.`;
+            scopeNote.classList.remove('hidden');
+          }
+        } else {
+          if (outsideBtn) outsideBtn.disabled = false;
+          if (scopeNote) scopeNote.classList.add('hidden');
+        }
         document.querySelectorAll('.scope-btn').forEach(btn => {
+          if (btn.disabled) return;
           const active = btn.dataset.scope === state.bmScope;
           btn.className = 'scope-btn py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ' +
             (active ? 'bg-brand-900 text-white border-brand-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50');
@@ -2197,10 +2318,32 @@
 
         const tomorrow = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
-        const returnDay = new Date();
-        returnDay.setDate(returnDay.getDate() + 3);
-        document.getElementById('bmStartDate').value = formatISO(tomorrow);
-        document.getElementById('bmEndDate').value = formatISO(returnDay);
+        const todayAccra = getTodayAccraISO();
+        const availFrom = car.available_from ? String(car.available_from).slice(0, 10) : '';
+        const availUntil = car.available_until ? String(car.available_until).slice(0, 10) : '';
+        const minPick = (availFrom && availFrom > todayAccra) ? availFrom : todayAccra;
+
+        const startInp = document.getElementById('bmStartDate');
+        const endInp = document.getElementById('bmEndDate');
+        startInp.min = minPick;
+        endInp.min = minPick;
+        if (availUntil) {
+          startInp.max = availUntil;
+          endInp.max = availUntil;
+        } else {
+          startInp.removeAttribute('max');
+          endInp.removeAttribute('max');
+        }
+
+        let defaultStart = formatISO(tomorrow);
+        if (defaultStart < minPick) defaultStart = minPick;
+        if (availUntil && defaultStart > availUntil) defaultStart = availUntil;
+        const defaultEndDate = new Date(defaultStart + 'T00:00:00');
+        defaultEndDate.setDate(defaultEndDate.getDate() + 2);
+        let defaultEnd = formatISO(defaultEndDate);
+        if (availUntil && defaultEnd > availUntil) defaultEnd = availUntil;
+        startInp.value = defaultStart;
+        endInp.value = defaultEnd;
 
         state.bmPhotoIdx = 0;
         renderBookingModalGallery();
@@ -2214,8 +2357,30 @@
         const carNotesEl = document.getElementById('bmCarNotes');
         if (localSelfEl) localSelfEl.innerHTML = (car.self_drive_allowed && car.rate_local_self_drive) ? escapeHtml(fmtGHS(car.rate_local_self_drive)) : '<span class="text-[10px] font-semibold text-amber-700">Driver Only</span>';
         if (localDriverEl) localDriverEl.textContent = fmtGHS(car.rate_local_with_driver);
-        if (outsideSelfEl) outsideSelfEl.innerHTML = (car.self_drive_allowed && car.rate_outside_self_drive) ? escapeHtml(fmtGHS(car.rate_outside_self_drive)) : '<span class="text-[10px] font-semibold text-stone-400">N/A</span>';
-        if (outsideDriverEl) outsideDriverEl.textContent = fmtGHS(car.rate_outside_with_driver);
+        const allowOutsideModal = car.allow_outside_city !== false;
+        const outBoxEl = document.getElementById('bmRateBoxOutside');
+        if (outBoxEl) outBoxEl.classList.toggle('hidden', !allowOutsideModal);
+        if (outsideSelfEl) outsideSelfEl.innerHTML = (allowOutsideModal && car.self_drive_allowed && car.rate_outside_self_drive) ? escapeHtml(fmtGHS(car.rate_outside_self_drive)) : '<span class="text-[10px] font-semibold text-stone-400">N/A</span>';
+        if (outsideDriverEl) outsideDriverEl.textContent = allowOutsideModal ? fmtGHS(car.rate_outside_with_driver) : 'N/A';
+
+        const metaBadgesEl = document.getElementById('bmMetaBadges');
+        if (metaBadgesEl) {
+          const badges = [];
+          if (!allowOutsideModal) {
+            badges.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-900 text-white">Within ${escapeHtml(car.city)} only</span>`);
+          }
+          const winText = formatAvailabilityWindow(car);
+          if (winText) {
+            badges.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-100 text-brand-950 border border-gold-400/50">Available: ${escapeHtml(winText)}</span>`);
+          }
+          if (badges.length) {
+            metaBadgesEl.innerHTML = badges.join('');
+            metaBadgesEl.classList.remove('hidden');
+          } else {
+            metaBadgesEl.innerHTML = '';
+            metaBadgesEl.classList.add('hidden');
+          }
+        }
         if (quickMetaEl) quickMetaEl.textContent = `${car.city}${car.neighborhood ? ', ' + car.neighborhood : ''} • ${car.seats || 5} seats • ${car.transmission || 'Auto'}`;
         const notesText = (car.description || car.notes || '').trim();
         if (carNotesEl) {
@@ -2389,6 +2554,9 @@
             photo_url: row.photo_url,
             photo_urls: Array.isArray(row.photo_urls) ? row.photo_urls : (typeof row.photo_urls === 'string' && row.photo_urls.trim().startsWith('[') ? (() => { try { return JSON.parse(row.photo_urls); } catch (_) { return []; } })() : []),
             is_available: row.is_available !== false,
+            allow_outside_city: row.allow_outside_city !== false,
+            available_from: row.available_from || null,
+            available_until: row.available_until || null,
             owner_name: row.profiles?.full_name || 'Verified Owner',
             owner_phone: row.profiles?.phone || '',
             owner_initials: row.profiles?.avatar_initials || 'VO',
@@ -2575,6 +2743,30 @@
         e.preventDefault();
         const car = state.bookingModalCar;
         if (!car) return;
+        const startVal = document.getElementById('bmStartDate').value;
+        const endVal = document.getElementById('bmEndDate').value;
+        if (endVal < startVal) {
+          showToast('Return date cannot be earlier than pickup date.');
+          return;
+        }
+        if (car.allow_outside_city === false && state.bmScope === 'outside_city') {
+          showToast(`This vehicle is available within ${car.city} only.`);
+          return;
+        }
+        const availFrom = car.available_from ? String(car.available_from).slice(0, 10) : '';
+        const availUntil = car.available_until ? String(car.available_until).slice(0, 10) : '';
+        if (isCarAvailabilityEnded(car)) {
+          showToast('This car is no longer available for booking.');
+          return;
+        }
+        if (availFrom && startVal < availFrom) {
+          showToast(`This car is only available starting ${availFrom}.`);
+          return;
+        }
+        if (availUntil && endVal > availUntil) {
+          showToast(`This car is only available until ${availUntil}.`);
+          return;
+        }
         const gpsVal = document.getElementById('bmGpsInput').value.trim().toUpperCase();
         const hasPinCoords = state.bmPinLat != null && state.bmPinLng != null && !isNaN(state.bmPinLat) && !isNaN(state.bmPinLng);
         if (state.bmHandover === 'map_pin' && !hasPinCoords && !gpsVal) {
@@ -2680,6 +2872,33 @@
           inp.disabled = onlyDriver;
           if (onlyDriver) inp.value = '';
         });
+        syncListCarRateStates();
+      });
+
+      function syncListCarRateStates() {
+        const onlyDriver = document.getElementById('driverOnlyToggle').checked;
+        const allowOutside = (document.querySelector('input[name="allowOutsideCity"]:checked')?.value || 'true') === 'true';
+
+        const ls = document.getElementById('rateLocalSelf');
+        const osInp = document.getElementById('rateOutsideSelf');
+        const odInp = document.getElementById('rateOutsideDriver');
+
+        document.getElementById('wrapLocalSelf').classList.toggle('opacity-40', onlyDriver);
+        ls.disabled = onlyDriver;
+        if (onlyDriver) ls.value = '';
+
+        document.getElementById('wrapOutsideSelf').classList.toggle('opacity-40', onlyDriver || !allowOutside);
+        document.getElementById('wrapOutsideSelf').classList.toggle('hidden', !allowOutside);
+        osInp.disabled = onlyDriver || !allowOutside;
+        if (onlyDriver || !allowOutside) osInp.value = '';
+
+        document.getElementById('wrapOutsideDriver').classList.toggle('hidden', !allowOutside);
+        odInp.disabled = !allowOutside;
+        odInp.required = allowOutside;
+        if (!allowOutside) odInp.value = '';
+      }
+      document.querySelectorAll('input[name="allowOutsideCity"]').forEach(r => {
+        r.addEventListener('change', syncListCarRateStates);
       });
 
       // Submit List Your Car
@@ -2701,13 +2920,32 @@
         }
 
         const driverOnly = document.getElementById('driverOnlyToggle').checked;
-        const rateLocalSelf = driverOnly ? null : Number(document.getElementById('rateLocalSelf').value || 0);
-        const rateOutsideSelf = driverOnly ? null : Number(document.getElementById('rateOutsideSelf').value || 0);
-        const rateLocalDriver = Number(document.getElementById('rateLocalDriver').value || 0);
-        const rateOutsideDriver = Number(document.getElementById('rateOutsideDriver').value || 0);
+        const allowOutsideCity = (document.querySelector('input[name="allowOutsideCity"]:checked')?.value || 'true') === 'true';
+        const availFrom = document.getElementById('carAvailFrom').value || null;
+        const availUntil = document.getElementById('carAvailUntil').value || null;
+        if (availFrom && availUntil && availUntil < availFrom) {
+          errBox.textContent = '"Available Until" cannot be earlier than "Available From".';
+          errBox.classList.remove('hidden');
+          return;
+        }
 
-        if (!driverOnly && (!rateLocalSelf || !rateOutsideSelf)) {
-          errBox.textContent = 'Enter both Local and Outside City Self-Drive rates, or toggle "With Driver Only".';
+        const rateLocalSelf = driverOnly ? null : Number(document.getElementById('rateLocalSelf').value || 0);
+        const rateOutsideSelf = (!allowOutsideCity || driverOnly) ? null : Number(document.getElementById('rateOutsideSelf').value || 0);
+        const rateLocalDriver = Number(document.getElementById('rateLocalDriver').value || 0);
+        const rateOutsideDriver = allowOutsideCity ? Number(document.getElementById('rateOutsideDriver').value || 0) : null;
+
+        if (!driverOnly && !rateLocalSelf) {
+          errBox.textContent = 'Enter a Local Self-Drive rate, or toggle "With Driver Only".';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (allowOutsideCity && !driverOnly && !rateOutsideSelf) {
+          errBox.textContent = 'Enter an Outside City Self-Drive rate, choose "Local only", or toggle "With Driver Only".';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (allowOutsideCity && !rateOutsideDriver) {
+          errBox.textContent = 'Enter an Outside City With Driver rate, or choose "Local only (within city only)".';
           errBox.classList.remove('hidden');
           return;
         }
@@ -2729,6 +2967,9 @@
           seats: Number(document.getElementById('carSeats').value),
           has_working_ac: true,
           self_drive_allowed: !driverOnly,
+          allow_outside_city: allowOutsideCity,
+          available_from: availFrom,
+          available_until: availUntil,
           rate_local_self_drive: rateLocalSelf,
           rate_local_with_driver: rateLocalDriver,
           rate_outside_self_drive: rateOutsideSelf,
@@ -2818,6 +3059,9 @@
               seats: newCar.seats,
               has_working_ac: true,
               self_drive_allowed: newCar.self_drive_allowed,
+              allow_outside_city: newCar.allow_outside_city,
+              available_from: newCar.available_from,
+              available_until: newCar.available_until,
               rate_local_self_drive: newCar.rate_local_self_drive,
               rate_local_with_driver: newCar.rate_local_with_driver,
               rate_outside_self_drive: newCar.rate_outside_self_drive,
@@ -3634,6 +3878,8 @@
                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isVerified ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
                       ${isVerified ? 'Live Verified' : 'Pending Review'}
                     </span>
+                    ${isCarAvailabilityEnded(car) ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Availability Ended</span>` : ''}
+                    ${car.allow_outside_city === false ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-900 border border-brand-200">Within ${escapeHtml(car.city)} only</span>` : ''}
                   </div>
                   <p class="text-xs text-stone-600">
                     ${escapeHtml(car.category)} • ${escapeHtml(car.color)} • ${escapeHtml(car.city)}${car.neighborhood ? ', ' + escapeHtml(car.neighborhood) : ''} • Owner: <strong>${escapeHtml(ownerName)}</strong>${ownerPhone ? ' (' + escapeHtml(ownerPhone) + ')' : ''}
@@ -4002,8 +4248,8 @@
       function renderOwnerListings() {
         const cars = state.ownerCars || [];
         const inc = state.ownerIncoming || [];
-        const liveCount = cars.filter(c => c.is_verified && c.is_available !== false).length;
-        const pausedCount = cars.filter(c => !c.is_verified || c.is_available === false).length;
+        const liveCount = cars.filter(c => c.is_verified && c.is_available !== false && !isCarAvailabilityEnded(c)).length;
+        const pausedCount = cars.filter(c => !c.is_verified || c.is_available === false || isCarAvailabilityEnded(c)).length;
 
         document.getElementById('ownerStatTotal').textContent = cars.length;
         document.getElementById('ownerStatLive').textContent = liveCount;
@@ -4022,11 +4268,16 @@
             const photos = getCarPhotos(car);
             const isVerified = Boolean(car.is_verified);
             const isAvail = car.is_available !== false;
+            const availEnded = isCarAvailabilityEnded(car);
+            const allowOutside = car.allow_outside_city !== false;
+            const availWin = formatAvailabilityWindow(car);
             const statusPill = !isVerified
               ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Pending Review</span>'
-              : (isAvail
-                  ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Live &amp; Verified</span>'
-                  : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-700">Paused / Booked</span>');
+              : (availEnded
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Availability Ended</span>'
+                  : (isAvail
+                      ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Live &amp; Verified</span>'
+                      : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-700">Paused / Booked</span>'));
             const thumb = photos.length
               ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(car.make)}" class="w-full sm:w-40 h-28 rounded-xl object-cover border border-stone-200 shrink-0" />`
               : `<div class="w-full sm:w-40 h-28 rounded-xl car-stage flex items-center justify-center shrink-0 px-2">${renderCarSvg(car.category, car.colorHex)}</div>`;
@@ -4039,12 +4290,15 @@
                   <span class="font-mono text-[11px] font-bold bg-stone-100 px-2 py-0.5 rounded">${escapeHtml(car.plate_number)}</span>
                   ${statusPill}
                 </div>
-                <p class="text-xs text-stone-500">${escapeHtml(car.category)} • ${escapeHtml(car.city)} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
+                <p class="text-xs text-stone-500">${escapeHtml(car.category)} • ${escapeHtml(car.city)}${!allowOutside ? ` • <strong class="text-brand-900">Within ${escapeHtml(car.city)} only</strong>` : ''}${availWin ? ` • Window: ${escapeHtml(availWin)}` : ''} • ${photos.length} photo${photos.length === 1 ? '' : 's'}</p>
+                ${availEnded ? `<p class="text-[11px] font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Hidden from renters. Update dates to put it back on the main page for rent (and Ride Share when launched).</p>` : ''}
                 <div class="flex flex-wrap gap-2 text-[11px]">
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_local_self_drive) : 'Driver Only'}</strong></span>
                   <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Local w/ Driver: <strong>${fmtGHS(car.rate_local_with_driver)}</strong></span>
-                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
-                  <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
+                  ${allowOutside
+                    ? `<span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside Self: <strong>${car.self_drive_allowed ? fmtGHS(car.rate_outside_self_drive) : 'N/A'}</strong></span>
+                       <span class="px-2 py-1 rounded-lg bg-stone-50 border border-stone-200">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>`
+                    : `<span class="px-2 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 font-semibold">Local only (no outside-city trips)</span>`}
                 </div>
               </div>
               <div class="flex lg:flex-col justify-end gap-2 shrink-0 lg:w-44">
@@ -4137,14 +4391,19 @@
         document.getElementById('epWorkingAc').checked = car.has_working_ac !== false;
         document.getElementById('epNotes').value = car.notes || '';
 
+        const allowOutside = car.allow_outside_city !== false;
+        const epRadio = document.querySelector(`input[name="epAllowOutsideCity"][value="${allowOutside ? 'true' : 'false'}"]`);
+        if (epRadio) epRadio.checked = true;
+        document.getElementById('epAvailFrom').value = car.available_from ? String(car.available_from).slice(0, 10) : '';
+        document.getElementById('epAvailUntil').value = car.available_until ? String(car.available_until).slice(0, 10) : '';
+
         const driverOnly = !car.self_drive_allowed;
         document.getElementById('epDriverOnly').checked = driverOnly;
         document.getElementById('epLocalSelf').value = car.rate_local_self_drive || '';
-        document.getElementById('epLocalSelf').disabled = driverOnly;
         document.getElementById('epOutsideSelf').value = car.rate_outside_self_drive || '';
-        document.getElementById('epOutsideSelf').disabled = driverOnly;
         document.getElementById('epLocalDriver').value = car.rate_local_with_driver || '';
         document.getElementById('epOutsideDriver').value = car.rate_outside_with_driver || '';
+        syncEditListingRateStates();
 
         renderEditListingPhotos();
         const m = document.getElementById('editPricesModal');
@@ -4211,13 +4470,30 @@
         }
       });
 
-      document.getElementById('epDriverOnly').addEventListener('change', e => {
-        const only = e.target.checked;
-        ['epLocalSelf', 'epOutsideSelf'].forEach(id => {
-          const el = document.getElementById(id);
-          el.disabled = only;
-          if (only) el.value = '';
-        });
+      function syncEditListingRateStates() {
+        const only = document.getElementById('epDriverOnly').checked;
+        const allowOutside = (document.querySelector('input[name="epAllowOutsideCity"]:checked')?.value || 'true') === 'true';
+        const ls = document.getElementById('epLocalSelf');
+        const osInp = document.getElementById('epOutsideSelf');
+        const odInp = document.getElementById('epOutsideDriver');
+        ls.disabled = only;
+        if (only) ls.value = '';
+        document.getElementById('epWrapOutsideSelf').classList.toggle('hidden', !allowOutside);
+        document.getElementById('epWrapOutsideSelf').classList.toggle('opacity-40', only || !allowOutside);
+        osInp.disabled = only || !allowOutside;
+        if (only || !allowOutside) osInp.value = '';
+        document.getElementById('epWrapOutsideDriver').classList.toggle('hidden', !allowOutside);
+        odInp.disabled = !allowOutside;
+        odInp.required = allowOutside;
+        if (!allowOutside) odInp.value = '';
+      }
+      document.getElementById('epDriverOnly').addEventListener('change', syncEditListingRateStates);
+      document.querySelectorAll('input[name="epAllowOutsideCity"]').forEach(r => {
+        r.addEventListener('change', syncEditListingRateStates);
+      });
+      document.getElementById('epClearAvailDatesBtn').addEventListener('click', () => {
+        document.getElementById('epAvailFrom').value = '';
+        document.getElementById('epAvailUntil').value = '';
       });
 
       document.getElementById('closeEditPricesModal').addEventListener('click', () => {
@@ -4239,6 +4515,13 @@
           return;
         }
         const driverOnly = document.getElementById('epDriverOnly').checked;
+        const allowOutside = (document.querySelector('input[name="epAllowOutsideCity"]:checked')?.value || 'true') === 'true';
+        const availFrom = document.getElementById('epAvailFrom').value || null;
+        const availUntil = document.getElementById('epAvailUntil').value || null;
+        if (availFrom && availUntil && availUntil < availFrom) {
+          showToast('"Available Until" cannot be earlier than "Available From".');
+          return;
+        }
         const patch = {
           category: document.getElementById('epCategory').value,
           year: yearVal,
@@ -4253,13 +4536,24 @@
           has_working_ac: true,
           notes: document.getElementById('epNotes').value.trim() || null,
           self_drive_allowed: !driverOnly,
+          allow_outside_city: allowOutside,
+          available_from: availFrom,
+          available_until: availUntil,
           rate_local_self_drive: driverOnly ? null : Number(document.getElementById('epLocalSelf').value || 0),
           rate_local_with_driver: Number(document.getElementById('epLocalDriver').value || 0),
-          rate_outside_self_drive: driverOnly ? null : Number(document.getElementById('epOutsideSelf').value || 0),
-          rate_outside_with_driver: Number(document.getElementById('epOutsideDriver').value || 0)
+          rate_outside_self_drive: (!allowOutside || driverOnly) ? null : Number(document.getElementById('epOutsideSelf').value || 0),
+          rate_outside_with_driver: allowOutside ? Number(document.getElementById('epOutsideDriver').value || 0) : null
         };
-        if (!driverOnly && (!patch.rate_local_self_drive || !patch.rate_outside_self_drive)) {
-          showToast('Enter both Self-Drive rates or check "With Driver Only".');
+        if (!driverOnly && !patch.rate_local_self_drive) {
+          showToast('Enter a Local Self-Drive rate or check "With Driver Only".');
+          return;
+        }
+        if (allowOutside && !driverOnly && !patch.rate_outside_self_drive) {
+          showToast('Enter an Outside City Self-Drive rate, choose "Local only", or check "With Driver Only".');
+          return;
+        }
+        if (allowOutside && !patch.rate_outside_with_driver) {
+          showToast('Enter an Outside City With Driver rate or choose "Local only".');
           return;
         }
 
