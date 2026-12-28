@@ -84,6 +84,32 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    .protected-car-img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .rg-wm-diagonal {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.40);
+      text-shadow: 0 2px 10px rgba(15, 30, 58, 0.28);
+      transform: rotate(-22deg);
+      white-space: nowrap;
+    }
+    .rg-wm-pill {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: rgba(15, 30, 58, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -884,7 +910,13 @@
       <form id="bookingForm" class="p-5 sm:p-6 space-y-5">
         <!-- Modal Photo Gallery -->
         <div id="bmGalleryWrap" class="hidden relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
-          <img id="bmGalleryImg" src="" alt="Car photo" class="w-full h-48 sm:h-56 object-cover" />
+          <img id="bmGalleryImg" src="" alt="Car photo" draggable="false" oncontextmenu="return false;" class="protected-car-img w-full h-48 sm:h-56 object-cover" />
+          <div id="bmGalleryWatermark" class="hidden absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="rg-wm-diagonal text-2xl sm:text-3xl">roadgh.com</span>
+            </div>
+            <span class="rg-wm-pill absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] leading-tight">roadgh.com</span>
+          </div>
           <button id="bmPrevPhoto" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Previous photo">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
@@ -2100,9 +2132,11 @@
         grid.innerHTML = filtered.map(car => {
           const photos = getCarPhotos(car);
           const activeIdx = Math.min(Math.max(0, state.cardPhotoIdx[car.id] || 0), Math.max(0, photos.length - 1));
+          const activePhotoUrl = photos.length ? photos[activeIdx] : '';
           const mediaHtml = photos.length
             ? `<div class="relative bg-stone-100 aspect-[16/10] sm:h-44 sm:aspect-auto overflow-hidden">
-                <img src="${escapeHtml(photos[activeIdx])}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" class="w-full h-full object-cover" loading="lazy" />
+                <img src="${escapeHtml(activePhotoUrl)}" alt="${escapeHtml(car.year + ' ' + car.make + ' ' + car.model)}" draggable="false" oncontextmenu="return false;" class="protected-car-img w-full h-full object-cover" loading="lazy" />
+                ${isWatermarkedUrl(activePhotoUrl) ? '' : renderWatermarkOverlayHtml(true)}
                 ${photos.length > 1 ? `
                   <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="-1" class="card-gallery-btn absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Previous photo">‹</button>
                   <button type="button" data-gallery-car="${escapeHtml(car.id)}" data-gallery-dir="1" class="card-gallery-btn absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow flex items-center justify-center" aria-label="Next photo">›</button>
@@ -3091,9 +3125,10 @@
             const uploadedPhotoUrls = [];
             const photoFiles = state.selectedCarPhotos.slice(0, 4);
             for (let i = 0; i < photoFiles.length; i++) {
-              const f = photoFiles[i];
+              const rawFile = photoFiles[i];
+              const f = await applyRoadGHWatermark(rawFile);
               const path = `${user.id}/cars/${Date.now()}-${i}-${cleanFileName(f.name)}`;
-              const { error: upErr } = await sbClient.storage.from(carPhotosBucket).upload(path, f, { upsert: true });
+              const { error: upErr } = await sbClient.storage.from(carPhotosBucket).upload(path, f, { upsert: true, contentType: f.type || 'image/jpeg' });
               if (upErr) throw upErr;
               const { data: pubData } = sbClient.storage.from(carPhotosBucket).getPublicUrl(path);
               if (pubData && pubData.publicUrl) uploadedPhotoUrls.push(pubData.publicUrl);
@@ -4138,6 +4173,116 @@
       });
 
       // ---------- Multi-Photo Gallery Helpers ----------
+      function isWatermarkedUrl(url) {
+        return String(url || '').toLowerCase().includes('-wm.');
+      }
+
+      function renderWatermarkOverlayHtml(isCompact) {
+        const textSize = isCompact ? 'text-lg sm:text-xl' : 'text-2xl sm:text-3xl';
+        const pillClass = isCompact ? 'bottom-2 right-2 px-2 py-0.5 text-[10px]' : 'bottom-2.5 right-2.5 px-2.5 py-0.5 text-[11px]';
+        return `
+          <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="rg-wm-diagonal ${textSize}">roadgh.com</span>
+            </div>
+            <span class="rg-wm-pill absolute ${pillClass} rounded-full leading-tight">roadgh.com</span>
+          </div>`;
+      }
+
+      async function applyRoadGHWatermark(file) {
+        if (!file || !String(file.type || '').startsWith('image/')) return file;
+        let objUrl = null;
+        try {
+          if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (_) {}
+          }
+          objUrl = URL.createObjectURL(file);
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Image decode failed'));
+            el.src = objUrl;
+          });
+
+          const maxW = 1400;
+          const srcW = img.naturalWidth || img.width;
+          const srcH = img.naturalHeight || img.height;
+          if (!srcW || !srcH) return file;
+
+          const scale = srcW > maxW ? (maxW / srcW) : 1;
+          const w = Math.round(srcW * scale);
+          const h = Math.round(srcH * scale);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // 1) Faint diagonal center watermark ("roadgh.com" in refined Manrope 600)
+          const diagSize = Math.max(22, Math.round(Math.min(w, h) * 0.082));
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate((-22 * Math.PI) / 180);
+          ctx.font = `600 ${diagSize}px "Manrope", system-ui, -apple-system, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(diagSize * 0.16)}px`;
+          ctx.shadowColor = 'rgba(15, 30, 58, 0.28)';
+          ctx.shadowBlur = Math.max(6, Math.round(diagSize * 0.26));
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 2;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
+          ctx.fillText('roadgh.com', 0, 0);
+          ctx.restore();
+
+          // 2) Crisp bottom-right frosted Midnight Navy corner pill
+          const pillFontSize = Math.max(13, Math.round(w * 0.019));
+          ctx.save();
+          ctx.font = `600 ${pillFontSize}px "Manrope", system-ui, -apple-system, sans-serif`;
+          if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.max(1, Math.round(pillFontSize * 0.06))}px`;
+          const label = 'roadgh.com';
+          const metrics = ctx.measureText(label);
+          const padX = Math.round(pillFontSize * 0.85);
+          const padY = Math.round(pillFontSize * 0.42);
+          const pillW = Math.ceil(metrics.width) + padX * 2;
+          const pillH = pillFontSize + padY * 2;
+          const margin = Math.max(12, Math.round(w * 0.022));
+          const px = w - pillW - margin;
+          const py = h - pillH - margin;
+          const radius = pillH / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(px + radius, py);
+          ctx.arcTo(px + pillW, py, px + pillW, py + pillH, radius);
+          ctx.arcTo(px + pillW, py + pillH, px, py + pillH, radius);
+          ctx.arcTo(px, py + pillH, px, py, radius);
+          ctx.arcTo(px, py, px + pillW, py, radius);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(15, 30, 58, 0.62)';
+          ctx.fill();
+          ctx.lineWidth = Math.max(1, Math.round(w * 0.0014));
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(label, px + pillW / 2, py + pillH / 2 + 0.5);
+          ctx.restore();
+
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.86));
+          if (!blob) return file;
+          const baseName = String(file.name || 'car-photo').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_');
+          return new File([blob], `${baseName}-wm.jpg`, { type: 'image/jpeg', lastModified: Date.now() });
+        } catch (err) {
+          console.warn('[RoadGH] Watermark fallback to original image:', err);
+          return file;
+        } finally {
+          if (objUrl) URL.revokeObjectURL(objUrl);
+        }
+      }
+
       function getCarPhotos(car) {
         if (!car) return [];
         if (Array.isArray(car.photo_urls) && car.photo_urls.length) {
@@ -4158,7 +4303,10 @@
           return;
         }
         state.bmPhotoIdx = ((state.bmPhotoIdx % photos.length) + photos.length) % photos.length;
-        img.src = photos[state.bmPhotoIdx];
+        const activeBmUrl = photos[state.bmPhotoIdx];
+        img.src = activeBmUrl;
+        const wmEl = document.getElementById('bmGalleryWatermark');
+        if (wmEl) wmEl.classList.toggle('hidden', isWatermarkedUrl(activeBmUrl));
         wrap.classList.remove('hidden');
         const multi = photos.length > 1;
         prev.classList.toggle('hidden', !multi);
@@ -4655,9 +4803,10 @@
               const folderOwner = (state.currentUser && state.currentUser.id) || (state.editCarContext && state.editCarContext.owner_id) || 'shared';
               const cleanName = n => String(n || 'photo').replace(/[^a-zA-Z0-9._-]/g, '_');
               for (let i = 0; i < state.editNewPhotoFiles.length && finalUrls.length < 4; i++) {
-                const f = state.editNewPhotoFiles[i];
+                const rawFile = state.editNewPhotoFiles[i];
+                const f = await applyRoadGHWatermark(rawFile);
                 const path = `${folderOwner}/cars/${Date.now()}-${i}-${cleanName(f.name)}`;
-                const { error: upErr } = await sbClient.storage.from(carPhotosBucket).upload(path, f, { upsert: true });
+                const { error: upErr } = await sbClient.storage.from(carPhotosBucket).upload(path, f, { upsert: true, contentType: f.type || 'image/jpeg' });
                 if (upErr) throw upErr;
                 const { data: pubData } = sbClient.storage.from(carPhotosBucket).getPublicUrl(path);
                 if (pubData && pubData.publicUrl) finalUrls.push(pubData.publicUrl);
