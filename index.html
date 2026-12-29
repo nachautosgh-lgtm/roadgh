@@ -6,11 +6,21 @@
   <title>RoadGH | Car Rentals Marketplace in Ghana (roadgh.com)</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0A2240" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F1E3A'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23FFFFFF' stroke-width='9.5'/%3E%3Cpath d='M50 14.2 A35.8 35.8 0 0 1 82.8 43.2' fill='none' stroke='%23C68B2C' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M34 36 H55.5 C64.2 36 69.2 41.2 69.2 48.8 C69.2 54.6 65.8 58.6 60.2 59.8 L69.8 70.5 H57.8 L47.2 58.5 H45.2 L55.2 52.8 C58.6 52.8 60.4 51.0 60.4 48.4 C60.4 45.6 58.6 43.8 55.2 43.8 H41.5 L34 36 Z' fill='%23FFFFFF'/%3E%3Cpath d='M35 45.2 L43.2 53.8 V70.5 H35 V45.2 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=7.20" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=7.20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RoadGH" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=7.20" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "RoadGH",
+    "url": "https://www.roadgh.com/",
+    "logo": "https://www.roadgh.com/icon-512.png"
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -180,7 +190,7 @@
         <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
           <button type="button" data-tab="rent" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap text-white">Home</button>
           <button type="button" id="navVehiclesBtn" class="px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap text-white/90 hover:text-white hover:bg-white/10">Vehicles</button>
-          <button type="button" id="navAboutBtn" class="px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap text-white/90 hover:text-white hover:bg-white/10">About Us</button>
+          <button type="button" data-tab="about" id="navAboutBtn" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap text-white/90 hover:text-white hover:bg-white/10">About Us</button>
           <button type="button" data-tab="bookings" class="nav-tab px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5 text-white/90 hover:text-white hover:bg-white/10">
             My Bookings
             <span id="bookingsBadgeDesktop" class="text-[11px] font-bold bg-[#0D6EFD] text-white px-1.5 py-0.5 rounded-full hidden">0</span>
@@ -228,7 +238,7 @@
             <span>My Bookings</span>
             <span id="bookingsBadgeMobile" class="text-[11px] font-bold bg-[#0D6EFD] text-white px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
-          <button type="button" id="mobileAboutBtn" class="col-span-2 px-3 py-2 rounded-lg text-sm font-bold text-left text-white/90 hover:bg-white/10">About Us</button>
+          <button type="button" data-tab="about" id="mobileAboutBtn" class="nav-tab col-span-2 px-3 py-2 rounded-lg text-sm font-bold text-left text-white/90 hover:bg-white/10">About Us</button>
           <button type="button" data-tab="mylistings" id="myListingsNavBtnMobile" class="nav-tab hidden col-span-2 px-3 py-2 rounded-lg text-sm font-bold text-left bg-white/10 border border-white/15 text-white">
             My Listings (Owner Panel)
           </button>
@@ -447,35 +457,7 @@
         </div>
       </div>
 
-      <!-- About RoadGH Section (Real Promises Only) -->
-      <div id="aboutRoadGH" class="bg-surface border-t border-[#DCE5F0] mt-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-          <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[0.14em] text-gold-500">About RoadGH</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1.5">Built for safer travel in Ghana</h2>
-            <p class="text-sm sm:text-base text-slate-800 mt-2 leading-relaxed">
-              RoadGH connects travelers, families, and professionals directly with verified local car owners, clean 2015+ vehicles with working AC, clear pricing, and safe public handovers.
-            </p>
-          </div>
-          <div class="grid md:grid-cols-3 gap-5">
-            <div class="rounded-2xl bg-white border border-[#DCE5F0] p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">1</div>
-              <h3 class="font-display font-bold text-base text-brand-900">Verified owners &amp; vehicles</h3>
-              <p class="text-sm text-slate-800 leading-relaxed">Manual Ghana Card, live selfie, and DVLA document checks before cars go live.</p>
-            </div>
-            <div class="rounded-2xl bg-white border border-[#DCE5F0] p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">2</div>
-              <h3 class="font-display font-bold text-base text-brand-900">Direct owner set prices</h3>
-              <p class="text-sm text-slate-800 leading-relaxed">Direct owner set prices with no hidden middleman markups. No listing fee to get started.</p>
-            </div>
-            <div class="rounded-2xl bg-white border border-[#DCE5F0] p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-xl bg-brand-900 text-white text-sm font-extrabold flex items-center justify-center font-display">3</div>
-              <h3 class="font-display font-bold text-base text-brand-900">Safe public pickup hubs</h3>
-              <p class="text-sm text-slate-800 leading-relaxed">Meet at recognized hubs like Accra Mall, Airport T3, East Legon, or Kumasi City Mall with WhatsApp confirmation and a live map pin.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </section>
 
     <!-- ==================== TAB 2: LIST YOUR CAR ==================== -->
@@ -938,10 +920,111 @@
         </div>
       </div>
     </section>
+  
+    <!-- ==================== TAB: ABOUT US ==================== -->
+    <section id="tab-about" class="tab-panel hidden">
+      <div class="bg-[#0A2240] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100 text-xs font-bold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3B82F6]"></i>
+            About RoadGH
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Trusted Owner Direct Car Rentals in Ghana
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base lg:text-lg max-w-3xl leading-relaxed font-semibold">
+            RoadGH is a peer to peer car rental and airport transfer marketplace connecting travelers, families, and professionals directly with verified vehicle owners across Ghana. No hidden middleman markups, clear owner set rates, and straightforward handover coordination.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" id="aboutBrowseCarsBtn" class="px-6 py-3 rounded-xl bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-display font-bold text-sm shadow-md transition-colors inline-flex items-center gap-2">
+              Browse Cars
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="aboutListCarBtn" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-display font-bold text-sm transition-colors">
+              List Your Car
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+        <div class="space-y-4">
+          <div class="text-center max-w-xl mx-auto">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2240]">How RoadGH Works</h2>
+            <p class="text-sm font-bold text-slate-700 mt-1">Simple, direct, and transparent from search to handover.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0D6EFD] text-white font-display font-extrabold text-base flex items-center justify-center">1</div>
+              <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Browse Verified Cars</h3>
+              <p class="text-sm text-slate-800 leading-relaxed">Filter 2015+ vehicles by city, pickup date, category, or airport transfer options with real owner set daily rates.</p>
+            </div>
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0D6EFD] text-white font-display font-extrabold text-base flex items-center justify-center">2</div>
+              <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Book &amp; Notify Owner on WhatsApp</h3>
+              <p class="text-sm text-slate-800 leading-relaxed">Submit your trip details in seconds and tap the green WhatsApp button to send your booking request straight to the owner.</p>
+            </div>
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-2.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0D6EFD] text-white font-display font-extrabold text-base flex items-center justify-center">3</div>
+              <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Confirm &amp; Hit the Road</h3>
+              <p class="text-sm text-slate-800 leading-relaxed">Meet at a recognized public pickup hub or your pinned location, complete inspection, and pay directly via MTN MoMo or Cash.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">Our Marketplace Standards</h2>
+            <p class="text-sm font-bold text-slate-700 mt-1">Built around practical safety and clarity for renters and owners in Ghana.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="car" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>2015+ Vehicles</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Clean, modern cars suited for city driving, family trips, and executive travel.</p>
+            </div>
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="snowflake" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Working AC</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Listings clearly disclose working air conditioning, transmission, and seat count.</p>
+            </div>
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Admin Verification</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Every car goes through manual Ghana Card, live selfie, and DVLA document review before going live.</p>
+            </div>
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Private Document Storage</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Owner verification documents stay stored privately and are never displayed publicly.</p>
+            </div>
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="tag" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Direct Owner Pricing</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Owners set daily rental and flat airport transfer rates with zero hidden platform markups.</p>
+            </div>
+            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
+              <h3 class="font-bold text-[#0A2240] flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Flexible Owner Controls</h3>
+              <p class="text-xs text-slate-800 leading-relaxed">Owners can choose Local only or Outside City rules and set custom availability windows.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#0A2240] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <h2 class="font-display text-2xl font-extrabold text-white">Contact RoadGH</h2>
+            <p class="text-sm text-blue-100 font-semibold">Questions about listings, verification, or bookings? Reach our team directly.</p>
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-bold">
+              <span class="inline-flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#3B82F6]"></i>Accra, Ghana</span>
+              <a href="mailto:support@roadgh.com" class="inline-flex items-center gap-2 text-white hover:text-[#3B82F6] hover:underline"><i data-lucide="mail" class="w-4 h-4 text-[#3B82F6]"></i>support@roadgh.com</a>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" id="aboutContactBrowseBtn" class="px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-display font-bold text-sm transition-colors">Browse Cars</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Slanted Bottom Banner: Explore Ghana and Beyond -->
-  <section class="explore-slant-wrap mt-12">
+  <section id="exploreBottomBanner" class="explore-slant-wrap mt-12">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 items-center">
       <div class="md:col-span-5 px-6 sm:px-8 lg:px-10 py-10 sm:py-14 space-y-3 text-white z-10">
         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#93C5FD]">
@@ -1465,11 +1548,14 @@
       </div>
       <div class="rounded-2xl bg-stone-50 border border-[#DCE5F0] p-3.5 text-xs text-slate-800 text-left space-y-1" id="bcDetailsBox"></div>
       <div class="space-y-2.5">
-        <a id="bcWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <p id="bcWhatsAppHint" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+          Tap below to send your booking details to the car owner on WhatsApp.
+        </p>
+        <a id="bcWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-md">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
           Notify Owner on WhatsApp
         </a>
-        <button id="bcViewBookingsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition-colors">
+        <button id="bcViewBookingsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#0A2240] hover:bg-[#113058] text-white font-bold text-sm transition-colors">
           View My Bookings
         </button>
       </div>
@@ -2154,7 +2240,7 @@
           // Hide developer/demo mode badge completely for everyday riders & owners
           if (btn) btn.className = 'hidden';
           if (heroNote) {
-            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-4 h-4 text-emerald-300 shrink-0"></i><span class="font-bold text-white">Live verified marketplace · Direct owner set pricing.</span>';
+            heroNote.innerHTML = '<i data-lucide="badge-check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span class="font-bold text-[#0A2240]">Live verified marketplace · Direct owner set pricing.</span>';
           }
         }
       }
@@ -2194,6 +2280,11 @@
           }
           loadAdminData();
         }
+        const exploreBanner = document.getElementById('exploreBottomBanner');
+        if (exploreBanner) {
+          exploreBanner.classList.toggle('hidden', tabId === 'about');
+        }
+        if (window.lucide) window.lucide.createIcons();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2706,7 +2797,7 @@
                   <div class="flex flex-wrap md:flex-nowrap items-center gap-1.5">
                     ${(() => {
                       const waOwnerUrl = (b.status === 'pending_owner_approval' || b.status === 'confirmed') ? buildWhatsAppBookingUrl(b) : null;
-                      return waOwnerUrl ? `<a href="${escapeHtml(waOwnerUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Owner</a>` : '';
+                      return waOwnerUrl ? `<a href="${escapeHtml(waOwnerUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Owner</a>` : '';
                     })()}
                     <button type="button" data-cancel-id="${escapeHtml(b.id)}" class="cancel-booking-btn px-3 py-1.5 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 text-xs font-bold">Cancel</button>
                   </div>` : ''}
@@ -2715,6 +2806,7 @@
         }).join('');
 
         if (window.lucide) window.lucide.createIcons();
+        hydrateBookingsOwnerWhatsApp();
       }
 
       // ---------- Live Supabase Load ----------
@@ -2801,20 +2893,22 @@
         }, 40);
       };
       const scrollToAbout = () => {
-        switchTab('rent');
-        setTimeout(() => {
-          const el = document.getElementById('aboutSection') || document.getElementById('marketplaceSection');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 40);
+        switchTab('about');
       };
       ['navVehiclesBtn', 'mobileVehiclesBtn', 'footerVehiclesBtn', 'heroExploreBtn', 'exploreBannerBookBtn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', scrollToMarketplace);
       });
-      ['navAboutBtn', 'mobileAboutBtn', 'footerAboutBtn'].forEach(id => {
+      ['footerAboutBtn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', scrollToAbout);
       });
+      ['aboutBrowseCarsBtn', 'aboutContactBrowseBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', scrollToMarketplace);
+      });
+      const aboutListCarBtn = document.getElementById('aboutListCarBtn');
+      if (aboutListCarBtn) aboutListCarBtn.addEventListener('click', () => switchTab('list'));
       const footerHomeBtn = document.getElementById('footerHomeBtn');
       if (footerHomeBtn) footerHomeBtn.addEventListener('click', () => switchTab('rent'));
 
@@ -3123,8 +3217,9 @@
 
         if (isLiveMode) {
           try {
-            const { error } = await sbClient.from('bookings').insert([{
+            const { data: insertedRow, error } = await sbClient.from('bookings').insert([{
               car_id: booking.car_id,
+              renter_id: state.currentUser ? state.currentUser.id : null,
               renter_name: booking.renter_name,
               renter_phone: booking.renter_phone,
               trip_scope: booking.trip_scope,
@@ -3144,8 +3239,18 @@
               flight_number: booking.flight_number,
               flight_time: booking.flight_time,
               transfer_address: booking.transfer_address
-            }]);
+            }]).select('id').single();
             if (error) throw error;
+            if (insertedRow && insertedRow.id) {
+              booking.id = insertedRow.id;
+            }
+            if (!formatGhanaWhatsAppPhone(booking.owner_phone || '') && booking.id) {
+              const rpcRes = await fetchBookingOwnerWhatsApp(booking.id);
+              if (rpcRes && rpcRes.owner_phone) {
+                booking.owner_phone = rpcRes.owner_phone;
+                if (rpcRes.owner_name) booking.owner_name = rpcRes.owner_name;
+              }
+            }
           } catch (err) {
             showToast('Could not save your booking right now. Please try again.');
             return;
@@ -3987,6 +4092,53 @@
       }
 
       // ---------- WhatsApp Phone Sanitizer & Pre-Filled Booking Alerts ----------
+      // Fetch owner WhatsApp contact securely via Supabase RPC (get_booking_owner_whatsapp)
+      const ownerWaCache = {};
+      async function fetchBookingOwnerWhatsApp(bookingId) {
+        if (!isLiveMode || !bookingId || !sbClient) return null;
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(bookingId))) return null;
+        if (Object.prototype.hasOwnProperty.call(ownerWaCache, bookingId)) return ownerWaCache[bookingId];
+        try {
+          const { data, error } = await sbClient.rpc('get_booking_owner_whatsapp', { p_booking_id: bookingId });
+          if (error) {
+            ownerWaCache[bookingId] = null;
+            return null;
+          }
+          const row = Array.isArray(data) ? data[0] : data;
+          const result = (row && row.owner_phone) ? { owner_name: row.owner_name || 'Owner', owner_phone: row.owner_phone } : null;
+          ownerWaCache[bookingId] = result;
+          return result;
+        } catch (_err) {
+          ownerWaCache[bookingId] = null;
+          return null;
+        }
+      }
+
+      async function hydrateBookingsOwnerWhatsApp() {
+        if (!isLiveMode || !state.bookings.length) return;
+        const missing = state.bookings.filter(b =>
+          (b.status === 'pending_owner_approval' || b.status === 'confirmed') &&
+          !formatGhanaWhatsAppPhone(b.owner_phone || '') &&
+          b.id &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(b.id)) &&
+          !Object.prototype.hasOwnProperty.call(ownerWaCache, b.id)
+        );
+        if (!missing.length) return;
+        let updated = false;
+        await Promise.all(missing.map(async b => {
+          const res = await fetchBookingOwnerWhatsApp(b.id);
+          if (res && res.owner_phone) {
+            b.owner_phone = res.owner_phone;
+            if (res.owner_name) b.owner_name = res.owner_name;
+            updated = true;
+          }
+        }));
+        if (updated) {
+          safeSet('roadgh_demo_bookings', state.bookings);
+          if (state.activeTab === 'bookings') renderBookings();
+        }
+      }
+
       function formatGhanaWhatsAppPhone(raw) {
         const digits = String(raw || '').replace(/\D/g, '');
         if (!digits || digits.length < 9 || digits.length > 15) return null;
@@ -4074,15 +4226,32 @@
             `<div><strong>Payment:</strong> ${booking.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</div>`;
         }
         const waBtn = document.getElementById('bcWhatsAppBtn');
-        const waUrl = buildWhatsAppBookingUrl(booking);
-        if (waUrl) {
-          waBtn.href = waUrl;
-          waBtn.classList.remove('hidden');
-          waBtn.classList.add('flex');
-        } else {
-          waBtn.href = '#';
-          waBtn.classList.add('hidden');
-          waBtn.classList.remove('flex');
+        const waHint = document.getElementById('bcWhatsAppHint');
+        const applyWaBtn = (bk) => {
+          const waUrl = buildWhatsAppBookingUrl(bk);
+          if (waUrl) {
+            waBtn.href = waUrl;
+            waBtn.classList.remove('hidden');
+            waBtn.classList.add('flex');
+            if (waHint) waHint.classList.remove('hidden');
+          } else {
+            waBtn.href = '#';
+            waBtn.classList.add('hidden');
+            waBtn.classList.remove('flex');
+            if (waHint) waHint.classList.add('hidden');
+          }
+        };
+        applyWaBtn(booking);
+        if (!buildWhatsAppBookingUrl(booking) && booking.id && isLiveMode) {
+          fetchBookingOwnerWhatsApp(booking.id).then(res => {
+            if (res && res.owner_phone) {
+              booking.owner_phone = res.owner_phone;
+              if (res.owner_name) booking.owner_name = res.owner_name;
+              safeSet('roadgh_demo_bookings', state.bookings);
+              applyWaBtn(booking);
+              if (window.lucide) window.lucide.createIcons();
+            }
+          });
         }
         const m = document.getElementById('bookingConfirmModal');
         m.classList.remove('hidden');
@@ -4768,7 +4937,7 @@
                   <p class="text-lg font-extrabold text-brand-950">${fmtGHS(b.total_amount_ghs)}</p>
                   <p class="text-[11px] font-bold text-slate-700">${b.payment_method === 'mtn_momo' ? 'MTN MoMo' : 'Direct Cash'}</p>
                 </div>
-                ${waRenterUrl ? `<a href="${escapeHtml(waRenterUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Renter</a>` : ''}
+                ${waRenterUrl ? `<a href="${escapeHtml(waRenterUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1 whitespace-nowrap"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Renter</a>` : ''}
               </div>
             </div>`;
           }).join('');
