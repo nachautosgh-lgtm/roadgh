@@ -970,295 +970,344 @@
   
     <!-- ==================== TAB: ABOUT US ==================== -->
     <section id="tab-about" class="tab-panel hidden">
-      <!-- Hero Banner -->
-      <div class="bg-[#0A2240] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-5xl mx-auto space-y-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100 text-xs font-bold">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#3B82F6]"></i>
-            About ROADGH
-          </span>
-          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Drive. Explore. Experience.
-          </h1>
-          <p class="text-blue-100 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-semibold">
-            A direct peer to peer car rental and airport transfer marketplace connecting drivers and travellers with verified vehicle owners across Ghana.
-          </p>
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button" id="aboutBrowseCarsBtn" class="px-6 py-3 rounded-xl bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-display font-bold text-sm shadow-md transition-colors inline-flex items-center gap-2">
-              Browse Cars
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-            <button type="button" id="aboutListCarBtn" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-display font-bold text-sm transition-colors">
-              Become a Vehicle Owner
-            </button>
+      <!-- 1. Top About Hero Banner (about-hero-airport.jpg) -->
+      <div class="relative overflow-hidden bg-white border-b border-[#DCE5F0]">
+        <img src="./about-hero-airport.jpg" alt="Kotoka International Airport in Ghana with Ghana flag, airplane, and parked rental vehicles" class="absolute inset-0 w-full h-full object-cover object-right sm:object-[78%_center]" />
+        <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 sm:via-white/70 to-white/30 sm:to-transparent"></div>
+        <div class="absolute inset-0 bg-white/45 sm:hidden"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="max-w-xl space-y-4">
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#0D6EFD]">About Us</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0A2240] leading-[1.08]">
+              Trusted Owner Direct Car Rentals in Ghana
+            </h1>
+            <p class="text-sm sm:text-base text-[#0A2240] leading-relaxed font-semibold">
+              ROADGH is a peer to peer car rental and airport transfer marketplace that connects travellers, families, and professionals directly with verified vehicle owners across Ghana.
+            </p>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              We make car rentals simpler, more accessible, and transparent by bringing vehicle owners and people looking for reliable transportation together on one convenient platform.
+            </p>
+
+            <!-- 4 Crisp Royal Blue Trust Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+              <div class="flex flex-col items-center text-center gap-1.5">
+                <span class="w-9 h-9 rounded-full bg-[#E7F1FF] text-[#0D6EFD] flex items-center justify-center shadow-sm">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold text-[#0A2240] leading-tight">Direct Owner Connections</span>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1.5">
+                <span class="w-9 h-9 rounded-full bg-[#E7F1FF] text-[#0D6EFD] flex items-center justify-center shadow-sm">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold text-[#0A2240] leading-tight">Verified Vehicle Owners</span>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1.5">
+                <span class="w-9 h-9 rounded-full bg-[#E7F1FF] text-[#0D6EFD] flex items-center justify-center shadow-sm">
+                  <i data-lucide="circle-dollar-sign" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold text-[#0A2240] leading-tight">Transparent Pricing</span>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1.5">
+                <span class="w-9 h-9 rounded-full bg-[#E7F1FF] text-[#0D6EFD] flex items-center justify-center shadow-sm">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold text-[#0A2240] leading-tight">Wide Range of Vehicles</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- 2. Our Approach + Who We Serve (2-Column Split on Soft Sky Blend) -->
+      <div class="bg-gradient-to-b from-[#F8FBFF] to-white border-b border-[#DCE5F0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2240]">Our Approach</h2>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Unlike traditional car rental companies, ROADGH lets customers connect directly with vehicle owners, compare available options, and coordinate bookings without unnecessary middlemen.
+            </p>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Owners set their own rental rates, dates, and travel rules. Renters see upfront terms before confirming, keeping every trip clear and fair.
+            </p>
+            <p class="text-sm font-bold text-[#0A2240]">
+              Transparent pricing, direct communication, and straightforward handovers.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2240]">Who We Serve</h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">We cater to everyone, from individual travellers to growing businesses.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              <div class="bg-white border border-[#DCE5F0] rounded-2xl p-4 shadow-sm flex flex-col items-center text-center gap-2">
+                <i data-lucide="plane" class="w-6 h-6 text-[#0A2240]"></i>
+                <span class="text-xs font-bold text-[#0A2240] leading-tight">Travellers &amp; Tourists</span>
+              </div>
+              <div class="bg-white border border-[#DCE5F0] rounded-2xl p-4 shadow-sm flex flex-col items-center text-center gap-2">
+                <i data-lucide="users" class="w-6 h-6 text-[#0A2240]"></i>
+                <span class="text-xs font-bold text-[#0A2240] leading-tight">Families &amp; Groups</span>
+              </div>
+              <div class="bg-white border border-[#DCE5F0] rounded-2xl p-4 shadow-sm flex flex-col items-center text-center gap-2">
+                <i data-lucide="briefcase" class="w-6 h-6 text-[#0A2240]"></i>
+                <span class="text-xs font-bold text-[#0A2240] leading-tight">Business Professionals</span>
+              </div>
+              <div class="bg-white border border-[#DCE5F0] rounded-2xl p-4 shadow-sm flex flex-col items-center text-center gap-2">
+                <i data-lucide="building-2" class="w-6 h-6 text-[#0A2240]"></i>
+                <span class="text-xs font-bold text-[#0A2240] leading-tight">Corporate Clients</span>
+              </div>
+              <div class="bg-white border border-[#DCE5F0] rounded-2xl p-4 shadow-sm flex flex-col items-center text-center gap-2 col-span-2 sm:col-span-1">
+                <i data-lucide="user" class="w-6 h-6 text-[#0A2240]"></i>
+                <span class="text-xs font-bold text-[#0A2240] leading-tight">Individuals &amp; Locals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. What We Offer (5-Column Photo Card Grid on Pure White) -->
+      <div class="bg-white py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2240]">What We Offer</h2>
+            <p class="text-sm font-bold text-slate-700 mt-1">Flexible. Convenient. Reliable.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            <!-- Card 1: Peer to Peer Car Rentals -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl overflow-hidden shadow-sm flex flex-col">
+              <div class="relative aspect-[4/3] bg-slate-100">
+                <img src="./offer-peer.jpg" alt="Traveller walking to a peer to peer rental SUV" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute -bottom-5 left-4 w-10 h-10 rounded-full bg-[#0D6EFD] border-2 border-white text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="pt-7 px-4 pb-4 space-y-1.5 flex-1">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240]">Peer to Peer Car Rentals</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Connect directly with verified owners for 2015+ cars with working AC, daily or extended trips.</p>
+              </div>
+            </div>
+
+            <!-- Card 2: Airport Transfers (reuses live explore-airport.jpg) -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl overflow-hidden shadow-sm flex flex-col">
+              <div class="relative aspect-[4/3] bg-slate-100">
+                <img src="./explore-airport.jpg" alt="Kotoka airport transfers with Ghana flag and SUVs" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute -bottom-5 left-4 w-10 h-10 rounded-full bg-[#0D6EFD] border-2 border-white text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="plane" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="pt-7 px-4 pb-4 space-y-1.5 flex-1">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240]">Airport Transfers</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Arrange flat rate pickup and drop off rides to and from Kotoka International Airport with flight timing shared.</p>
+              </div>
+            </div>
+
+            <!-- Card 3: Business & Corporate Rentals -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl overflow-hidden shadow-sm flex flex-col">
+              <div class="relative aspect-[4/3] bg-slate-100">
+                <img src="./offer-business.jpg" alt="Executive walking beside modern corporate fleet vehicles" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute -bottom-5 left-4 w-10 h-10 rounded-full bg-[#0D6EFD] border-2 border-white text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="briefcase" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="pt-7 px-4 pb-4 space-y-1.5 flex-1">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240]">Business &amp; Corporate Rentals</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Find reliable vehicles with optional driver service for meetings, assignments, and official travel.</p>
+              </div>
+            </div>
+
+            <!-- Card 4: Family & Leisure Travel -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl overflow-hidden shadow-sm flex flex-col">
+              <div class="relative aspect-[4/3] bg-slate-100">
+                <img src="./offer-family.jpg" alt="Family smiling beside an SUV packed for a coastal trip in Ghana" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute -bottom-5 left-4 w-10 h-10 rounded-full bg-[#0D6EFD] border-2 border-white text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="pt-7 px-4 pb-4 space-y-1.5 flex-1">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240]">Family &amp; Leisure Travel</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Access spacious vehicles for holidays, weekend trips, weddings, and exploring destinations across Ghana.</p>
+              </div>
+            </div>
+
+            <!-- Card 5: Flexible Rental Options (reuses live hero-accra.jpg) -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl overflow-hidden shadow-sm flex flex-col sm:col-span-2 lg:col-span-1">
+              <div class="relative aspect-[4/3] bg-slate-100">
+                <img src="./hero-accra.jpg" alt="Multiple vehicle categories available across Accra and Ghana" class="w-full h-full object-cover" loading="lazy" />
+                <span class="absolute -bottom-5 left-4 w-10 h-10 rounded-full bg-[#0D6EFD] border-2 border-white text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="pt-7 px-4 pb-4 space-y-1.5 flex-1">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240]">Flexible Rental Options</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Filter by local only or outside city trips, availability windows, and optional multi car fleet storefronts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Why Choose ROADGH? (Dark Midnight Navy + about-why-road.jpg) -->
+      <div class="relative overflow-hidden bg-[#0A2240] text-white">
+        <img src="./about-why-road.jpg" alt="Dark SUV driving along a scenic coastal highway" class="absolute inset-0 w-full h-full object-cover object-right" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A2240] via-[#0A2240]/92 to-[#0A2240]/55"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
+          <div class="space-y-1">
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">Why Choose ROAD<span class="text-[#3B82F6]">GH</span>?</h2>
+            <p class="text-sm sm:text-base font-bold text-blue-100">More choice. More value. More confidence.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div class="space-y-2 border-t lg:border-t-0 lg:border-l border-white/15 pt-4 lg:pt-0 lg:pl-4 first:border-t-0 first:border-l-0 first:pt-0 first:pl-0">
+              <i data-lucide="users" class="w-6 h-6 text-[#3B82F6]"></i>
+              <h3 class="font-bold text-sm text-white">Direct Owner Connections</h3>
+              <p class="text-xs text-blue-100/90 leading-relaxed">Communicate directly with owners and send booking alerts instantly on WhatsApp.</p>
+            </div>
+            <div class="space-y-2 border-t lg:border-t-0 lg:border-l border-white/15 pt-4 lg:pt-0 lg:pl-4">
+              <i data-lucide="tag" class="w-6 h-6 text-[#3B82F6]"></i>
+              <h3 class="font-bold text-sm text-white">Transparent Pricing</h3>
+              <p class="text-xs text-blue-100/90 leading-relaxed">Owners set clear daily and flat airport rates with no hidden middleman markups.</p>
+            </div>
+            <div class="space-y-2 border-t lg:border-t-0 lg:border-l border-white/15 pt-4 lg:pt-0 lg:pl-4">
+              <i data-lucide="car" class="w-6 h-6 text-[#3B82F6]"></i>
+              <h3 class="font-bold text-sm text-white">Variety of Vehicles</h3>
+              <p class="text-xs text-blue-100/90 leading-relaxed">Sedans, SUVs, pickups, luxury rides, and vans suited for city or highway trips.</p>
+            </div>
+            <div class="space-y-2 border-t lg:border-t-0 lg:border-l border-white/15 pt-4 lg:pt-0 lg:pl-4">
+              <i data-lucide="calendar-check" class="w-6 h-6 text-[#3B82F6]"></i>
+              <h3 class="font-bold text-sm text-white">Convenient Booking</h3>
+              <p class="text-xs text-blue-100/90 leading-relaxed">Filter by city, pickup date, category, or airport transfer in one clean platform.</p>
+            </div>
+            <div class="space-y-2 border-t lg:border-t-0 lg:border-l border-white/15 pt-4 lg:pt-0 lg:pl-4">
+              <i data-lucide="shield-check" class="w-6 h-6 text-[#3B82F6]"></i>
+              <h3 class="font-bold text-sm text-white">Trust and Accountability</h3>
+              <p class="text-xs text-blue-100/90 leading-relaxed">Admin reviewed listings, private document storage, and clear rental expectations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 4-Column Info Cards (Soft Sky Gradient Band #EEF4FB) -->
+      <div class="bg-[#EEF4FB] border-b border-[#DCE5F0] py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Col 1: How ROADGH Works -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm flex flex-col space-y-3.5">
+              <div>
+                <h3 class="font-display font-extrabold text-lg text-[#0A2240]">How ROADGH Works</h3>
+                <p class="text-xs font-bold text-slate-700 mt-0.5">Get on the road in five simple steps.</p>
+              </div>
+              <ol class="space-y-2.5 text-xs text-slate-800">
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D6EFD] text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span><span><strong>Search &amp; Browse</strong><br />Find the right verified vehicle.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D6EFD] text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span><span><strong>Contact Owner</strong><br />Message directly on WhatsApp.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D6EFD] text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span><span><strong>Confirm Booking</strong><br />Agree on price, dates, and pickup.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D6EFD] text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span><span><strong>Arrange Payment Directly</strong><br />Settle via MoMo or cash as agreed.</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#0D6EFD] text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">5</span><span><strong>Collect &amp; Drive</strong><br />Inspect the car and start your trip.</span></li>
+              </ol>
+            </div>
+
+            <!-- Col 2: Owner Verification -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Owner Verification</h3>
+                  <p class="text-xs font-bold text-slate-700 mt-0.5">Your safety is our priority.</p>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-800">
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Valid Ghana Card &amp; live selfie</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Proof of ownership or authority</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Vehicle registration &amp; roadworthiness</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Private, non public document storage</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Admin review before going live</span></li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#E7F1FF] border border-[#BFDBFE] p-3 flex items-start gap-2 text-xs font-bold text-[#0A2240]">
+                <i data-lucide="shield-check" class="w-4 h-4 text-[#0D6EFD] shrink-0 mt-0.5"></i>
+                <span>Only reviewed listings appear on the public ROADGH marketplace.</span>
+              </div>
+            </div>
+
+            <!-- Col 3: Safety and Trust (Honest Only) -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Safety and Trust</h3>
+                  <p class="text-xs font-bold text-slate-700 mt-0.5">Travel with clearer expectations.</p>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-800">
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>2015+ vehicles with working AC</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Recognized public pickup hubs</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Confirm insurance terms with owner</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Inspect vehicle condition at handover</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Clear direct rental terms upfront</span></li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#E7F1FF] border border-[#BFDBFE] p-3 flex items-start gap-2 text-xs font-semibold text-[#0A2240]">
+                <i data-lucide="info" class="w-4 h-4 text-[#0D6EFD] shrink-0 mt-0.5"></i>
+                <span>Vehicle owners remain responsible for valid insurance, roadworthiness, and direct rental agreements.</span>
+              </div>
+            </div>
+
+            <!-- Col 4: Become a Vehicle Owner -->
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-[#0A2240]">Become a Vehicle Owner</h3>
+                  <p class="text-xs font-bold text-slate-700 mt-0.5">Turn idle days into real income.</p>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-800">
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Submit your car in minutes</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Set your own daily &amp; airport rates</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Group fleet cars under one name</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Control dates &amp; travel limits</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i><span>Direct WhatsApp booking alerts</span></li>
+                </ul>
+              </div>
+              <div class="space-y-2">
+                <button type="button" id="aboutBecomeOwnerBtn" class="w-full py-2.5 px-4 rounded-xl bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-colors inline-flex items-center justify-center gap-2">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                  List Your Vehicle
+                </button>
+                <p class="text-[11px] font-semibold text-slate-700 text-center">You set the price, dates, and rules.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. 4-Column Summary Row (Mission, Vision, Commitment, FAQs) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm space-y-1.5">
+              <h3 class="font-display font-extrabold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Our Mission</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Make car rentals and airport transfers in Ghana simpler, fairer, and more transparent by connecting renters directly with verified owners.</p>
+            </div>
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm space-y-1.5">
+              <h3 class="font-display font-extrabold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Our Vision</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Become a trusted everyday marketplace for vehicle rentals across Ghana, giving owners flexible earning power and travellers dependable mobility.</p>
+            </div>
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm space-y-1.5">
+              <h3 class="font-display font-extrabold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="handshake" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Our Commitment</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Clear choices for renters, full control for owners, and better communication before every handover. Every journey matters.</p>
+            </div>
+            <div class="bg-white border border-[#DCE5F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <h3 class="font-display font-extrabold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Frequently Asked Questions</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">Quick answers about bookings, direct payments, deposits, airport transfers, and listing your car.</p>
+              </div>
+              <button type="button" id="aboutFaqJumpBtn" class="w-full py-2 px-3 rounded-xl border border-[#0D6EFD] text-[#0D6EFD] hover:bg-[#E7F1FF] font-bold text-xs transition-colors inline-flex items-center justify-center gap-1.5">
+                View FAQs
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Full 13 Collapsible FAQ Accordions + Real Contact Block -->
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
-        <!-- 1. Who We Are & 2. Our Approach -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0A2240]">1. Who We Are</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">
-              ROADGH connects travellers, families, and professionals directly with verified local car owners across Ghana. Whether you need a flat rate airport ride, a weekend vehicle, or a car for business, everything starts in one clear marketplace.
-            </p>
-            <p class="text-sm text-slate-800 leading-relaxed">
-              Every listing is reviewed by our admin team before going live, keeping the experience simpler, fairer, and free of unnecessary middlemen.
-            </p>
-          </div>
-
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0A2240]">2. Our Approach</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">
-              Owners stay in full control of their pricing, dates, and whether a car stays local or travels outside the city. Renters see upfront terms, compare verified options, and connect directly with owners to confirm trips.
-            </p>
-            <p class="text-sm text-slate-800 leading-relaxed">
-              Great rentals start with honest details, direct communication, and clear expectations on both sides.
-            </p>
-          </div>
-        </div>
-
-        <!-- 3. Who We Serve -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <div>
-            <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">3. Who We Serve</h2>
-            <p class="text-sm font-bold text-slate-700 mt-1">Built for everyday mobility, travel, and independent car owners.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Travellers and tourists</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Convenient cars and airport rides for exploring Ghana comfortably.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Families and groups</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Roomy sedans and SUVs for holidays, weddings, and weekend outings.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Business professionals</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Clean, reliable vehicles for meetings, conferences, and work trips.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Corporate teams</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Flexible rental options for visiting clients, staff, and official duties.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Residents and individuals</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Short term access to dependable transport whenever you need wheels.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-[#0A2240]">Vehicle owners and fleets</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Single owners or rental companies earning income from parked vehicles.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Our Services (A to E) -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">4. Our Services</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] p-4 space-y-1.5">
-              <h3 class="font-bold text-sm text-[#0A2240]">A. Peer to Peer Car Rentals</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Rent 2015+ cars with working AC directly from verified owners for daily or extended trips.</p>
-            </div>
-            <div class="rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] p-4 space-y-1.5">
-              <h3 class="font-bold text-sm text-[#0A2240]">B. Airport Transfers</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Book flat rate airport pickup and drop off rides with flight details shared straight to the owner.</p>
-            </div>
-            <div class="rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] p-4 space-y-1.5">
-              <h3 class="font-bold text-sm text-[#0A2240]">C. Business and Corporate</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Find executive vehicles with optional driver service for meetings, errands, and official travel.</p>
-            </div>
-            <div class="rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] p-4 space-y-1.5">
-              <h3 class="font-bold text-sm text-[#0A2240]">D. Family and Leisure</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Browse comfortable vehicles for family visits, coastal trips, celebrations, and group travel.</p>
-            </div>
-            <div class="rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] p-4 space-y-1.5 md:col-span-2 lg:col-span-2">
-              <h3 class="font-bold text-sm text-[#0A2240]">E. Fleet Storefronts</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Multi car hosts can add an optional Company or Fleet Name so renters can view all their verified vehicles together in one click.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Why Choose ROADGH? -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">5. Why Choose ROADGH?</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Direct Connections</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Speak directly with verified owners and send booking alerts instantly on WhatsApp.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="tag" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Clear Owner Pricing</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Compare upfront daily rental and flat airport transfer rates with no hidden markups.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="car" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>2015+ Quality Standard</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Focused on modern sedans, SUVs, pickups, and executive cars with working AC.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Simple Booking Flow</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Filter by city, pickup date, category, or airport transfers in one clean interface.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Flexible Controls</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Owners pick local only or outside city trips, driver options, and availability windows.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240] flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Reviewed Listings</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Documents are checked privately by admin before any vehicle appears on the site.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. How ROADGH Works -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">6. How ROADGH Works</h2>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="space-y-3">
-              <h3 class="font-display text-lg font-extrabold text-[#0D6EFD]">For Customers</h3>
-              <ol class="space-y-2.5 text-xs sm:text-sm text-slate-800">
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">1</span><span><strong>Browse listings:</strong> Filter verified cars by city, date, category, or airport transfer.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">2</span><span><strong>Review details:</strong> Check photos, rates, drive options, and local or outside city rules.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">3</span><span><strong>Send request:</strong> Submit your dates, pickup hub or map pin, and contact details.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">4</span><span><strong>Notify on WhatsApp:</strong> Tap the green button to send your booking details directly to the owner.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">5</span><span><strong>Confirm terms:</strong> Agree on pickup timing, insurance, deposit, and payment directly with the owner.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0D6EFD] text-white font-bold text-xs flex items-center justify-center shrink-0">6</span><span><strong>Inspect and drive:</strong> Check the vehicle and documents at handover, pay as agreed, and enjoy your trip.</span></li>
-              </ol>
-            </div>
-            <div class="space-y-3">
-              <h3 class="font-display text-lg font-extrabold text-[#0A2240]">For Vehicle Owners</h3>
-              <ol class="space-y-2.5 text-xs sm:text-sm text-slate-800">
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">1</span><span><strong>Create an account:</strong> Sign up securely to manage your listings and bookings.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">2</span><span><strong>Complete verification:</strong> Submit your Ghana Card, live selfie, and DVLA documents privately.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">3</span><span><strong>Add photos and details:</strong> Upload clear car photos and optional Company or Fleet Name.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">4</span><span><strong>Set rates and rules:</strong> Choose daily prices, airport transfer rates, travel scope, and dates.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">5</span><span><strong>Get approved:</strong> Our admin team reviews your submission before publishing it live.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">6</span><span><strong>Receive bookings:</strong> Coordinate directly with renters via WhatsApp and My Listings.</span></li>
-                <li class="flex gap-3 rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-3"><span class="w-6 h-6 rounded-full bg-[#0A2240] text-white font-bold text-xs flex items-center justify-center shrink-0">7</span><span><strong>Stay in control:</strong> Edit rates, photos, or availability windows anytime.</span></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Owner Verification & 8. Safety, Insurance and Trust -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">7. Verification and Documentation</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">Before a listing goes live, our admin team reviews owner identity and vehicle paperwork stored privately off the public site.</p>
-            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-800">
-              <li>Valid Ghana Card and live selfie check.</li>
-              <li>Proof of ownership or authority to list the vehicle.</li>
-              <li>Current vehicle registration and roadworthiness papers.</li>
-              <li>Valid insurance details for the intended rental use.</li>
-              <li>Accurate phone and pickup location information.</li>
-            </ul>
-            <p class="text-xs text-slate-700 leading-relaxed bg-[#F4F7FB] border border-[#DCE5F0] rounded-xl p-3">Admin review helps confirm submitted records, but does not replace your own inspection of the vehicle or documents at handover.</p>
-          </div>
-
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">8. Safety, Insurance and Trust</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">Owners are responsible for keeping their vehicles roadworthy, legally compliant, and properly insured for rental use.</p>
-            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-800">
-              <li>Inspect the vehicle condition before driving off.</li>
-              <li>Confirm registration, roadworthiness, and insurance terms.</li>
-              <li>Clarify permitted travel areas and return timing.</li>
-              <li>Record any existing marks or scratches at handover.</li>
-              <li>Meet at a recognized public pickup hub when possible.</li>
-            </ul>
-            <p class="text-xs text-slate-700 leading-relaxed bg-[#F4F7FB] border border-[#DCE5F0] rounded-xl p-3">ROADGH is a marketplace connecting renters and owners. We do not directly provide vehicle insurance, guarantee third party conduct, or own listed cars.</p>
-          </div>
-        </div>
-
-        <!-- 9. Payments & 10. Cancellations -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">9. Payments and Rental Charges</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">Renters and verified owners confirm payment details directly, typically via MTN MoMo or cash at handover. ROADGH does not hold funds in escrow.</p>
-            <p class="text-xs font-bold text-[#0A2240]">Depending on the listing, confirm any extra terms upfront:</p>
-            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-800">
-              <li>Daily rental or flat airport transfer rates.</li>
-              <li>Any refundable security deposit required by the owner.</li>
-              <li>Driver, delivery, or late return fees.</li>
-              <li>Fuel, cleaning, or damage responsibility.</li>
-            </ul>
-          </div>
-
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">10. Cancellations and Disputes</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">Plans can change, so confirm cancellation rules directly with the owner before completing payment or picking up a car.</p>
-            <p class="text-sm text-slate-800 leading-relaxed">Any refund depends on the terms agreed directly between you and the vehicle owner. ROADGH does not issue automated refunds.</p>
-            <p class="text-sm text-slate-800 leading-relaxed">If an issue comes up, keep communication respectful and message us at support@roadgh.com so our team can review relevant details.</p>
-          </div>
-        </div>
-
-        <!-- 11. Become a ROADGH Vehicle Owner -->
-        <div class="bg-[#EEF4FF] border border-[#BFDBFE] border-l-4 border-l-[#0D6EFD] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <div class="space-y-1.5">
-            <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">11. Become a ROADGH Vehicle Owner</h2>
-            <h3 class="font-display text-lg font-extrabold text-[#0D6EFD]">Turn idle days into real income.</h3>
-            <p class="text-sm text-slate-800 leading-relaxed max-w-3xl">Whether you own one car or manage a fleet, list your 2015+ vehicle on ROADGH and reach renters looking for city trips, business travel, and airport transfers.</p>
-          </div>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-800">
-            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Set your own daily and airport rates.</li>
-            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Control dates and travel limits.</li>
-            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Group fleet cars under one company name.</li>
-            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>Receive direct WhatsApp booking alerts.</li>
-          </ul>
-          <div>
-            <button type="button" id="aboutBecomeOwnerBtn" class="px-6 py-3 rounded-xl bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-display font-bold text-sm shadow-md transition-colors inline-flex items-center gap-2">
-              Become a Vehicle Owner
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- 12. Mission & 13. Vision -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-2">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">12. Our Mission</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">To make car rentals and airport transfers in Ghana simpler, fairer, and more transparent by connecting renters directly with verified vehicle owners.</p>
-          </div>
-          <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 shadow-sm space-y-2">
-            <h2 class="font-display text-xl font-extrabold text-[#0A2240]">13. Our Vision</h2>
-            <p class="text-sm text-slate-800 leading-relaxed">To become a trusted everyday marketplace for vehicle rentals across Ghana, giving owners flexible earning power and travellers dependable mobility.</p>
-          </div>
-        </div>
-
-        <!-- 14. Our Core Values -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">14. Our Core Values</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Trust</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Careful listing review and honest expectations between hosts and renters.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Transparency</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Upfront owner pricing, clear rules, and straightforward terms.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Convenience</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Fast search, mobile friendly booking, and instant WhatsApp alerts.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Accountability</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Respectful handovers, accurate details, and responsible driving.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Practicality</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Simple tools built around how car rentals actually work in Ghana.</p>
-            </div>
-            <div class="rounded-xl bg-[#F4F7FB] border border-[#DCE5F0] p-4 space-y-1">
-              <h3 class="font-bold text-sm text-[#0A2240]">Customer Focus</h3>
-              <p class="text-xs text-slate-800 leading-relaxed">Listening to renters and owners to keep improving every journey.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 15. Frequently Asked Questions (13 balanced accordions) -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">15. Frequently Asked Questions</h2>
+        <div id="aboutFaqSection" class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">Frequently Asked Questions</h2>
           <div class="space-y-2.5">
             <details class="group rounded-xl border border-[#DCE5F0] bg-[#F4F7FB] px-4 py-3">
               <summary class="cursor-pointer font-bold text-sm text-[#0A2240] list-none flex items-center justify-between gap-2"><span>1. What is ROADGH?</span><span class="text-[#0D6EFD] text-base group-open:rotate-45 transition-transform">+</span></summary>
@@ -1315,14 +1364,7 @@
           </div>
         </div>
 
-        <!-- 16. Our Commitment -->
-        <div class="bg-white border border-[#DCE5F0] rounded-2xl p-6 sm:p-8 shadow-sm space-y-2.5">
-          <h2 class="font-display text-2xl font-extrabold text-[#0A2240]">16. Our Commitment</h2>
-          <p class="text-sm text-slate-800 leading-relaxed">We are focused on building a clear, reliable car rental marketplace for Ghana. Renters get straightforward choices, owners keep control of their vehicles, and every trip starts with better communication.</p>
-          <p class="text-sm font-bold text-[#0A2240]">Every journey matters, and finding the right car should feel simple.</p>
-        </div>
-
-        <!-- Get Started with ROADGH -->
+        <!-- Get Started with ROADGH (Real Verified Info Only) -->
         <div class="bg-[#0A2240] text-white rounded-2xl p-6 sm:p-8 space-y-5 shadow-md">
           <div class="space-y-1.5">
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Get Started with ROADGH</h2>
@@ -3366,6 +3408,13 @@
       }
       const homePutToWorkBtn = document.getElementById('homePutToWorkBtn');
       if (homePutToWorkBtn) homePutToWorkBtn.addEventListener('click', () => switchTab('list'));
+      const aboutFaqJumpBtn = document.getElementById('aboutFaqJumpBtn');
+      if (aboutFaqJumpBtn) {
+        aboutFaqJumpBtn.addEventListener('click', () => {
+          const el = document.getElementById('aboutFaqSection');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
       const aboutBecomeOwnerBtn = document.getElementById('aboutBecomeOwnerBtn');
       if (aboutBecomeOwnerBtn) aboutBecomeOwnerBtn.addEventListener('click', () => switchTab('list'));
       const aboutListCarBtn = document.getElementById('aboutListCarBtn');
