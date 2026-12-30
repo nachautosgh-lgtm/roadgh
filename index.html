@@ -443,6 +443,17 @@
           </div>
         </div>
 
+        <!-- Host Fleet Filter Banner -->
+        <div id="hostFilterBanner" class="hidden mt-5 rounded-2xl bg-[#EEF4FF] border border-[#BFDBFE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2 text-sm font-bold text-[#0A2240]">
+            <i data-lucide="building-2" class="w-4 h-4 text-[#0D6EFD] shrink-0"></i>
+            <span id="hostFilterBannerText">Showing all cars from this host</span>
+          </div>
+          <button type="button" id="hostFilterClearBtn" class="px-3.5 py-1.5 rounded-lg bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white text-xs font-bold transition-colors whitespace-nowrap">
+            Show All Cars
+          </button>
+        </div>
+
         <!-- Vehicle Grid (4 columns on desktop matching mockup) -->
         <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6"></div>
 
@@ -533,6 +544,11 @@
               <div>
                 <label class="block text-xs font-bold text-slate-800 mb-1" for="carNeighborhood">Neighborhood / Area *</label>
                 <input id="carNeighborhood" type="text" required placeholder="e.g. East Legon, Airport, Ahodwo" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DCE5F0] focus:border-brand-700 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-800 mb-1" for="ownerBusinessName">Company / Fleet Name (optional)</label>
+                <input id="ownerBusinessName" type="text" maxlength="100" placeholder="e.g. Accra Executive Rentals" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#DCE5F0] focus:border-brand-700 focus:outline-none" />
+                <p class="text-[11px] font-semibold text-slate-700 mt-1">Leave blank for a personal listing, or add your rental company name so renters can browse all your cars together.</p>
               </div>
             </div>
           </div>
@@ -1144,6 +1160,13 @@
         <div>
           <h3 id="bmTitle" class="font-extrabold text-lg text-brand-950 leading-tight">Book Vehicle</h3>
           <p id="bmSubtitle" class="text-xs text-slate-700 mt-0.5"></p>
+          <div id="bmHostRow" class="hidden mt-1.5 flex flex-wrap items-center gap-2">
+            <span id="bmBusinessBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4FF] border border-[#BFDBFE] text-[#0A2240] text-[11px] font-bold"></span>
+            <button type="button" id="bmViewHostCarsBtn" class="inline-flex items-center gap-1 text-xs font-bold text-[#0D6EFD] hover:text-[#0B5ED7] hover:underline">
+              <span id="bmViewHostCarsText">View all cars from this host</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
         <button id="closeBookingModal" type="button" class="p-2 rounded-xl hover:bg-stone-100 text-slate-700" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1675,6 +1698,11 @@
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epNeighborhood">Neighborhood</label>
             <input id="epNeighborhood" type="text" placeholder="e.g. East Legon" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DCE5F0] focus:border-brand-700 focus:outline-none" />
           </div>
+          <div class="col-span-2">
+            <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epBusinessName">Company / Fleet Name (optional)</label>
+            <input id="epBusinessName" type="text" maxlength="100" placeholder="e.g. Accra Executive Rentals" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DCE5F0] focus:border-brand-700 focus:outline-none" />
+            <p class="text-[11px] font-semibold text-slate-700 mt-1">Leave blank for a personal listing, or add your rental company name so renters can browse all your cars together.</p>
+          </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-800 mb-1" for="epTransmission">Transmission</label>
             <select id="epTransmission" class="w-full px-3 py-2 text-sm rounded-xl border border-[#DCE5F0] focus:border-brand-700 focus:outline-none">
@@ -2097,6 +2125,8 @@
         city: 'All',
         driverFilter: 'All',
         airportOnlyFilter: false,
+        hostFilterId: null,
+        hostFilterLabel: '',
         heroDate: '',
         bmMode: 'rental',
         search: '',
@@ -2291,6 +2321,15 @@
         });
 
         document.getElementById('mobileMenu').classList.add('hidden');
+        if (tabId === 'list') {
+          const bizEl = document.getElementById('ownerBusinessName');
+          if (bizEl && !bizEl.value) {
+            const uid = state.currentUser?.id;
+            const prevCar = uid ? state.cars.find(c => String(c.owner_id || '') === String(uid) && c.business_name) : null;
+            const remembered = (prevCar && prevCar.business_name) || safeGet('roadgh_last_business_name', '');
+            if (remembered) bizEl.value = remembered;
+          }
+        }
         if (tabId === 'bookings') renderBookings();
         if (tabId === 'mylistings') {
           if (!state.currentUser) {
@@ -2338,9 +2377,10 @@
           if (state.city !== 'All' && c.city !== state.city) return false;
           if (state.driverFilter === 'self' && !c.self_drive_allowed) return false;
           if (state.driverFilter === 'driver_only' && c.self_drive_allowed) return false;
+          if (state.hostFilterId && String(c.owner_id || '') !== String(state.hostFilterId)) return false;
           if (state.airportOnlyFilter && !(Number(c.airport_pickup_rate) > 0 || Number(c.airport_dropoff_rate) > 0)) return false;
           if (q) {
-            const hay = `${c.year} ${c.make} ${c.model} ${c.color} ${c.plate_number} ${c.city} ${c.neighborhood || ''} ${c.owner_name || ''}`.toLowerCase();
+            const hay = `${c.year} ${c.make} ${c.model} ${c.color} ${c.plate_number} ${c.city} ${c.neighborhood || ''} ${c.owner_name || ''} ${c.business_name || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2390,6 +2430,18 @@
         const filtered = getFilteredCars();
         document.getElementById('resultsSummary').textContent =
           `Showing ${filtered.length} of ${state.cars.length} verified 2015+ cars`;
+        const hostBanner = document.getElementById('hostFilterBanner');
+        const hostBannerText = document.getElementById('hostFilterBannerText');
+        if (hostBanner && hostBannerText) {
+          if (state.hostFilterId) {
+            const count = filtered.length;
+            const hostName = state.hostFilterLabel || 'this host';
+            hostBannerText.textContent = `Showing all ${count} car${count === 1 ? '' : 's'} from ${hostName}`;
+            hostBanner.classList.remove('hidden');
+          } else {
+            hostBanner.classList.add('hidden');
+          }
+        }
 
         if (!filtered.length) {
           grid.innerHTML = '';
@@ -2448,6 +2500,7 @@
                 <div class="min-w-0">
                   <h3 class="font-display font-extrabold text-[15px] sm:text-base text-[#0A2240] leading-snug truncate">${escapeHtml(car.year)} ${escapeHtml(car.make)} ${escapeHtml(car.model)}</h3>
                   <p class="text-xs font-bold text-slate-700 mt-0.5 truncate">${escapeHtml(car.category || 'Vehicle')} · ${escapeHtml(car.city || 'Ghana')}</p>
+                  ${car.business_name ? `<p class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4FF] border border-[#BFDBFE] text-[#0A2240] text-[10px] font-bold max-w-full truncate">${escapeHtml(car.business_name)}</span></p>` : ''}
                 </div>
 
                 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold text-slate-700">
@@ -2685,7 +2738,31 @@
         state.bmPhotoIdx = 0;
         renderBookingModalGallery();
         document.getElementById('bmTitle').textContent = `${car.year} ${car.make} ${car.model}`;
-        document.getElementById('bmSubtitle').textContent = `${car.plate_number} • ${car.color} • Owner: ${car.owner_name || 'Verified Owner'}`;
+        const hostLabel = car.business_name ? String(car.business_name).trim() : (car.owner_name || 'Verified Owner');
+        document.getElementById('bmSubtitle').textContent = `${car.plate_number} • ${car.color} • Host: ${hostLabel}`;
+        const bmHostRow = document.getElementById('bmHostRow');
+        const bmBizBadge = document.getElementById('bmBusinessBadge');
+        const bmViewHostBtn = document.getElementById('bmViewHostCarsBtn');
+        const bmViewHostText = document.getElementById('bmViewHostCarsText');
+        if (bmHostRow && bmBizBadge && bmViewHostBtn && bmViewHostText) {
+          if (car.business_name && String(car.business_name).trim()) {
+            bmBizBadge.textContent = String(car.business_name).trim();
+            bmBizBadge.classList.remove('hidden');
+          } else {
+            bmBizBadge.classList.add('hidden');
+          }
+          if (car.owner_id) {
+            const labelForLink = (car.business_name && String(car.business_name).trim()) ? String(car.business_name).trim() : 'this host';
+            bmViewHostText.textContent = `View all cars from ${labelForLink}`;
+            bmViewHostBtn.classList.remove('hidden');
+            bmHostRow.classList.remove('hidden');
+          } else if (car.business_name && String(car.business_name).trim()) {
+            bmViewHostBtn.classList.add('hidden');
+            bmHostRow.classList.remove('hidden');
+          } else {
+            bmHostRow.classList.add('hidden');
+          }
+        }
         const localSelfEl = document.getElementById('bmRateLocalSelf');
         const localDriverEl = document.getElementById('bmRateLocalDriver');
         const outsideSelfEl = document.getElementById('bmRateOutsideSelf');
@@ -2894,6 +2971,7 @@
             available_from: row.available_from || null,
             available_until: row.available_until || null,
             airport_pickup_rate: (row.airport_pickup_rate != null && row.airport_pickup_rate !== '') ? Number(row.airport_pickup_rate) : null,
+            business_name: row.business_name ? String(row.business_name).trim() : null,
             airport_dropoff_rate: (row.airport_dropoff_rate != null && row.airport_dropoff_rate !== '') ? Number(row.airport_dropoff_rate) : null,
             owner_name: row.profiles?.full_name || 'Verified Owner',
             owner_phone: row.profiles?.phone || '',
@@ -2933,6 +3011,48 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', scrollToMarketplace);
       });
+      const hostFilterClearBtn = document.getElementById('hostFilterClearBtn');
+      if (hostFilterClearBtn) {
+        hostFilterClearBtn.addEventListener('click', () => {
+          state.hostFilterId = null;
+          state.hostFilterLabel = '';
+          renderCars();
+        });
+      }
+      const bmViewHostCarsBtn = document.getElementById('bmViewHostCarsBtn');
+      if (bmViewHostCarsBtn) {
+        bmViewHostCarsBtn.addEventListener('click', () => {
+          const car = state.bookingModalCar;
+          if (!car || !car.owner_id) return;
+          state.hostFilterId = car.owner_id;
+          state.hostFilterLabel = (car.business_name && String(car.business_name).trim()) ? String(car.business_name).trim() : (car.owner_name || 'this host');
+          state.category = 'All';
+          state.city = 'All';
+          state.driverFilter = 'All';
+          state.airportOnlyFilter = false;
+          state.heroDate = '';
+          state.search = '';
+          const si = document.getElementById('searchInput'); if (si) si.value = '';
+          const cf = document.getElementById('cityFilter'); if (cf) cf.value = 'All';
+          const df = document.getElementById('driverFilter'); if (df) df.value = 'All';
+          const hd = document.getElementById('heroDateInput'); if (hd) hd.value = '';
+          const hc = document.getElementById('heroCategorySelect'); if (hc) hc.value = 'All';
+          const ap = document.getElementById('airportFilterPill');
+          if (ap) ap.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-[#0A2240] border border-[#DCE5F0] hover:bg-[#E7F1FF] flex items-center gap-1.5';
+          document.querySelectorAll('.cat-pill').forEach(b => {
+            const active = b.dataset.cat === 'All';
+            b.className = 'cat-pill px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all ' +
+              (active ? 'bg-[#0D6EFD] text-white border border-[#0D6EFD]' : 'bg-white text-[#0A2240] border border-[#DCE5F0] hover:bg-[#E7F1FF]');
+          });
+          closeBookingModal();
+          switchTab('rent');
+          renderCars();
+          setTimeout(() => {
+            const el = document.getElementById('marketplaceSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        });
+      }
       const homePutToWorkBtn = document.getElementById('homePutToWorkBtn');
       if (homePutToWorkBtn) homePutToWorkBtn.addEventListener('click', () => switchTab('list'));
       const aboutListCarBtn = document.getElementById('aboutListCarBtn');
@@ -2954,6 +3074,8 @@
           } else {
             state.category = catVal;
             state.airportOnlyFilter = false;
+        state.hostFilterId = null;
+        state.hostFilterLabel = '';
           }
           const ap = document.getElementById('airportFilterPill');
           if (ap) {
@@ -3432,6 +3554,7 @@
           available_from: availFrom,
           available_until: availUntil,
           airport_pickup_rate: airportPickupRate,
+          business_name: (document.getElementById('ownerBusinessName')?.value.trim() || null),
           airport_dropoff_rate: airportDropoffRate,
           rate_local_self_drive: rateLocalSelf,
           rate_local_with_driver: rateLocalDriver,
@@ -3527,6 +3650,7 @@
               available_from: newCar.available_from,
               available_until: newCar.available_until,
               airport_pickup_rate: newCar.airport_pickup_rate,
+              business_name: newCar.business_name,
               airport_dropoff_rate: newCar.airport_dropoff_rate,
               rate_local_self_drive: newCar.rate_local_self_drive,
               rate_local_with_driver: newCar.rate_local_with_driver,
@@ -3545,7 +3669,8 @@
             return;
           }
         } else {
-          state.cars.unshift(newCar);
+          if (newCar.business_name) safeSet('roadgh_last_business_name', newCar.business_name);
+        state.cars.unshift(newCar);
           safeSet('roadgh_demo_cars', state.cars);
           renderCars();
           showToast('Listing added in Demo Mode preview!');
@@ -5014,6 +5139,8 @@
         document.getElementById('epColor').value = car.color || '';
         document.getElementById('epCity').value = car.city || 'Accra';
         document.getElementById('epNeighborhood').value = car.neighborhood || '';
+        const epBizEl = document.getElementById('epBusinessName');
+        if (epBizEl) epBizEl.value = car.business_name || '';
         document.getElementById('epTransmission').value = car.transmission || 'Automatic';
         document.getElementById('epSeats').value = String(car.seats || 5);
         document.getElementById('epWorkingAc').checked = car.has_working_ac !== false;
@@ -5165,6 +5292,7 @@
           color: document.getElementById('epColor').value.trim(),
           city: document.getElementById('epCity').value,
           neighborhood: document.getElementById('epNeighborhood').value.trim() || null,
+          business_name: (document.getElementById('epBusinessName')?.value.trim() || null),
           transmission: document.getElementById('epTransmission').value,
           seats: Number(document.getElementById('epSeats').value),
           has_working_ac: true,
