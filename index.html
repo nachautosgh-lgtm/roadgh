@@ -778,53 +778,78 @@
             </div>
           </div>
 
-          <!-- Step 4: Private Verification Docs -->
+          <!-- Step 4: 4 Separate Private Verification Docs -->
           <div>
             <h3 class="text-base font-bold text-brand-950 flex items-center gap-2 pb-3 border-b border-stone-100">
               <span class="w-6 h-6 rounded-full bg-brand-900 text-white text-xs flex items-center justify-center font-bold">4</span>
-              Verification Documents (Private Storage)
+              Verification Documents (4 Separate Private Slots)
             </h3>
-            <p class="text-xs text-slate-700 mt-3">On your phone, tap Selfie Holding Ghana Card to open your front camera. All verification files stay private for admin review only.</p>
-            <div class="grid sm:grid-cols-3 gap-4 mt-4">
-              <div class="p-4 rounded-xl border border-dashed border-stone-300 bg-stone-50">
-                <label class="block text-xs font-bold text-stone-800 mb-1" for="ghanaCardDoc">Ghana Card Photo (Front)</label>
-                <input id="ghanaCardDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
-                <p class="text-[11px] text-slate-700 mt-1.5 flex items-center gap-1">
-                  <i data-lucide="lock" class="w-3 h-3 shrink-0"></i> Private &amp; reviewed only by our team
-                </p>
-              </div>
-              <div class="p-4 rounded-xl border border-dashed border-brand-300 bg-brand-50/50 flex flex-col justify-between gap-2.5">
+            <p class="text-xs text-slate-700 mt-3">Upload each document separately (max 5 MB per file). All four files are kept strictly private for Admin review only and are never watermarked or shown publicly.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+              <!-- Slot 1: Roadworthy Certificate -->
+              <div class="p-4 rounded-xl border border-dashed border-[#DCE5F0] bg-[#F4F7FB] flex flex-col justify-between gap-2">
                 <div>
-                  <label class="block text-xs font-bold text-brand-950 mb-2 flex items-center gap-1.5" for="selfieGhanaCardDoc">
-                    <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-800"></i>
-                    Selfie Holding Ghana Card
+                  <label class="block text-xs font-bold text-[#0A2240] mb-1.5 flex items-center gap-1.5" for="roadworthyDoc">
+                    <i data-lucide="file-check" class="w-3.5 h-3.5 text-[#0D6EFD] shrink-0"></i>
+                    Roadworthy Certificate
                   </label>
-                  <button id="takeLiveSelfieBtn" type="button" class="w-full py-2 px-3 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                  <input id="roadworthyDoc" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#E7F1FF] file:text-[#0A2240] cursor-pointer" />
+                  <p id="roadworthyFileStatus" class="text-[11px] text-slate-700 mt-1.5 leading-snug">Current DVLA roadworthy certificate. Private for Admin review only.</p>
+                </div>
+                <p class="text-[10px] font-bold text-slate-700 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0 text-[#0D6EFD]"></i> Max 5 MB · Private</p>
+              </div>
+
+              <!-- Slot 2: Insurance Certificate -->
+              <div class="p-4 rounded-xl border border-dashed border-[#DCE5F0] bg-[#F4F7FB] flex flex-col justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-[#0A2240] mb-1.5 flex items-center gap-1.5" for="insuranceDoc">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-[#0D6EFD] shrink-0"></i>
+                    Insurance Certificate
+                  </label>
+                  <input id="insuranceDoc" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#E7F1FF] file:text-[#0A2240] cursor-pointer" />
+                  <p id="insuranceFileStatus" class="text-[11px] text-slate-700 mt-1.5 leading-snug">Valid motor insurance certificate. Private for Admin review only.</p>
+                </div>
+                <p class="text-[10px] font-bold text-slate-700 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0 text-[#0D6EFD]"></i> Max 5 MB · Private</p>
+              </div>
+
+              <!-- Slot 3: Ghana Card -->
+              <div class="p-4 rounded-xl border border-dashed border-[#DCE5F0] bg-[#F4F7FB] flex flex-col justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-[#0A2240] mb-1.5 flex items-center gap-1.5" for="ghanaCardDoc">
+                    <i data-lucide="id-card" class="w-3.5 h-3.5 text-[#0D6EFD] shrink-0"></i>
+                    Ghana Card
+                  </label>
+                  <input id="ghanaCardDoc" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#E7F1FF] file:text-[#0A2240] cursor-pointer" />
+                  <p id="ghanaCardFileStatus" class="text-[11px] text-slate-700 mt-1.5 leading-snug">Clear photo of your Ghana Card ID. Private for Admin review only.</p>
+                </div>
+                <p class="text-[10px] font-bold text-slate-700 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0 text-[#0D6EFD]"></i> Max 5 MB · Private</p>
+              </div>
+
+              <!-- Slot 4: Selfie Verification (Front Camera + File Upload) -->
+              <div class="p-4 rounded-xl border border-dashed border-[#93C5FD] bg-[#EEF4FF] flex flex-col justify-between gap-2">
+                <div class="space-y-2">
+                  <label class="block text-xs font-bold text-[#0A2240] flex items-center gap-1.5" for="selfieGhanaCardDoc">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-[#0D6EFD] shrink-0"></i>
+                    Selfie Verification
+                  </label>
+                  <button id="takeLiveSelfieBtn" type="button" class="w-full py-1.5 px-3 rounded-lg bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm">
                     <i data-lucide="video" class="w-3.5 h-3.5"></i>
                     Take Live Selfie
                   </button>
-                  <div id="selfiePreviewWrap" class="hidden mt-2.5 flex items-center gap-2.5 bg-white border border-brand-200 rounded-lg p-1.5">
-                    <img id="selfiePreviewImg" src="" alt="Selfie holding Ghana Card preview" class="w-12 h-12 rounded-md object-cover border border-[#DCE5F0] shrink-0" />
+                  <div id="selfiePreviewWrap" class="hidden flex items-center gap-2 bg-white border border-[#BFDBFE] rounded-lg p-1.5">
+                    <img id="selfiePreviewImg" src="" alt="Selfie verification preview" class="w-10 h-10 rounded-md object-cover border border-[#DCE5F0] shrink-0" />
                     <div class="min-w-0 flex-1">
-                      <p class="text-[11px] font-bold text-emerald-800 truncate">Photo ready</p>
-                      <button id="retakeSelfieBtn" type="button" class="text-[11px] font-bold text-brand-800 hover:underline">Retake</button>
+                      <p class="text-[10px] font-bold text-emerald-800 truncate">Photo ready</p>
+                      <button id="retakeSelfieBtn" type="button" class="text-[10px] font-bold text-[#0D6EFD] hover:underline">Retake</button>
                     </div>
                   </div>
+                  <div class="pt-1 border-t border-[#BFDBFE]/70">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">Or Upload Selfie</span>
+                    <input id="selfieGhanaCardDoc" type="file" accept="image/jpeg,image/png,image/webp" capture="user" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-white file:text-[#0A2240] cursor-pointer" />
+                    <p id="selfieFileStatus" class="text-[11px] text-slate-700 mt-1 leading-snug">Clear selfie of your face matching your Ghana Card. Kept strictly private for Admin review.</p>
+                  </div>
                 </div>
-                <div class="pt-1 border-t border-brand-200/60">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">Or Upload Photo</span>
-                  <input id="selfieGhanaCardDoc" type="file" accept="image/*" capture="user" class="w-full text-[11px] text-slate-700 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
-                  <p id="selfieFileStatus" class="text-[11px] text-brand-800 mt-1 flex items-center gap-1">
-                    <i data-lucide="shield-check" class="w-3 h-3 shrink-0"></i> Hold your Ghana Card beside your face
-                  </p>
-                </div>
-              </div>
-              <div class="p-4 rounded-xl border border-dashed border-stone-300 bg-stone-50">
-                <label class="block text-xs font-bold text-stone-800 mb-1" for="dvlaDoc">DVLA Roadworthy / Insurance</label>
-                <input id="dvlaDoc" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-stone-200 file:text-stone-800 cursor-pointer" />
-                <p class="text-[11px] text-slate-700 mt-1.5 flex items-center gap-1">
-                  <i data-lucide="lock" class="w-3 h-3 shrink-0"></i> Reviewed before going live
-                </p>
+                <p class="text-[10px] font-bold text-slate-700 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0 text-[#0D6EFD]"></i> Max 5 MB · Private</p>
               </div>
             </div>
           </div>
@@ -3982,14 +4007,35 @@
             }
             const uploadedPhotoUrl = uploadedPhotoUrls[0] || null;
 
-            // Upload private verification docs under ${user.id}/
+            // Upload 4 separate private verification docs under ${user.id}/ (NEVER watermarked, max 5 MB each)
+            const MAX_DOC_BYTES = 5 * 1024 * 1024;
+            let roadworthyPath = null;
+            let insurancePath = null;
             let ghanaCardPath = null;
             let selfieCardPath = null;
-            let dvlaPath = null;
+
+            const rwInput = document.getElementById('roadworthyDoc');
+            if (rwInput && rwInput.files && rwInput.files[0]) {
+              const f = rwInput.files[0];
+              if (f.size > MAX_DOC_BYTES) throw new Error('Roadworthy Certificate exceeds 5 MB limit.');
+              roadworthyPath = `${user.id}/roadworthy-${Date.now()}-${cleanFileName(f.name)}`;
+              const { error: rwErr } = await sbClient.storage.from(docsBucket).upload(roadworthyPath, f, { upsert: true });
+              if (rwErr) throw rwErr;
+            }
+
+            const insInput = document.getElementById('insuranceDoc');
+            if (insInput && insInput.files && insInput.files[0]) {
+              const f = insInput.files[0];
+              if (f.size > MAX_DOC_BYTES) throw new Error('Insurance Certificate exceeds 5 MB limit.');
+              insurancePath = `${user.id}/insurance-${Date.now()}-${cleanFileName(f.name)}`;
+              const { error: iErr } = await sbClient.storage.from(docsBucket).upload(insurancePath, f, { upsert: true });
+              if (iErr) throw iErr;
+            }
 
             const ghanaInput = document.getElementById('ghanaCardDoc');
             if (ghanaInput && ghanaInput.files && ghanaInput.files[0]) {
               const f = ghanaInput.files[0];
+              if (f.size > MAX_DOC_BYTES) throw new Error('Ghana Card file exceeds 5 MB limit.');
               ghanaCardPath = `${user.id}/ghana-card-${Date.now()}-${cleanFileName(f.name)}`;
               const { error: gErr } = await sbClient.storage.from(docsBucket).upload(ghanaCardPath, f, { upsert: true });
               if (gErr) throw gErr;
@@ -3998,29 +4044,26 @@
             const selfieInput = document.getElementById('selfieGhanaCardDoc');
             const selfieFile = state.capturedSelfieFile || (selfieInput && selfieInput.files && selfieInput.files[0] ? selfieInput.files[0] : null);
             if (selfieFile) {
+              if (selfieFile.size > MAX_DOC_BYTES) throw new Error('Selfie Verification file exceeds 5 MB limit.');
               selfieCardPath = `${user.id}/selfie-ghana-card-${Date.now()}-${cleanFileName(selfieFile.name)}`;
               const { error: sErr } = await sbClient.storage.from(docsBucket).upload(selfieCardPath, selfieFile, { upsert: true });
               if (sErr) throw sErr;
             }
 
-            const dvlaInput = document.getElementById('dvlaDoc');
-            if (dvlaInput && dvlaInput.files && dvlaInput.files[0]) {
-              const f = dvlaInput.files[0];
-              dvlaPath = `${user.id}/dvla-${Date.now()}-${cleanFileName(f.name)}`;
-              const { error: dErr } = await sbClient.storage.from(docsBucket).upload(dvlaPath, f, { upsert: true });
-              if (dErr) throw dErr;
-            }
-
-            // Save uploaded doc paths to user profile if provided (non-blocking)
-            if (ghanaCardPath || dvlaPath) {
+            // Save uploaded doc paths to user profile for legacy compatibility (non-blocking)
+            if (ghanaCardPath || roadworthyPath || insurancePath) {
               const profilePatch = {};
               if (ghanaCardPath) profilePatch.ghana_card_doc_path = ghanaCardPath;
-              if (dvlaPath) profilePatch.dvla_doc_path = dvlaPath;
+              if (roadworthyPath || insurancePath) profilePatch.dvla_doc_path = roadworthyPath || insurancePath;
               await sbClient.from('profiles').update(profilePatch).eq('id', user.id);
             }
 
             const { error } = await sbClient.from('cars').insert([{
               owner_id: user.id,
+              roadworthy_doc_path: roadworthyPath,
+              insurance_doc_path: insurancePath,
+              ghana_card_doc_path: ghanaCardPath,
+              selfie_doc_path: selfieCardPath,
               category: newCar.category,
               year: newCar.year,
               make: newCar.make,
@@ -4071,7 +4114,13 @@
         const selfiePrevWrap = document.getElementById('selfiePreviewWrap');
         if (selfiePrevWrap) selfiePrevWrap.classList.add('hidden');
         const selfieStatus = document.getElementById('selfieFileStatus');
-        if (selfieStatus) selfieStatus.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3 shrink-0"></i> Hold your Ghana Card beside your face';
+        if (selfieStatus) selfieStatus.textContent = 'Clear selfie of your face matching your Ghana Card. Kept strictly private for Admin review.';
+        const rwReset = document.getElementById('roadworthyFileStatus');
+        if (rwReset) { rwReset.textContent = 'Current DVLA roadworthy certificate. Private for Admin review only.'; rwReset.className = 'text-[11px] text-slate-700 mt-1.5 leading-snug'; }
+        const insReset = document.getElementById('insuranceFileStatus');
+        if (insReset) { insReset.textContent = 'Valid motor insurance certificate. Private for Admin review only.'; insReset.className = 'text-[11px] text-slate-700 mt-1.5 leading-snug'; }
+        const gcReset = document.getElementById('ghanaCardFileStatus');
+        if (gcReset) { gcReset.textContent = 'Clear photo of your Ghana Card ID. Private for Admin review only.'; gcReset.className = 'text-[11px] text-slate-700 mt-1.5 leading-snug'; }
         document.getElementById('driverOnlyToggle').checked = false;
         ['wrapLocalSelf', 'wrapOutsideSelf'].forEach(id => document.getElementById(id).classList.remove('opacity-40'));
         ['rateLocalSelf', 'rateOutsideSelf'].forEach(id => { document.getElementById(id).disabled = false; });
@@ -4393,7 +4442,49 @@
       });
 
       // Fallback file upload listener
+      // Wire 5 MB validation + green check filename preview for Roadworthy, Insurance, and Ghana Card
+      [
+        { inputId: 'roadworthyDoc', statusId: 'roadworthyFileStatus', label: 'Roadworthy Certificate', defaultText: 'Current DVLA roadworthy certificate. Private for Admin review only.' },
+        { inputId: 'insuranceDoc', statusId: 'insuranceFileStatus', label: 'Insurance Certificate', defaultText: 'Valid motor insurance certificate. Private for Admin review only.' },
+        { inputId: 'ghanaCardDoc', statusId: 'ghanaCardFileStatus', label: 'Ghana Card', defaultText: 'Clear photo of your Ghana Card ID. Private for Admin review only.' }
+      ].forEach(cfgItem => {
+        const el = document.getElementById(cfgItem.inputId);
+        if (!el) return;
+        el.addEventListener('change', e => {
+          const st = document.getElementById(cfgItem.statusId);
+          const f = e.target.files && e.target.files[0];
+          if (!f) {
+            if (st) {
+              st.textContent = cfgItem.defaultText;
+              st.className = 'text-[11px] text-slate-700 mt-1.5 leading-snug';
+            }
+            return;
+          }
+          if (f.size > 5 * 1024 * 1024) {
+            e.target.value = '';
+            showToast(`${cfgItem.label} is larger than 5 MB. Please upload a smaller file.`);
+            if (st) {
+              st.textContent = 'File too large (max 5 MB). Please pick a smaller photo or PDF.';
+              st.className = 'text-[11px] font-bold text-red-700 mt-1.5 leading-snug';
+            }
+            return;
+          }
+          if (st) {
+            st.textContent = `✓ Selected: ${f.name} (${(f.size / (1024 * 1024)).toFixed(2)} MB)`;
+            st.className = 'text-[11px] font-bold text-emerald-700 mt-1.5 leading-snug break-all';
+          }
+        });
+      });
+
       document.getElementById('selfieGhanaCardDoc').addEventListener('change', e => {
+        const sf = e.target.files && e.target.files[0];
+        if (sf && sf.size > 5 * 1024 * 1024) {
+          e.target.value = '';
+          showToast('Selfie photo is larger than 5 MB. Please choose a smaller image.');
+          const st = document.getElementById('selfieFileStatus');
+          if (st) { st.textContent = 'File too large (max 5 MB).'; st.className = 'text-[11px] font-bold text-red-700 mt-1 leading-snug'; }
+          return;
+        }
         if (e.target.files && e.target.files[0]) {
           state.capturedSelfieFile = null;
           setSelfieThumbnail(e.target.files[0], 'Ready: ' + e.target.files[0].name);
@@ -4923,15 +5014,19 @@
                     <span class="px-2 py-1 rounded-lg bg-stone-50 border border-[#DCE5F0]">Outside w/ Driver: <strong>${fmtGHS(car.rate_outside_with_driver)}</strong></span>
                   </div>
                   <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card Front: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
-                      <i data-lucide="id-card" class="w-3.5 h-3.5"></i> Ghana Card Front
+                    <button type="button" data-doc-type="roadworthy" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.roadworthy_doc_path || '')}" data-label="Roadworthy Certificate: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg ${car.roadworthy_doc_path ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-100' : 'bg-stone-100 text-stone-800 hover:bg-stone-200'} text-[11px] font-bold flex items-center gap-1">
+                      <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Roadworthy
                     </button>
-                    <button type="button" data-doc-type="selfie-ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="" data-label="Selfie Holding Ghana Card: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
-                      <i data-lucide="camera" class="w-3.5 h-3.5"></i> Selfie Holding Card
+                    <button type="button" data-doc-type="insurance" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.insurance_doc_path || '')}" data-label="Insurance Certificate: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg ${car.insurance_doc_path ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-100' : 'bg-stone-100 text-stone-800 hover:bg-stone-200'} text-[11px] font-bold flex items-center gap-1">
+                      <i data-lucide="shield" class="w-3.5 h-3.5"></i> Insurance
                     </button>
-                    <button type="button" data-doc-type="dvla" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles?.dvla_doc_path || '')}" data-label="DVLA Roadworthy: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold flex items-center gap-1">
-                      <i data-lucide="file-text" class="w-3.5 h-3.5"></i> DVLA / Insurance
+                    <button type="button" data-doc-type="ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.ghana_card_doc_path || car.profiles?.ghana_card_doc_path || '')}" data-label="Ghana Card: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg ${(car.ghana_card_doc_path || car.profiles?.ghana_card_doc_path) ? 'bg-[#EEF4FF] border border-[#BFDBFE] text-[#0A2240] hover:bg-[#DBEAFE]' : 'bg-stone-100 text-stone-800 hover:bg-stone-200'} text-[11px] font-bold flex items-center gap-1">
+                      <i data-lucide="id-card" class="w-3.5 h-3.5"></i> Ghana Card
                     </button>
+                    <button type="button" data-doc-type="selfie-ghana-card" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.selfie_doc_path || '')}" data-label="Selfie Verification: ${escapeHtml(ownerName)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg ${car.selfie_doc_path ? 'bg-[#EEF4FF] border border-[#BFDBFE] text-[#0A2240] hover:bg-[#DBEAFE]' : 'bg-stone-100 text-stone-800 hover:bg-stone-200'} text-[11px] font-bold flex items-center gap-1">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i> Selfie
+                    </button>
+                    ${(!car.roadworthy_doc_path && !car.insurance_doc_path && car.profiles?.dvla_doc_path) ? `<button type="button" data-doc-type="dvla" data-owner-id="${escapeHtml(ownerId)}" data-fallback-path="${escapeHtml(car.profiles.dvla_doc_path)}" data-label="Legacy Combined Doc: ${escapeHtml(car.plate_number)}" class="admin-doc-btn px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 hover:bg-amber-100 text-[11px] font-bold flex items-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Legacy Doc</button>` : ''}
                   </div>
                 </div>
                 <div class="flex lg:flex-col justify-end gap-2 shrink-0 lg:w-44">
